@@ -50,32 +50,18 @@
   /* ===================== LOGIN ===================== */
   const formLogin = $("form-login");
   if (formLogin) {
-    if (LG.sesion()) {
-      LG.toast(`Ya iniciaste sesión como @${LG.sesion().usuario}`, "bi-person-check");
-    }
-
+    // Demo: no se validan los campos, se entra directo al inicio
     formLogin.addEventListener("submit", (e) => {
       e.preventDefault();
-      const usuario = $("usuario");
-      const pass = $("password");
-      $("error-login").classList.add("d-none");
-      const ok1 = marcar(usuario, usuario.value.trim().length > 0);
-      const ok2 = marcar(pass, pass.value.length >= 8);
-      if (!ok1 || !ok2) return;
-
-      const dato = usuario.value.trim().toLowerCase().replace(/^@/, "");
-      const cuenta = usuarios().find(
-        (u) => (u.usuario.toLowerCase() === dato || u.email.toLowerCase() === dato) && u.password === pass.value
-      );
-      if (!cuenta) {
-        $("error-login").classList.remove("d-none");
-        usuario.classList.remove("is-valid");
-        pass.classList.remove("is-valid");
-        return;
-      }
-      LG.iniciarSesion({ usuario: cuenta.usuario, nombre: cuenta.nombre });
-      LG.guardar("lg_pais", cuenta.pais || "Argentina");
-      LG.toast(`¡Hola, ${cuenta.nombre}! Iniciaste sesión`, "bi-person-check");
+      const dato = sinArroba($("usuario").value);
+      const cuenta = dato && usuarios().find((u) => u.usuario.toLowerCase() === dato.toLowerCase() || u.email.toLowerCase() === dato.toLowerCase());
+      const datos = cuenta
+        ? { usuario: cuenta.usuario, nombre: cuenta.nombre }
+        : dato && !dato.includes("@")
+        ? { usuario: dato, nombre: dato }
+        : { usuario: "jazy_ts.28", nombre: "Jazmín" };
+      LG.iniciarSesion(datos);
+      LG.toast(`¡Hola, ${LG.escapar(datos.nombre)}! Iniciaste sesión`, "bi-person-check");
       irAlInicio();
     });
 
@@ -113,63 +99,27 @@
     // No se puede elegir una fecha futura
     $("nacimiento").max = new Date().toISOString().split("T")[0];
 
-    const reglas = {
-      nombre: (v) => /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü' ]{2,40}$/.test(v.trim()),
-      apellido: (v) => /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü' ]{2,40}$/.test(v.trim()),
-      "usuario-registro": (v) =>
-        /^[A-Za-z0-9._]{3,20}$/.test(sinArroba(v)) &&
-        !usuarios().some((u) => u.usuario.toLowerCase() === sinArroba(v).toLowerCase()),
-      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-      nacimiento: (v) => {
-        if (!v) return false;
-        const nac = new Date(v);
-        const hoy = new Date();
-        let edad = hoy.getFullYear() - nac.getFullYear();
-        const m = hoy.getMonth() - nac.getMonth();
-        if (m < 0 || (m === 0 && hoy.getDate() < nac.getDate())) edad--;
-        return edad >= 13 && edad <= 120;
-      },
-      pais: (v) => !!v,
-      provincia: (v) => !!v,
-      "password-registro": (v) => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v),
-      confirmar: (v) => v.length > 0 && v === $("password-registro").value,
-    };
-
-    const validarCampo = (id) => marcar($(id), reglas[id]($(id).value));
-
-    // Validación en vivo una vez que el usuario tocó el campo
-    Object.keys(reglas).forEach((id) => {
-      const el = $(id);
-      const evento = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
-      el.addEventListener(evento, () => {
-        if (el.classList.contains("is-invalid") || el.classList.contains("is-valid")) validarCampo(id);
-        if (id === "password-registro" && $("confirmar").value) validarCampo("confirmar");
-      });
-      el.addEventListener("blur", () => el.value && validarCampo(id));
-    });
-
+    // Demo: no se validan los campos, se crea la cuenta y se entra directo al inicio
     formRegistro.addEventListener("submit", (e) => {
       e.preventDefault();
-      const resultados = Object.keys(reglas).map(validarCampo);
-      if (resultados.includes(false)) {
-        formRegistro.querySelector(".is-invalid").focus();
-        return;
+      const usuario = sinArroba($("usuario-registro").value) || "jazy_ts.28";
+      const nombre = $("nombre").value.trim() || (usuario === "jazy_ts.28" ? "Jazmín" : usuario);
+      if (usuario !== "jazy_ts.28" && !usuarios().some((u) => u.usuario.toLowerCase() === usuario.toLowerCase())) {
+        const lista = LG.leer("lg_usuarios", []);
+        lista.push({
+          usuario,
+          email: $("email").value.trim(),
+          password: $("password-registro").value,
+          nombre,
+          pais: pais.value,
+          provincia: provincia.value,
+          registro: new Date().toISOString().split("T")[0],
+        });
+        LG.guardar("lg_usuarios", lista);
       }
-      const nuevo = {
-        usuario: sinArroba($("usuario-registro").value),
-        email: $("email").value.trim(),
-        password: $("password-registro").value,
-        nombre: $("nombre").value.trim(),
-        pais: pais.value,
-        provincia: provincia.value,
-        registro: new Date().toISOString().split("T")[0],
-      };
-      const lista = LG.leer("lg_usuarios", []);
-      lista.push(nuevo);
-      LG.guardar("lg_usuarios", lista);
-      LG.guardar("lg_pais", nuevo.pais);
-      LG.iniciarSesion({ usuario: nuevo.usuario, nombre: nuevo.nombre });
-      LG.toast(`¡Bienvenido/a a Listengram, ${LG.escapar(nuevo.nombre)}!`, "bi-stars");
+      if (pais.value) LG.guardar("lg_pais", pais.value);
+      LG.iniciarSesion({ usuario, nombre });
+      LG.toast(`¡Bienvenido/a a Listengram, ${LG.escapar(nombre)}!`, "bi-stars");
       irAlInicio();
     });
   }

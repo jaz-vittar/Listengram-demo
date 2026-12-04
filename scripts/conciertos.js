@@ -40,7 +40,6 @@
 
     const pais = LG.leer("lg_pais", "Argentina");
     const codigo = PAISES[pais];
-    $("texto-ubicacion").innerHTML = `<i class="bi bi-geo-alt"></i> ${LG.escapar(pais)} · <a href="./pagconfiguracion.html">Cambiar</a>`;
     pintarFila(
       "fila-ubicacion",
       ordenados.filter((c) => c.pais === codigo),

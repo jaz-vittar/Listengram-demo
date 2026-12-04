@@ -52,13 +52,11 @@
           </div>
           <div class="nav-acciones">
             <form class="buscador-nav" action="./explorar.html" role="search">
-              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+              <button type="button" class="btn-buscar" aria-label="Buscar" aria-expanded="false">
+                <i class="bi bi-search"></i>
+              </button>
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" tabindex="-1" />
             </form>
-            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
-              <i class="bi bi-search"></i>
-            </button>
-            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
-            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
             <button
               type="button"
               class="btn-icono btn-mensajes solo-usuario"
@@ -90,7 +88,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                  <a class="dropdown-item item-salir" href="./login.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
                 </li>
               </ul>
             </div>
@@ -148,17 +146,18 @@
     <main>
       <section class="contacto container">
         <div class="contacto-contenido">
+          <div class="contacto-encabezado text-center">
+            <span class="contacto-eyebrow">Soporte</span>
+            <h1>Contactanos</h1>
+            <p class="subtitulo mb-0">
+              ¿Tenés alguna consulta, sugerencia o problema? Completá el formulario y nos comunicaremos con vos.
+            </p>
+          </div>
           <div class="contacto-card">
-            <div class="text-center mb-4 mt-2">
-              <h1 class="mb-1">Contacto</h1>
-              <p class="subtitulo mb-0">
-                ¿Tienes dudas o sugerencias? Escríbenos
-              </p>
-            </div>
             <form id="form-contacto" action="#" method="post" novalidate>
               <div class="mb-3">
                 <label for="nombre" class="form-label">
-                  Nombre <span class="etiqueta-opcional">(opcional)</span>
+                  Tu nombre <span class="etiqueta-opcional">(opcional)</span>
                 </label>
                 <input
                   type="text"
@@ -166,7 +165,7 @@
                   id="nombre"
                   name="nombre"
                   maxlength="40"
-                  placeholder="Tu nombre"
+                  placeholder="¿Cómo te llamás?"
                 />
                 <div class="invalid-feedback">El nombre solo puede tener letras.</div>
               </div>
@@ -193,7 +192,7 @@
                   class="form-control"
                   id="asunto"
                   name="asunto"
-                  placeholder="Resumen corto de tu consulta"
+                  placeholder="¿De qué se trata tu mensaje?"
                   maxlength="80"
                   required
                 />
@@ -209,14 +208,14 @@
                   name="tipo-consulta"
                   required
                 >
-                  <option value="" selected disabled>Selecciona un tipo</option>
+                  <option value="" selected disabled>Seleccioná una opción</option>
                   <option value="consulta-general">Consulta general</option>
                   <option value="problema-tecnico">Problema técnico</option>
                   <option value="sugerencia">Sugerencia</option>
                   <option value="reporte-contenido">
                     Reporte de contenido
                   </option>
-                  <option value="colaboracion">Colaboracion</option>
+                  <option value="colaboracion">Colaboración</option>
                   <option value="otros">Otros</option>
                 </select>
                 <div class="invalid-feedback">Seleccioná el tipo de consulta.</div>
@@ -231,10 +230,8 @@
                   name="respuesta"
                   required
                 >
-                  <option value="" selected disabled>
-                    Selecciona una opción
-                  </option>
-                  <option value="si">Si, por favor</option>
+                  <option value="" selected disabled>Seleccioná una opción</option>
+                  <option value="si">Sí, por favor</option>
                   <option value="no">No es necesario</option>
                 </select>
                 <div class="invalid-feedback">Elegí una opción.</div>
@@ -247,7 +244,7 @@
                   name="mensaje"
                   maxlength="1000"
                   rows="5"
-                  placeholder="Escribe tu mensaje..."
+                  placeholder="Escribí tu mensaje acá..."
                   required
                 ></textarea>
                 <div class="invalid-feedback">El mensaje debe tener entre 20 y 1000 caracteres.</div>
@@ -257,7 +254,7 @@
               </div>
               <div class="verificacion mb-4">
                 <span class="verificacion-texto"
-                  >Por favor ingresa el siguiente numero:
+                  >Por favor ingresá el siguiente número:
                   <strong class="verificacion-numero">81</strong></span
                 >
                 <input
@@ -277,85 +274,46 @@
             </form>
           </div>
           <div class="contacto-otras-vias">
-            <p class="mb-2">
-              También podés contactarnos en nuestras redes o por estos medios
+            <p class="mb-1">
+              También podés contactarnos en nuestras redes o al correo
             </p>
-            <div class="contacto-redes mb-3">
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
-              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-              <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-            </div>
-            <p class="correo-contacto mb-1"><i class="bi bi-envelope"></i> soporte@listengram.com</p>
-            <p class="mb-1"><i class="bi bi-telephone"></i> +54 381 555-0123</p>
-            <p class="mb-1"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</p>
-            <p class="mb-0"><i class="bi bi-clock"></i> Lunes a viernes de 9 a 18 h</p>
+            <a class="correo-contacto" href="mailto:soporte@listengram.com">soporte@listengram.com</a>
           </div>
         </div>
       </section>
     </main>
     <footer>
-      <div id="footerinfo-container" class="container">
-        <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div id="footer-logo">
-              <a href="../index.html">
-                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
-                <span>Listengram</span>
-              </a>
-            </div>
-            <div id="footer-description">
-              <p>
-                Puntuá música, descubrí artistas y conectá con personas que
-                comparten tu gusto musical.
-              </p>
-            </div>
-            <div class="footer-nav-column">
-              <a href="./acercadenosotros.html">Acerca de nosotros</a>
-              <a href="./explorar.html">Explorar música</a>
-              <a href="./error404.html">Términos y condiciones</a>
-            </div>
+      <div id="footerinfo-container">
+        <div id="footer-info">
+          <div id="footer-logo">
+            <a href="../index.html">
+              <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
+              <span>Listengram</span>
+            </a>
           </div>
-
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div class="footer-nav-column">
-              <h3>REDES SOCIALES</h3>
-              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
-              <div id="footer-socialmedia">
-                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
-                  <i class="bi bi-twitter-x"></i>
-                </a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-                  <i class="bi bi-instagram"></i>
-                </a>
-                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
-                  <i class="bi bi-youtube"></i>
-                </a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-                  <i class="bi bi-facebook"></i>
-                </a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
-                  <i class="bi bi-tiktok"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div class="footer-nav-column">
-              <h3>CONTACTO</h3>
-              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
-              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
-              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
-              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
-            </div>
+          <div id="footer-description">
+            <p>Puntuá música, descubrí artistas y conectate con personas que comparten tu gusto musical.</p>
           </div>
         </div>
+        <nav id="footer-nav" aria-label="Links del pie de página">
+          <div class="footer-nav-column">
+            <h3>EMPRESA</h3>
+            <a href="./acercadenosotros.html">Acerca de nosotros</a>
+            <a href="./error404.html">Blog</a>
+            <a href="./error404.html">Prensa</a>
+            <a href="./error404.html">Empleos</a>
+          </div>
+          <div class="footer-nav-column">
+            <h3>SOPORTE</h3>
+            <a href="./contacto.html">Contáctanos</a>
+            <a href="./error404.html">Ayuda</a>
+            <a href="./pagconfiguracion-privacidad.html">Privacidad</a>
+            <a href="./error404.html">Términos</a>
+          </div>
+        </nav>
       </div>
-
       <div id="footer-coopyright">
-        <p>© 2026 Listengram. Todos los derechos reservados.</p>
+        <p>© 2025 Listengram · Todos los derechos reservados</p>
       </div>
     </footer>
     <script

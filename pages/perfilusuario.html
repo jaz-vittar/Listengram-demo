@@ -25,7 +25,6 @@
     />
     <link rel="stylesheet" href="../styles/estilos.css" />
     <link rel="stylesheet" href="../styles/perfilusuario.css" />
-    <link rel="stylesheet" href="../styles/estadisticas.css" />
     <script src="../scripts/sesion.js"></script>
   </head>
 
@@ -55,13 +54,11 @@
           </div>
           <div class="nav-acciones">
             <form class="buscador-nav" action="./explorar.html" role="search">
-              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+              <button type="button" class="btn-buscar" aria-label="Buscar" aria-expanded="false">
+                <i class="bi bi-search"></i>
+              </button>
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" tabindex="-1" />
             </form>
-            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
-              <i class="bi bi-search"></i>
-            </button>
-            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
-            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
             <button
               type="button"
               class="btn-icono btn-mensajes solo-usuario"
@@ -93,7 +90,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                  <a class="dropdown-item item-salir" href="./login.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
                 </li>
               </ul>
             </div>
@@ -163,18 +160,13 @@
           <p class="mb-0 description" id="perfil-descripcion">
             Amante de la música. Explorando géneros desde el pop hasta el metal 🎵
           </p>
-          <p class="mb-0 description ubicacion-perfil">
-            <i class="bi bi-geo-alt"></i>
-            <span id="perfil-ubicacion">Tucumán, Argentina</span>
-          </p>
         </div>
-        <div class="col-12 col-md-auto botones-perfil">
-          <button type="button" class="btn btn-primary" data-lista="seguidos-usuarios" data-id="jazy_ts.28"
-            data-on="Siguiendo" data-off="Seguir" data-msg-on="Ahora seguís a @jazy_ts.28"
-            data-msg-off="Dejaste de seguir a @jazy_ts.28">Seguir</button>
-          <a href="./pagconfiguracion.html" class="btn btn-outline-secondary btn-violeta">
-            Editar perfil
-          </a>
+        <div class="col-auto">
+          <button type="button" class="btn btn-primary" id="btn-seguir-perfil" aria-pressed="false">Seguir</button>
+          <button type="button" class="btn btn-outline-secondary btn-violeta" data-bs-toggle="offcanvas"
+            data-bs-target="#panel-mensajes" aria-controls="panel-mensajes">
+            Mensaje
+          </button>
         </div>
       </div>
       <!-- DATOS NUMÉRICOS -->
@@ -198,10 +190,6 @@
         <div class="col-auto me-3">
           <span class="fw-bold d-block h5 mb-0">34</span>
           <small class="description">Siguiendo</small>
-        </div>
-        <div class="col-auto me-3">
-          <span class="fw-bold d-block h5 mb-0">18</span>
-          <small class="description">Amigos</small>
         </div>
       </div>
     </section>
@@ -242,12 +230,6 @@
           <button class="nav-link" id="likes-tab" data-bs-toggle="tab" data-bs-target="#tab-likes" type="button"
             role="tab">
             Likes
-          </button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" id="estadisticas-tab" data-bs-toggle="tab" data-bs-target="#tab-estadisticas"
-            type="button" role="tab">
-            Estadísticas
           </button>
         </li>
       </ul>
@@ -308,102 +290,9 @@
               </div>
             </article>
             <article class="mb-5">
-              <h2 class="subtitulo">artistas favoritos</h2>
-              <div class="d-flex gap-3 overflow-auto pb-2 artistas-favoritos">
-                <a href="./artista.html?id=harry-styles" class="artista-fav">
-                  <img src="../assets/img/proxconciertos/harrystyles-proxconcierto.jpeg" class="rounded-circle" alt="Harry Styles" />
-                  <span>Harry Styles</span>
-                </a>
-                <a href="./artista.html?id=sabrina-carpenter" class="artista-fav">
-                  <img src="../assets/img/proxconciertos/sabrinacarpenter-concierto.avif" class="rounded-circle" alt="Sabrina Carpenter" />
-                  <span>Sabrina Carpenter</span>
-                </a>
-                <a href="./artista.html?id=the-weeknd" class="artista-fav">
-                  <img src="../assets/img/theweeknd-hd.jpg" class="rounded-circle" alt="The Weeknd" />
-                  <span>The Weeknd</span>
-                </a>
-                <a href="./artista.html?id=arctic-monkeys" class="artista-fav">
-                  <img src="../assets/img/articmonkeys-banner.jpg" class="rounded-circle" alt="Arctic Monkeys" />
-                  <span>Arctic Monkeys</span>
-                </a>
-                <a href="./artista.html?id=taylor-swift" class="artista-fav">
-                  <img src="../assets/img/proxconciertos/taylorswift-proxconcierto.jpg" class="rounded-circle" alt="Taylor Swift" />
-                  <span>Taylor Swift</span>
-                </a>
-              </div>
-            </article>
-            <article class="mb-5">
-              <h2 class="subtitulo">géneros favoritos</h2>
-              <div class="d-flex flex-wrap gap-2">
-                <a href="./explorar.html?genero=Pop" class="genero-fav">Pop</a>
-                <a href="./explorar.html?genero=Indie" class="genero-fav">Indie</a>
-                <a href="./explorar.html?genero=R%26B" class="genero-fav">R&amp;B</a>
-                <a href="./explorar.html?genero=Rock" class="genero-fav">Rock</a>
-                <a href="./explorar.html?genero=Metal" class="genero-fav">Metal</a>
-              </div>
-            </article>
-            <article class="mb-5">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="subtitulo">playlists creadas</h2>
-                <small class="datos">4</small>
-              </div>
-              <div class="d-flex gap-3 overflow-auto pb-2">
-                <a href="./error404.html" class="playlist-perfil">
-                  <img src="../assets/img/playlist/vibrasdelatarde-playlist.webp" class="rounded" alt="Portada playlist" />
-                  <span>Para llorar tranqui</span>
-                  <small class="datos">24 canciones</small>
-                </a>
-                <a href="./error404.html" class="playlist-perfil">
-                  <img src="../assets/img/playlist/summernights-playlist.jpg" class="rounded" alt="Portada playlist" />
-                  <span>1D forever</span>
-                  <small class="datos">41 canciones</small>
-                </a>
-                <a href="./error404.html" class="playlist-perfil">
-                  <img src="../assets/img/playlist/lofihiphop-playlist.jpg" class="rounded" alt="Portada playlist" />
-                  <span>Estudiar</span>
-                  <small class="datos">18 canciones</small>
-                </a>
-                <a href="./error404.html" class="playlist-perfil">
-                  <img src="../assets/img/playlist/partymode-playlist.avif" class="rounded" alt="Portada playlist" />
-                  <span>Previa</span>
-                  <small class="datos">30 canciones</small>
-                </a>
-              </div>
-            </article>
-            <article class="mb-5">
-              <h2 class="subtitulo">insignias obtenidas</h2>
-              <div class="d-flex flex-wrap gap-3">
-                <div class="insignia" title="Escuchaste un álbum 100 veces">
-                  <i class="bi bi-trophy-fill"></i>
-                  <span>Fan absoluta</span>
-                  <small>Un álbum 100 veces</small>
-                </div>
-                <div class="insignia" title="Escribiste 50 reseñas">
-                  <i class="bi bi-pen-fill"></i>
-                  <span>Crítica</span>
-                  <small>50 reseñas</small>
-                </div>
-                <div class="insignia" title="Fuiste a 5 conciertos">
-                  <i class="bi bi-ticket-perforated-fill"></i>
-                  <span>Concertera</span>
-                  <small>5 conciertos</small>
-                </div>
-                <div class="insignia" title="Escuchaste 10 géneros distintos">
-                  <i class="bi bi-compass-fill"></i>
-                  <span>Exploradora</span>
-                  <small>10 géneros</small>
-                </div>
-                <div class="insignia bloqueada" title="Escuchá música 7 días seguidos">
-                  <i class="bi bi-lock-fill"></i>
-                  <span>Racha</span>
-                  <small>7 días seguidos</small>
-                </div>
-              </div>
-            </article>
-            <article class="mb-5">
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="subtitulo">actividad reciente</h2>
-                <a href="./error404.html" class="mas small">más</a>
+                <a href="#tab-actividad" class="mas small" data-ir-tab="#actividad-tab">más</a>
               </div>
               <div class="d-flex gap-2 overflow-auto">
                 <div class="item-card position-relative overflow-hidden rounded">
@@ -481,7 +370,7 @@
             <article class="mb-5">
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="subtitulo">reseñas recientes</h2>
-                <a href="./error404.html" class="mas small">más</a>
+                <a href="#tab-reviews" class="mas small" data-ir-tab="#reviews-tab">más</a>
               </div>
               <div class="d-flex gap-3 mb-4">
                 <img src="../assets/img/hdigh.jpg" class="rounded" height="70" alt="Portada" />
@@ -506,7 +395,7 @@
                     myself to myself" te entiendo Louis, yo también hablo
                     sola.
                   </p>
-                  <small class="datos">♡ Me gusta · 5</small>
+                  <button type="button" class="datos btn-review-like" data-likes="5" aria-pressed="false">♡ Me gusta · 5</button>
                 </div>
               </div>
               <div class="d-flex gap-3 mb-4">
@@ -532,7 +421,7 @@
                     vivo es otra especie de dolor. Mi vida resumida en una
                     canción.
                   </p>
-                  <small class="datos">♡ Me gusta · 1</small>
+                  <button type="button" class="datos btn-review-like" data-likes="1" aria-pressed="false">♡ Me gusta · 1</button>
                 </div>
               </div>
             </article>
@@ -637,26 +526,6 @@
                   <span class="num">3</span>
                 </li>
               </ul>
-            </article>
-            <article class="mb-5">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="subtitulo">amigos</h2>
-                <small class="datos">18</small>
-              </div>
-              <div class="d-flex flex-column gap-2">
-                <a href="./comunidad.html" class="amigo-perfil">
-                  <img src="../assets/img/avatar/photo-1438761681033-6461ffad8d80.avif" class="rounded-circle" alt="" />
-                  <span>@valentinamusic</span><small>92% compatible</small>
-                </a>
-                <a href="./comunidad.html" class="amigo-perfil">
-                  <img src="../assets/img/avatar/photo-1494790108377-be9c29b29330.avif" class="rounded-circle" alt="" />
-                  <span>@sofi_popstar</span><small>95% compatible</small>
-                </a>
-                <a href="./comunidad.html" class="amigo-perfil">
-                  <img src="../assets/img/avatar/gato.avif" class="rounded-circle" alt="" />
-                  <span>@michi.music</span><small>88% compatible</small>
-                </a>
-              </div>
             </article>
             <article class="mb-5">
               <div class="d-flex justify-content-between align-items-center mb-3">
@@ -911,11 +780,9 @@
               </div>
             </div>
             <div class="text-center mt-4">
-              <a href="./error404.html">
-                <button class="btn btn-outline-secondary btn-violeta">
-                  Cargar actividad anterior
-                </button>
-              </a>
+              <button type="button" class="btn btn-outline-secondary btn-violeta" id="cargar-actividad">
+                Cargar actividad anterior
+              </button>
             </div>
           </section>
           <aside class="col-lg-3 ms-auto ps-lg-3">
@@ -980,9 +847,9 @@
           <span class="text-review">498 canciones</span>
           <div class="d-flex align-items-center gap-2">
             <span class="datos small">Ordenar por:</span>
-            <button class="btn btn-sort active">Reciente</button>
-            <button class="btn btn-sort">Valoración</button>
-            <button class="btn btn-sort">Nombre</button>
+            <button type="button" class="btn btn-sort active">Reciente</button>
+            <button type="button" class="btn btn-sort">Valoración</button>
+            <button type="button" class="btn btn-sort">Nombre</button>
           </div>
         </div>
         <div class="d-flex flex-wrap gap-3 grid-canciones">
@@ -1571,7 +1438,7 @@
           <span class="text-review">3 reseñas</span>
           <div class="d-flex align-items-center gap-2">
             <span class="datos small">Ordenar por:</span>
-            <button class="btn btn-sort active">Más reciente</button>
+            <button type="button" class="btn btn-sort active">Más reciente</button>
           </div>
         </div>
         <div class="d-flex gap-3 mb-4">
@@ -1599,8 +1466,8 @@
               to myself" te entiendo Louis, yo también hablo sola.
             </p>
             <div class="d-flex gap-3 text-secondary small">
-              <span class="datos cursor-pointer">♡ Me gusta · 5</span>
-              <span class="datos cursor-pointer">Comentar</span>
+              <button type="button" class="datos btn-review-like" data-likes="5" aria-pressed="false">♡ Me gusta · 5</button>
+              <button type="button" class="datos btn-review-comentar">Comentar</button>
             </div>
           </div>
         </div>
@@ -1630,8 +1497,8 @@
               especie de dolor. Mi vida resumida en una canción.
             </p>
             <div class="d-flex gap-3 text-secondary small">
-              <span class="datos cursor-pointer">♡ Me gusta · 1</span>
-              <span class="datos cursor-pointer">Comentar</span>
+              <button type="button" class="datos btn-review-like" data-likes="1" aria-pressed="false">♡ Me gusta · 1</button>
+              <button type="button" class="datos btn-review-comentar">Comentar</button>
             </div>
           </div>
         </div>
@@ -1660,8 +1527,8 @@
               haciendo para hacer el bailecito.
             </p>
             <div class="d-flex gap-3 text-secondary small">
-              <span class="datos cursor-pointer">♡ Me gusta · 3</span>
-              <span class="datos cursor-pointer">Comentar</span>
+              <button type="button" class="datos btn-review-like" data-likes="3" aria-pressed="false">♡ Me gusta · 3</button>
+              <button type="button" class="datos btn-review-comentar">Comentar</button>
             </div>
           </div>
         </div>
@@ -1673,11 +1540,10 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
           <span class="text-review">15 canciones en tu lista</span>
           <div class="d-flex align-items-center gap-2">
-            <a href="./error404.html">
-              <button class="btn btn-outline-secondary btn-violeta">
-                + Agregar canción
-              </button>
-            </a>
+            <button type="button" class="btn btn-outline-secondary btn-violeta" data-bs-toggle="modal"
+              data-bs-target="#modal-agregar-cancion">
+              + Agregar canción
+            </button>
           </div>
         </div>
         <div class="d-flex flex-wrap gap-3 grid-canciones">
@@ -2037,7 +1903,7 @@
               <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2049,7 +1915,7 @@
               <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2061,7 +1927,7 @@
               <img src="../assets/img/lp1.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2073,7 +1939,7 @@
               <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2085,7 +1951,7 @@
               <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2097,7 +1963,7 @@
               <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2109,7 +1975,7 @@
               <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2121,7 +1987,7 @@
               <img src="../assets/img/kisco.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2133,7 +1999,7 @@
               <img src="../assets/img/if.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2145,7 +2011,7 @@
               <img src="../assets/img/hw.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2157,7 +2023,7 @@
               <img src="../assets/img/fitf.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2169,7 +2035,7 @@
               <img src="../assets/img/mbf.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2181,7 +2047,7 @@
               <img src="../assets/img/uan.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2193,7 +2059,7 @@
               <img src="../assets/img/four.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2205,7 +2071,7 @@
               <img src="../assets/img/harry-s-house.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2217,7 +2083,7 @@
               <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2229,7 +2095,7 @@
               <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2241,7 +2107,7 @@
               <img src="../assets/img/teardrops.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2253,7 +2119,7 @@
               <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2265,7 +2131,7 @@
               <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2277,7 +2143,7 @@
               <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2289,7 +2155,7 @@
               <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2301,7 +2167,7 @@
               <img src="../assets/img/dd.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2313,7 +2179,7 @@
               <img src="../assets/img/tc.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2325,7 +2191,7 @@
               <img src="../assets/img/yspsfagsil.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2337,7 +2203,7 @@
               <img src="../assets/img/yspsfagsil.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2349,7 +2215,7 @@
               <img src="../assets/img/eics-fwd.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
-                  <span><i class="bi bi-heart-fill"></i></span>
+                  <button type="button" class="btn-quitar-like" aria-label="Quitar de me gusta"><i class="bi bi-heart-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -2358,109 +2224,64 @@
           </div>
         </div>
       </div>
-
-      <!-- PESTAÑA 7: ESTADÍSTICAS SEMANALES -->
-      <div class="tab-pane fade" id="tab-estadisticas" role="tabpanel" aria-labelledby="estadisticas-tab">
-        <div class="row g-4">
-          <div class="col-12 col-lg-7">
-            <h2 class="subtitulo">tiempo de escucha esta semana</h2>
-            <p class="description small mb-3">23,7 horas en total · 12% más que la semana pasada</p>
-            <div class="grafico-barras" id="perfil-grafico-semana" role="img"
-              aria-label="Horas escuchadas por día de la semana"></div>
-          </div>
-          <div class="col-12 col-lg-5">
-            <h2 class="subtitulo">géneros de la semana</h2>
-            <p class="description small mb-3">Porcentaje de lo escuchado</p>
-            <div class="grafico-horizontal" id="perfil-grafico-generos"></div>
-          </div>
-          <div class="col-12">
-            <h2 class="subtitulo">lo más escuchado de la semana</h2>
-            <div class="row g-3">
-              <div class="col-12 col-md-4">
-                <div class="stat-semana">
-                  <img src="../assets/img/proxconciertos/harrystyles-proxconcierto.jpeg" class="rounded-circle" alt="" />
-                  <div><small class="description">Artista</small><span>Harry Styles</span><small class="datos">32% · 96 reproducciones</small></div>
-                </div>
-              </div>
-              <div class="col-12 col-md-4">
-                <div class="stat-semana">
-                  <img src="../assets/img/harry-s-house.jpg" class="rounded" alt="" />
-                  <div><small class="description">Álbum</small><span>Harry's House</span><small class="datos">21% · 63 reproducciones</small></div>
-                </div>
-              </div>
-              <div class="col-12 col-md-4">
-                <div class="stat-semana">
-                  <img src="../assets/img/hdigh.jpg" class="rounded" alt="" />
-                  <div><small class="description">Canción</small><span>Sanity</span><small class="datos">9% · 27 reproducciones</small></div>
-                </div>
-              </div>
+    </div>
+  </main>
+    <!-- MODAL: AGREGAR CANCIÓN A LA WATCHLIST -->
+    <div class="modal fade lg-modal" id="modal-agregar-cancion" tabindex="-1" aria-labelledby="titulo-agregar-cancion" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="form-agregar-cancion" novalidate>
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="titulo-agregar-cancion">Agregar canción a tu watchlist</h2>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
-          </div>
+            <div class="modal-body">
+              <label for="buscar-cancion-watchlist" class="form-label">Buscá una canción</label>
+              <input class="form-control" list="lista-canciones-watchlist" id="buscar-cancion-watchlist"
+                placeholder="Ej: Blinding Lights" autocomplete="off" required />
+              <datalist id="lista-canciones-watchlist"></datalist>
+              <div class="invalid-feedback">Elegí una canción de la lista.</div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary btn-violeta" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Agregar</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
-  </main>
   <footer>
-      <div id="footerinfo-container" class="container">
-        <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div id="footer-logo">
-              <a href="../index.html">
-                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
-                <span>Listengram</span>
-              </a>
-            </div>
-            <div id="footer-description">
-              <p>
-                Puntuá música, descubrí artistas y conectá con personas que
-                comparten tu gusto musical.
-              </p>
-            </div>
-            <div class="footer-nav-column">
-              <a href="./acercadenosotros.html">Acerca de nosotros</a>
-              <a href="./explorar.html">Explorar música</a>
-              <a href="./error404.html">Términos y condiciones</a>
-            </div>
+      <div id="footerinfo-container">
+        <div id="footer-info">
+          <div id="footer-logo">
+            <a href="../index.html">
+              <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
+              <span>Listengram</span>
+            </a>
           </div>
-
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div class="footer-nav-column">
-              <h3>REDES SOCIALES</h3>
-              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
-              <div id="footer-socialmedia">
-                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
-                  <i class="bi bi-twitter-x"></i>
-                </a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-                  <i class="bi bi-instagram"></i>
-                </a>
-                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
-                  <i class="bi bi-youtube"></i>
-                </a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-                  <i class="bi bi-facebook"></i>
-                </a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
-                  <i class="bi bi-tiktok"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div class="footer-nav-column">
-              <h3>CONTACTO</h3>
-              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
-              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
-              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
-              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
-            </div>
+          <div id="footer-description">
+            <p>Puntuá música, descubrí artistas y conectate con personas que comparten tu gusto musical.</p>
           </div>
         </div>
+        <nav id="footer-nav" aria-label="Links del pie de página">
+          <div class="footer-nav-column">
+            <h3>EMPRESA</h3>
+            <a href="./acercadenosotros.html">Acerca de nosotros</a>
+            <a href="./error404.html">Blog</a>
+            <a href="./error404.html">Prensa</a>
+            <a href="./error404.html">Empleos</a>
+          </div>
+          <div class="footer-nav-column">
+            <h3>SOPORTE</h3>
+            <a href="./contacto.html">Contáctanos</a>
+            <a href="./error404.html">Ayuda</a>
+            <a href="./pagconfiguracion-privacidad.html">Privacidad</a>
+            <a href="./error404.html">Términos</a>
+          </div>
+        </nav>
       </div>
-
       <div id="footer-coopyright">
-        <p>© 2026 Listengram. Todos los derechos reservados.</p>
+        <p>© 2025 Listengram · Todos los derechos reservados</p>
       </div>
     </footer>
     <script

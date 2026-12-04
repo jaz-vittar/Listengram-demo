@@ -177,41 +177,62 @@ textarea.form-control {
     width: 100%;
 }
 
-.contacto-otras-vias p .bi {
-    color: #c05090;
-    margin-right: 6px;
+.contacto {
+    padding-top: 48px;
+    padding-bottom: 48px;
 }
 
-.contacto-redes {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
+/* Encabezado arriba de la tarjeta (mockup) */
+.contacto-encabezado {
+    margin-bottom: 28px;
 }
 
-.contacto-redes a {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid rgba(168, 85, 247, 0.35);
+.contacto-eyebrow {
+    display: block;
+    color: #a855f7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.contacto-encabezado h1 {
+    color: #f0e6f6;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 36px);
+    margin-bottom: 10px;
+}
+
+.contacto-encabezado .subtitulo {
+    color: #8a6a94;
+    font-size: 15px;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.requerido-rojo {
+    color: #fb923c;
+}
+
+.contacto-otras-vias a.correo-contacto {
+    display: inline-block;
     color: #c4a8da;
-    transition: 0.2s ease;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
 }
 
-.contacto-redes a:hover {
-    background: rgba(168, 85, 247, 0.2);
-    color: #ffffff;
+.contacto-otras-vias a.correo-contacto:hover {
+    color: #c084fc;
 }
 
-.mensaje-enviado {
-    text-align: center;
-    padding: 30px 10px;
-    color: #c4a8da;
-}
+@media (max-width: 575.98px) {
+    .contacto-card {
+        padding: 28px 20px;
+    }
 
-.mensaje-enviado .bi {
-    font-size: 3rem;
-    color: #22c55e;
+    .contacto-otras-vias {
+        padding: 18px 20px;
+    }
 }

@@ -333,232 +333,106 @@ body {
     align-items: flex-end;
     padding: 8px;
 }
-
-/* ===== AGREGADOS ===== */
-.ubicacion-perfil {
-    font-size: 14px;
-    margin-top: 4px;
+/* ===== AGREGADOS: botones funcionales ===== */
+.btn-review-like,
+.btn-review-comentar {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
-.botones-perfil {
+.btn-review-like:hover,
+.btn-review-comentar:hover,
+.btn-review-like.activo {
+    color: #c05090;
+}
+
+.form-comentario-review {
     display: flex;
     gap: 8px;
-    flex-wrap: wrap;
+    margin-top: 10px;
 }
 
-.botones-perfil .btn-primary {
-    margin-right: 0;
-}
-
-.btn-primary.activo {
-    background-image: none;
-    background-color: rgba(34, 197, 94, 0.2);
-    color: #22C55E;
-    border: 1px solid rgba(34, 197, 94, 0.5);
-}
-
-/* Artistas favoritos */
-.artista-fav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    width: 96px;
-    flex-shrink: 0;
-    text-decoration: none;
-    color: #c4a8da;
-    font-size: 12px;
-    text-align: center;
-}
-
-.artista-fav img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border: 3px solid transparent;
-}
-
-.artista-fav:hover img {
-    border-color: #A855F7;
-}
-
-/* Géneros favoritos */
-.genero-fav {
-    color: #C084FC;
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    background-color: rgba(168, 85, 247, 0.1);
-    border-radius: 50rem;
-    padding: 4px 14px;
-    font-size: 13px;
-    text-decoration: none;
-}
-
-.genero-fav:hover {
-    background-color: rgba(168, 85, 247, 0.25);
+.form-comentario-review input {
+    flex: 1;
+    min-width: 0;
+    background-color: rgba(10, 1, 16, 0.7);
     color: #f0e6f6;
-}
-
-/* Playlists creadas */
-.playlist-perfil {
-    display: flex;
-    flex-direction: column;
-    width: 130px;
-    flex-shrink: 0;
-    text-decoration: none;
-    color: #f0e6f6;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 10px;
+    padding: 6px 12px;
     font-size: 14px;
 }
 
-.playlist-perfil img {
-    width: 130px;
-    height: 130px;
-    object-fit: cover;
-    margin-bottom: 6px;
+.form-comentario-review input:focus {
+    outline: none;
+    border-color: #a855f7;
 }
 
-.playlist-perfil:hover span {
-    color: #C084FC;
+.comentario-review {
+    font-size: 14px;
+    color: #c4a8da;
+    margin: 8px 0 0;
 }
 
-/* Insignias */
-.insignia {
-    width: 110px;
-    text-align: center;
-    padding: 14px 8px;
-    border-radius: 14px;
-    background: rgba(168, 85, 247, 0.08);
+.comentario-review strong {
+    color: #f0e6f6;
+}
+
+.btn-quitar-like {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+}
+
+#modal-agregar-cancion .modal-content {
+    background-color: #170619;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 16px;
+    color: #f0e6f6;
+}
+
+#modal-agregar-cancion .modal-header,
+#modal-agregar-cancion .modal-footer {
+    border-color: rgba(168, 85, 247, 0.15);
+}
+
+#modal-agregar-cancion .form-label {
+    color: #c084fc;
+    font-size: 14px;
+}
+
+#modal-agregar-cancion .form-control {
+    background-color: rgba(10, 1, 16, 0.7);
+    color: #ffffff;
     border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
-.insignia .bi {
-    display: block;
-    font-size: 1.8rem;
-    color: #C084FC;
-    margin-bottom: 4px;
+#modal-agregar-cancion .form-control::placeholder {
+    color: #8a6a94;
 }
 
-.insignia span {
-    display: block;
-    font-weight: 600;
-    font-size: 13px;
+/* Responsive: seguidores en varias filas y pestañas deslizables en celulares */
+#tab-perfil .row-cols-12 {
+    flex-wrap: wrap;
 }
 
-.insignia small {
-    color: #8A6A94;
-    font-size: 11px;
-}
-
-.insignia.bloqueada {
-    opacity: 0.45;
-}
-
-/* Amigos */
-.amigo-perfil {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: #c4a8da;
-    font-size: 14px;
-}
-
-.amigo-perfil img {
-    width: 40px;
-    height: 40px;
-    object-fit: cover;
-}
-
-.amigo-perfil small {
-    margin-left: auto;
-    color: #22C55E;
-}
-
-.amigo-perfil:hover span {
-    color: #C084FC;
-}
-
-/* Estadísticas semanales */
-.stat-semana {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    border-radius: 14px;
-    background-color: rgba(255, 255, 255, 0.03);
-}
-
-.stat-semana img {
-    width: 56px;
-    height: 56px;
-    object-fit: cover;
-}
-
-.stat-semana span {
-    display: block;
-    font-weight: 600;
-}
-
-.stat-semana small {
-    display: block;
-}
-
-/* La clase .fw-bold centra el texto; en las estadísticas no */
-#tab-estadisticas .fw-bold {
-    text-align: left;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 1199.98px) {
-    .grid-canciones {
-        grid-template-columns: repeat(6, 1fr);
-    }
-}
-
-@media (max-width: 767.98px) {
-    .grid-canciones {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    /* Las pestañas se pueden desplazar de costado */
+@media (max-width: 575.98px) {
     #profileTabs {
         flex-wrap: nowrap;
         overflow-x: auto;
-        overflow-y: hidden;
+        scrollbar-width: none;
     }
 
     #profileTabs .nav-link {
         white-space: nowrap;
     }
-
-    /* Canciones favoritas: desplazamiento horizontal */
-    #tab-perfil article > .d-flex.gap-2 {
-        overflow-x: auto;
-    }
-
-    #tab-perfil article > .d-flex.gap-2 .item-card {
-        min-width: 120px;
-    }
-
-    .activity-card {
-        flex-wrap: wrap;
-        gap: 6px;
-    }
 }
 
-@media (max-width: 575.98px) {
-    .grid-canciones {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .perfil .row.align-items-center {
-        row-gap: 14px;
-    }
-
-    .nom-usuario {
-        margin-right: 0;
-    }
-
-    .perfil .d-flex.align-items-center.gap-2 {
-        flex-wrap: wrap;
-    }
+/* El nombre y las insignias bajan de línea si no entran */
+.perfil .d-flex.align-items-center.gap-2 {
+    flex-wrap: wrap;
 }

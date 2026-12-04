@@ -52,13 +52,11 @@
           </div>
           <div class="nav-acciones">
             <form class="buscador-nav" action="./pages/explorar.html" role="search">
-              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+              <button type="button" class="btn-buscar" aria-label="Buscar" aria-expanded="false">
+                <i class="bi bi-search"></i>
+              </button>
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" tabindex="-1" />
             </form>
-            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
-              <i class="bi bi-search"></i>
-            </button>
-            <a href="./pages/login.html" class="btn-nav-login solo-invitado">Login</a>
-            <a href="./pages/registro.html" class="btn-nav-registro solo-invitado">Registro</a>
             <button
               type="button"
               class="btn-icono btn-mensajes solo-usuario"
@@ -90,7 +88,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item item-salir" href="./index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                  <a class="dropdown-item item-salir" href="./pages/login.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
                 </li>
               </ul>
             </div>
@@ -225,66 +223,37 @@
       </div>
     </main>
     <footer>
-      <div id="footerinfo-container" class="container">
-        <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div id="footer-logo">
-              <a href="./index.html">
-                <img src="./assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
-                <span>Listengram</span>
-              </a>
-            </div>
-            <div id="footer-description">
-              <p>
-                Puntuá música, descubrí artistas y conectá con personas que
-                comparten tu gusto musical.
-              </p>
-            </div>
-            <div class="footer-nav-column">
-              <a href="./pages/acercadenosotros.html">Acerca de nosotros</a>
-              <a href="./pages/explorar.html">Explorar música</a>
-              <a href="./pages/error404.html">Términos y condiciones</a>
-            </div>
+      <div id="footerinfo-container">
+        <div id="footer-info">
+          <div id="footer-logo">
+            <a href="./index.html">
+              <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
+              <span>Listengram</span>
+            </a>
           </div>
-
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div class="footer-nav-column">
-              <h3>REDES SOCIALES</h3>
-              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
-              <div id="footer-socialmedia">
-                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
-                  <i class="bi bi-twitter-x"></i>
-                </a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-                  <i class="bi bi-instagram"></i>
-                </a>
-                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
-                  <i class="bi bi-youtube"></i>
-                </a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-                  <i class="bi bi-facebook"></i>
-                </a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
-                  <i class="bi bi-tiktok"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4 footer-col">
-            <div class="footer-nav-column">
-              <h3>CONTACTO</h3>
-              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
-              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
-              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
-              <a href="./pages/contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
-            </div>
+          <div id="footer-description">
+            <p>Puntuá música, descubrí artistas y conectate con personas que comparten tu gusto musical.</p>
           </div>
         </div>
+        <nav id="footer-nav" aria-label="Links del pie de página">
+          <div class="footer-nav-column">
+            <h3>EMPRESA</h3>
+            <a href="./pages/acercadenosotros.html">Acerca de nosotros</a>
+            <a href="./pages/error404.html">Blog</a>
+            <a href="./pages/error404.html">Prensa</a>
+            <a href="./pages/error404.html">Empleos</a>
+          </div>
+          <div class="footer-nav-column">
+            <h3>SOPORTE</h3>
+            <a href="./pages/contacto.html">Contáctanos</a>
+            <a href="./pages/error404.html">Ayuda</a>
+            <a href="./pages/pagconfiguracion-privacidad.html">Privacidad</a>
+            <a href="./pages/error404.html">Términos</a>
+          </div>
+        </nav>
       </div>
-
       <div id="footer-coopyright">
-        <p>© 2026 Listengram. Todos los derechos reservados.</p>
+        <p>© 2025 Listengram · Todos los derechos reservados</p>
       </div>
     </footer>
     <script

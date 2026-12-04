@@ -6,7 +6,7 @@
   const $ = (id) => document.getElementById(id);
   const grilla = $("grilla-explorar");
   const buscador = $("buscador-explorar");
-  const POR_PAGINA = 15;
+  const RECOMENDADOS_VISIBLES = 16;
 
   // Acepta también "Canción", "Álbum", "Artista" en la URL
   const tipoURL = (LG.param("tipo") || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -16,7 +16,6 @@
     tipo: ["cancion", "album", "artista"].includes(tipoURL) ? tipoURL : "",
     orden: LG.param("orden") || "",
   };
-  let mostrados = POR_PAGINA;
 
   // Géneros del menú
   document.querySelector('[data-filtro="genero"]').innerHTML =
@@ -48,6 +47,7 @@
     "cancion:die-for-you", "album:after-hours", "cancion:i-wanna-be-yours", "cancion:bad-guy", "album:am",
     "cancion:blinding-lights", "album:when-we-all-fall-asleep", "cancion:as-it-was", "cancion:levitating", "album:short-n-sweet",
     "cancion:starboy-song", "cancion:eoo", "album:un-verano-sin-ti", "cancion:someday", "cancion:espresso",
+    "album:harrys-house",
   ];
 
   const ETIQUETA_TIPO = { cancion: "Canción", album: "Álbum", artista: "Artista" };
@@ -89,10 +89,9 @@
 
   function pintar() {
     const lista = filtrar();
-    grilla.innerHTML = lista.slice(0, mostrados).map(tarjeta).join("");
+    // Sin filtros se muestran los 16 recomendados; con filtros, todos los resultados
+    grilla.innerHTML = (hayFiltros() ? lista : lista.slice(0, RECOMENDADOS_VISIBLES)).map(tarjeta).join("");
     $("sin-resultados").classList.toggle("d-none", lista.length > 0);
-    $("ver-mas").hidden = lista.length <= mostrados;
-    $("limpiar-filtros").hidden = !hayFiltros();
 
     if (hayFiltros()) {
       $("titulo-resultados").textContent = estado.q.trim() ? `Resultados para "${estado.q.trim()}"` : "Resultados";
@@ -130,7 +129,6 @@
       const op = e.target.closest("[data-valor]");
       if (!op) return;
       estado[menu.dataset.filtro] = op.dataset.valor;
-      mostrados = POR_PAGINA;
       pintar();
     });
   });
@@ -138,27 +136,33 @@
   buscador.value = estado.q;
   buscador.addEventListener("input", () => {
     estado.q = buscador.value;
-    mostrados = POR_PAGINA;
     pintar();
   });
   $("form-explorar").addEventListener("submit", (e) => e.preventDefault());
 
-  const limpiar = () => {
+  document.querySelector("[data-limpiar]").addEventListener("click", () => {
     Object.assign(estado, { q: "", genero: "", tipo: "", orden: "" });
     buscador.value = "";
-    mostrados = POR_PAGINA;
-    pintar();
-  };
-  $("limpiar-filtros").addEventListener("click", limpiar);
-  document.querySelector("[data-limpiar]").addEventListener("click", limpiar);
-
-  $("ver-mas").addEventListener("click", () => {
-    mostrados += POR_PAGINA;
     pintar();
   });
 
-  // Playlists
-  $("grilla-playlists").innerHTML = LG_DATA.playlists.map((p) => LGT.playlist(p, "explorar")).join("");
+  // Playlists: se ven 4 y "Ver todas" muestra el resto
+  const PLAYLISTS_VISIBLES = 4;
+  const btnTodas = $("ver-todas-playlists");
+  let todas = false;
+  const pintarPlaylists = () => {
+    const lista = todas ? LG_DATA.playlists : LG_DATA.playlists.slice(0, PLAYLISTS_VISIBLES);
+    $("grilla-playlists").innerHTML = lista.map((p) => LGT.playlist(p, "explorar")).join("");
+    $("grilla-playlists").querySelectorAll("[data-lista]").forEach(actualizarBotonLista);
+    btnTodas.innerHTML = todas ? 'Ver menos <i class="bi bi-chevron-up"></i>' : 'Ver todas <i class="bi bi-chevron-right"></i>';
+    btnTodas.setAttribute("aria-expanded", todas ? "true" : "false");
+  };
+  btnTodas.hidden = LG_DATA.playlists.length <= PLAYLISTS_VISIBLES;
+  btnTodas.addEventListener("click", () => {
+    todas = !todas;
+    pintarPlaylists();
+  });
+  pintarPlaylists();
 
   pintar();
 })();

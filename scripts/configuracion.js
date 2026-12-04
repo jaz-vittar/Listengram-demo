@@ -1,21 +1,89 @@
 /* =========================================================
-   CONFIGURACIÓN: guardar cambios (simulado) y cuentas vinculadas
+   CONFIGURACIÓN: guardar cambios (simulado), foto, correo
+   oculto y cuentas vinculadas
    ========================================================= */
 (() => {
   const $ = (id) => document.getElementById(id);
+  const email = $("floatingEmail");
+  const pass = $("floatingPassword");
+  const desc = $("floatingTextarea");
 
   // Carga lo guardado anteriormente
   const guardado = LG.leer("lg_perfil", {});
-  if (guardado.email) $("floatingEmail").value = guardado.email;
+  let correo = guardado.email || "jazy@listengram.com";
   if (guardado.pais) $("floatingPais").value = guardado.pais;
-  if (guardado.provincia) $("floatingProvincia").value = guardado.provincia;
-  if (guardado.descripcion) $("floatingTextarea").value = guardado.descripcion;
+  if (guardado.descripcion) desc.value = guardado.descripcion;
   if (guardado.idioma) $("floatingIdioma").value = guardado.idioma;
+  if (guardado.foto) document.querySelectorAll(".foto").forEach((img) => (img.src = guardado.foto));
+
   const s = LG.sesion();
-  if (s) document.querySelectorAll(".nombre, #floatingUser").forEach((el) => {
+  document.querySelectorAll(".nombre, #floatingUser").forEach((el) => {
     if (el.tagName === "INPUT") el.value = s.usuario;
     else el.firstChild.textContent = s.usuario + " ";
   });
+
+  // El correo se muestra oculto (ja********@gmail.com) y se ve completo al editarlo
+  const ocultar = (c) => {
+    const [u, d] = c.split("@");
+    return d ? u.slice(0, 2) + "*".repeat(Math.max(u.length - 2, 6)) + "@" + d : c;
+  };
+  email.value = ocultar(correo);
+  email.addEventListener("focus", () => (email.value = correo));
+  email.addEventListener("blur", () => {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+      correo = email.value.trim();
+      email.value = ocultar(correo);
+    }
+  });
+
+  // Los lápices ponen el campo en edición
+  document.querySelectorAll(".contenedor-hover-field .icono-editar").forEach((icono) => {
+    icono.setAttribute("role", "button");
+    icono.setAttribute("tabindex", "0");
+    icono.setAttribute("aria-label", "Editar campo");
+    const campo = icono.parentElement.querySelector("input, textarea");
+    const editar = () => {
+      campo.focus();
+      if (campo.type === "password") campo.select();
+    };
+    icono.addEventListener("click", editar);
+    icono.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), editar()));
+  });
+
+  // Lápiz del nombre: el nombre de usuario no se puede cambiar
+  const lapizNombre = document.querySelector(".contenedor-hover-inline .icono-editar");
+  if (lapizNombre) {
+    lapizNombre.setAttribute("role", "button");
+    lapizNombre.setAttribute("tabindex", "0");
+    lapizNombre.addEventListener("click", () =>
+      LG.toast("El nombre de usuario no se puede modificar por ahora", "bi-info-circle")
+    );
+  }
+
+  // Cambiar foto (se previsualiza y se guarda en el navegador)
+  const contFoto = document.querySelector(".contenedor-foto");
+  const inputFoto = $("input-foto");
+  if (contFoto && inputFoto) {
+    contFoto.addEventListener("click", () => inputFoto.click());
+    contFoto.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), inputFoto.click()));
+    inputFoto.addEventListener("change", () => {
+      const archivo = inputFoto.files[0];
+      if (!archivo) return;
+      if (!archivo.type.startsWith("image/")) return LG.toast("Elegí un archivo de imagen", "bi-exclamation-circle");
+      if (archivo.size > 1.5 * 1024 * 1024) return LG.toast("La imagen no puede pesar más de 1,5 MB", "bi-exclamation-circle");
+      const lector = new FileReader();
+      lector.onload = () => {
+        document.querySelectorAll(".foto").forEach((img) => (img.src = lector.result));
+        try {
+          LG.guardar("lg_perfil", { ...LG.leer("lg_perfil", {}), foto: lector.result });
+        } catch (e) {
+          /* sin espacio en localStorage: solo se previsualiza */
+        }
+        LG.toast("Foto de perfil actualizada", "bi-camera");
+      };
+      lector.readAsDataURL(archivo);
+    });
+  }
 
   const marcar = (el, ok) => {
     el.classList.toggle("is-invalid", !ok);
@@ -23,14 +91,10 @@
   };
 
   $("guardar-config").addEventListener("click", () => {
-    const email = $("floatingEmail");
-    const pass = $("floatingPassword");
-    const prov = $("floatingProvincia");
-    const desc = $("floatingTextarea");
+    if (document.activeElement === email) email.blur();
     const ok = [
-      marcar(email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())),
+      marcar(email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)),
       marcar(pass, pass.value.length >= 8),
-      marcar(prov, prov.value.trim().length >= 2),
       marcar(desc, desc.value.trim().length <= 160),
     ].every(Boolean);
     if (!ok) {
@@ -39,9 +103,9 @@
       return;
     }
     LG.guardar("lg_perfil", {
-      email: email.value.trim(),
+      ...LG.leer("lg_perfil", {}),
+      email: correo,
       pais: $("floatingPais").value,
-      provincia: prov.value.trim(),
       descripcion: desc.value.trim(),
       idioma: $("floatingIdioma").value,
     });

@@ -54,13 +54,11 @@
           </div>
           <div class="nav-acciones">
             <form class="buscador-nav" action="./explorar.html" role="search">
-              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+              <button type="button" class="btn-buscar" aria-label="Buscar" aria-expanded="false">
+                <i class="bi bi-search"></i>
+              </button>
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" tabindex="-1" />
             </form>
-            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
-              <i class="bi bi-search"></i>
-            </button>
-            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
-            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
             <button
               type="button"
               class="btn-icono btn-mensajes solo-usuario"
@@ -92,7 +90,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                  <a class="dropdown-item item-salir" href="./login.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
                 </li>
               </ul>
             </div>
@@ -147,23 +145,23 @@
       </div>
     </aside>
     <!-- FIN PANEL MENSAJES -->
-  <main class="container py-5">
-    <div class="row g-4">
-      <div class="col-12 config-header">
+  <main>
+    <div class="config-barra">
+      <div class="container config-header">
         <h1>
           <i class="bi bi-gear btn-violeta"></i>
           Configuración
         </h1>
-        <a href="./perfilusuario.html" class="text-decoration-none volver">
-          <i class="bi bi-chevron-left"></i>
-          Volver al perfil
-        </a>
       </div>
+    </div>
+    <div class="container py-5">
+    <div class="row g-4">
       <!-- SIDEBAR (Columna Izquierda) -->
       <aside class="col-lg-3">
         <div class="card-custom p-4">
           <div class="mb-3 center-img">
-            <div class="contenedor-foto">
+            <div class="contenedor-foto" role="button" tabindex="0" aria-label="Cambiar foto de perfil">
+              <input type="file" id="input-foto" accept="image/*" hidden />
               <img src="../assets/img/usuario.png" class="rounded-circle foto" width="100" height="100"
                 alt="Foto perfil" />
               <div class="overlay-foto rounded-circle">
@@ -185,7 +183,6 @@
             <a class="nav-link link-config" href="#vinculos">Conexiones</a>
             <a class="nav-link link-config" href="#privacidad">Privacidad</a>
             <a class="nav-link link-config" href="#preferencias">Preferencias</a>
-            <a class="nav-link link-config" href="#soporte">Soporte</a>
           </nav>
         </div>
       </aside>
@@ -243,11 +240,6 @@
               </select>
               <label for="floatingPais">País</label>
             </div>
-            <div class="form-floating">
-              <input type="text" class="form-control" id="floatingProvincia" value="Tucumán" maxlength="40" required />
-              <label for="floatingProvincia">Provincia / Estado</label>
-              <div class="invalid-feedback">Ingresá tu provincia o estado.</div>
-            </div>
             <div class="form-floating contenedor-hover-field">
               <textarea class="form-control" id="floatingTextarea" maxlength="160">
 Amante de la música. Explorando géneros desde el pop hasta el metal 🎵</textarea>
@@ -299,6 +291,20 @@ Amante de la música. Explorando géneros desde el pop hasta el metal 🎵</text
                 </div>
                 <div>
                   <h3 class="h6 mb-0 fw-bold">Apple Music</h3>
+                  <span class="estado-cuenta desconectado"><i class="bi bi-circle circulos"></i> No conectado</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline-morado btn-sm rounded-3 px-3 btn-conexion">
+                Conectar
+              </button>
+            </div>
+            <div class="card-custom p-3 d-flex align-items-center justify-content-between cuentas">
+              <div class="d-flex align-items-center gap-3">
+                <div class="icono-box bg-lastfm">
+                  <i class="bi bi-broadcast"></i>
+                </div>
+                <div>
+                  <h3 class="h6 mb-0 fw-bold">Last.fm</h3>
                   <span class="estado-cuenta desconectado"><i class="bi bi-circle circulos"></i> No conectado</span>
                 </div>
               </div>
@@ -374,6 +380,7 @@ Amante de la música. Explorando géneros desde el pop hasta el metal 🎵</text
           <button type="button" class="btn btn-primary fw-bold" id="guardar-config">Guardar cambios</button>
         </div>
       </section>
+    </div>
     </div>
   </main>
     <script

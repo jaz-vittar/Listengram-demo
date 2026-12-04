@@ -140,8 +140,7 @@ header .nav-link.active {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-icono:hover,
-header.buscando .btn-buscar {
+.btn-icono:hover {
   background-color: var(--lg-acento-suave);
   color: #ffffff;
 }
@@ -162,22 +161,52 @@ header.buscando .btn-buscar {
   text-align: center;
 }
 
-/* El buscador se despliega al tocar la lupa */
+/* El buscador: burbuja con la lupa a la izquierda que se despliega al tocarla */
 .buscador-nav {
-  width: 0;
-  overflow: hidden;
-  transition: width 0.3s ease;
-}
-
-.buscador-nav input {
-  width: 100%;
+  display: flex;
+  align-items: center;
+  width: 36px;
   height: 36px;
   border-radius: 50px;
   border: 1px solid var(--lg-borde);
-  background-color: rgba(89, 14, 65, 0.2);
+  background-color: rgba(89, 14, 65, 0.15);
+  overflow: hidden;
+  transition: width 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.buscador-nav:hover {
+  background-color: var(--lg-acento-suave);
+}
+
+.btn-buscar {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--lg-texto-2);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.buscador-nav:hover .btn-buscar,
+header.buscando .btn-buscar {
+  color: #ffffff;
+}
+
+.buscador-nav input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: none;
   color: var(--lg-texto);
   font-size: 0.85rem;
-  padding: 0 16px;
+  padding: 0 14px 0 2px;
   outline: none;
 }
 
@@ -185,12 +214,17 @@ header.buscando .btn-buscar {
   color: var(--lg-apagado);
 }
 
-.buscador-nav input:focus {
-  border-color: var(--lg-rosa);
+.buscador-nav input::-webkit-search-cancel-button {
+  filter: invert(0.6);
 }
 
 header.buscando .buscador-nav {
-  width: 230px;
+  width: 260px;
+  background-color: rgba(89, 14, 65, 0.25);
+}
+
+header.buscando .buscador-nav:focus-within {
+  border-color: var(--lg-rosa);
 }
 
 .btn-avatar {
@@ -212,42 +246,6 @@ header.buscando .buscador-nav {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-}
-
-/* Login / Registro (visitante) */
-.btn-nav-login,
-.btn-nav-registro {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.btn-nav-login {
-  color: var(--lg-texto-2);
-  border: 1px solid var(--lg-borde);
-}
-
-.btn-nav-login:hover {
-  color: #ffffff;
-  background-color: rgba(89, 14, 65, 0.3);
-}
-
-.btn-nav-registro {
-  color: #ffffff;
-  background-color: var(--lg-acento);
-  border: 1px solid var(--lg-acento);
-}
-
-.btn-nav-registro:hover {
-  color: #ffffff;
-  background-color: #74145a;
 }
 
 /* Lo que se ve según haya sesión iniciada o no */
@@ -340,10 +338,6 @@ header .navbar-toggler:focus {
 
   .nav-acciones {
     gap: 6px;
-  }
-
-  .btn-nav-registro {
-    display: none;
   }
 
   /* El buscador abierto ocupa el lugar del logo */
@@ -692,98 +686,62 @@ header .navbar-toggler:focus {
 footer {
   display: grid;
   grid-template-rows: auto auto;
-  border-top: 1px solid #590e41;
+  border-top: 1px solid var(--lg-borde-suave);
+  background-color: #0b0210;
   margin-top: 1em;
 }
 
-/* 3 columnas (Bootstrap): 1 en mobile, 2 en tablet, 3 en desktop */
 #footerinfo-container {
-  padding-top: min(6vw, 48px);
-  padding-bottom: min(6vw, 40px);
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: min(6vw, 48px) min(5vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
 }
 
-.footer-texto,
-.footer-dato {
-  color: #9a6090;
-  font-family: "DM Sans", sans-serif;
-  font-size: 14px;
-  margin: 0;
-}
-
-.footer-dato .bi {
-  color: rgb(192, 80, 144);
-  margin-right: 6px;
+#footer-info {
+  max-width: 420px;
 }
 
 #footer-logo {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
 }
 
 #footer-logo a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 12px;
   text-decoration: none;
 }
 
-#footer-logo img {
+#footer-logo .logo-circulo {
   width: 40px;
   height: 40px;
+  font-size: 1.05rem;
 }
 
-#footer-logo span {
+#footer-logo span:last-child {
   font-size: 1.2rem;
   font-weight: 700;
   color: #f0e6f6;
 }
 
 #footer-description p {
-  color: #9a6090;
+  color: #4a1a45;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.75rem;
-  margin: 0 0 16px;
-}
-
-#footer-coopyright {
-  border-top: 1px solid #590e41;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 1.5rem;
-}
-
-#footer-coopyright p {
-  color: #9a6090;
-  font-family: "DM Sans", sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
   margin: 0;
 }
 
-#footer-socialmedia {
-  display: flex;
-  gap: 10px;
-}
-
-#footer-socialmedia a {
-  border: 1px solid rgba(144, 60, 120, 0.3);
-  padding: 1em;
-  border-radius: 50%;
-  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.05);
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 200ms ease;
-}
-
-#footer-socialmedia .bi {
-  font-size: 1rem;
-  color: #9a6090;
-}
-
-#footer-socialmedia a:hover {
-  background-color: #220618;
+#footer-nav {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: clamp(48px, 10vw, 120px);
+  margin-right: min(8vw, 140px);
 }
 
 .footer-nav-column {
@@ -793,25 +751,45 @@ footer {
 }
 
 .footer-nav-column h3 {
-  color: rgb(89, 14, 65);
+  color: var(--lg-violeta);
   font-family: "Outfit", sans-serif;
-  font-size: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 4px;
 }
 
 .footer-nav-column a {
   text-decoration: none;
-  color: #9a6090;
-  font-family: "DM Sans", sans-serif;
-  font-size: 14px;
+  color: var(--lg-violeta);
+  font-size: 0.95rem;
   transition: 200ms ease;
 }
 
 .footer-nav-column a:hover {
-  color: #d4aac8;
+  color: #f0e6f6;
 }
 
-#footer-socialmedia a:hover .bi {
-  color: #d4aac8;
+#footer-coopyright {
+  border-top: 1px solid var(--lg-borde-suave);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+}
+
+#footer-coopyright p {
+  color: #4a1a45;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  #footer-nav {
+    margin-right: 0;
+  }
 }
 
 /* FIN FOOTER */
@@ -1157,23 +1135,36 @@ a.lg-tag:hover {
 .tarjeta-mini {
   display: block;
   width: 150px;
-  text-decoration: none;
   color: inherit;
+}
+
+.tarjeta-mini-img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background-color: var(--lg-tarjeta);
+}
+
+.tarjeta-mini-img a {
+  display: block;
 }
 
 .tarjeta-mini img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 10px;
-  background-color: var(--lg-tarjeta);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: block;
 }
 
-.tarjeta-mini:hover img {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(89, 14, 65, 0.45);
+.tarjeta-mini-texto {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjeta-mini-texto:hover h3 {
+  text-decoration: underline;
 }
 
 .tarjeta-mini h3 {
@@ -1209,14 +1200,46 @@ a.lg-tag:hover {
   color: inherit;
   text-align: left;
   padding: 0;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 .tarjeta-playlist:hover,
 .tarjeta-recomendado:hover,
 .tarjeta-concierto:hover {
-  transform: translateY(-3px);
   border-color: rgba(192, 80, 144, 0.55);
+}
+
+/* Animación original al pasar el cursor: la imagen se agranda y se oscurece */
+.tarjeta-mini-img,
+.tarjeta-playlist-img,
+.tarjeta-recomendado-img,
+.tarjeta-concierto-img {
+  display: block;
+  overflow: hidden;
+}
+
+.tarjeta-mini img,
+.tarjeta-playlist img,
+.tarjeta-recomendado img,
+.tarjeta-concierto img,
+.tarjeta-explorar-img img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.tarjeta-mini:hover img,
+.tarjeta-playlist:hover img,
+.tarjeta-recomendado:hover img,
+.tarjeta-concierto:hover img,
+.tarjeta-explorar:hover .tarjeta-explorar-img img {
+  transform: scale(1.08);
+  filter: brightness(0.75);
+}
+
+.tarjeta-playlist .tarjeta-cuerpo {
+  border: none;
+  background: none;
+  text-align: left;
+  color: inherit;
 }
 
 .tarjeta-playlist img,
@@ -1308,7 +1331,7 @@ a.lg-tag:hover {
   cursor: pointer;
 }
 
-.tarjeta-playlist > img {
+.tarjeta-playlist-img img {
   height: 112px;
 }
 
@@ -1328,7 +1351,7 @@ a.lg-tag:hover {
   background: none;
 }
 
-.tarjeta-playlist-img img {
+.tarjeta-playlist.explorar .tarjeta-playlist-img img {
   height: 130px;
 }
 
@@ -1356,8 +1379,11 @@ a.lg-tag:hover {
 
 .btn-corazon {
   position: absolute;
+  z-index: 2;
   top: 8px;
   right: 8px;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.2s ease;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -1373,6 +1399,23 @@ a.lg-tag:hover {
 .btn-corazon:hover,
 .btn-corazon.activo {
   color: var(--lg-rosa);
+}
+
+/* El corazón aparece al pasar el cursor (o si ya está marcado / con foco) */
+.tarjeta-mini:hover .btn-corazon,
+.tarjeta-playlist:hover .btn-corazon,
+.tarjeta-recomendado:hover .btn-corazon,
+.tarjeta-concierto:hover .btn-corazon,
+.btn-corazon.activo,
+.btn-corazon:focus-visible {
+  opacity: 1;
+}
+
+/* En pantallas táctiles no hay "hover": el corazón se ve siempre */
+@media (hover: none) {
+  .btn-corazon {
+    opacity: 1;
+  }
 }
 
 /* Concierto */
@@ -1542,4 +1585,58 @@ a.lg-tag:hover {
     width: 84px;
     height: 84px;
   }
+}
+
+/* Celulares muy chicos: el encabezado de sección pasa a dos líneas si no entra */
+@media (max-width: 379.98px) {
+  .lg-seccion-cabecera {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* Celulares muy chicos: el navbar entra en una sola fila */
+@media (max-width: 379.98px) {
+  .nav-contenedor {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  header .navbar-brand {
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+
+  header .navbar-brand .logo-circulo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-acciones {
+    gap: 4px;
+  }
+
+  .btn-icono,
+  .buscador-nav,
+  header .navbar-toggler {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+  }
+
+  .btn-buscar {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .avatar-img {
+    width: 30px;
+    height: 30px;
+  }
+
+  header.buscando .buscador-nav {
+    width: calc(100vw - 130px);
+  }
+
 }

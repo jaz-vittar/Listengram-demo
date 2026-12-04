@@ -150,7 +150,8 @@ const LG = (() => {
   };
 
   /* ---------- Sesión simulada ---------- */
-  const sesion = () => leer("lg_sesion", null);
+  const SESION_DEMO = { usuario: "jazy_ts.28", nombre: "Jazmín", email: "jazy@listengram.com", pais: "Argentina", provincia: "Tucumán" };
+  const sesion = () => leer("lg_sesion", null) || SESION_DEMO;
   const iniciarSesion = (datos) => {
     guardar("lg_sesion", datos);
     document.documentElement.classList.add("logueado");
@@ -191,22 +192,42 @@ const LGT = {
     </div>`;
   },
 
+  // Corazón que aparece al pasar el cursor sobre la imagen
+  corazon(lista, id, nombre) {
+    return `<button type="button" class="btn-corazon" data-lista="${lista}" data-id="${id}" data-nombre="${LG.escapar(nombre)}"
+        data-msg-on="Agregaste «${LG.escapar(nombre)}» a tus me gusta" aria-label="Me gusta">
+        <i class="bi bi-heart"></i>
+      </button>`;
+  },
+
   cancion(c) {
-    return `<a class="tarjeta-mini" href="${LG.pagina("cancion.html?id=" + c.id)}">
-      <img src="${LG.img(c.img)}" alt="Portada de ${LG.escapar(c.titulo)}" loading="lazy" />
-      <h3>${LG.escapar(c.titulo)}</h3>
-      <p>${LG.escapar(LG.nombreArtista(c))}</p>
+    const url = LG.pagina("cancion.html?id=" + c.id);
+    return `<article class="tarjeta-mini">
+      <div class="tarjeta-mini-img">
+        <a href="${url}"><img src="${LG.img(c.img)}" alt="Portada de ${LG.escapar(c.titulo)}" loading="lazy" /></a>
+        ${LGT.corazon("likes", c.id, c.titulo)}
+      </div>
+      <a href="${url}" class="tarjeta-mini-texto">
+        <h3>${LG.escapar(c.titulo)}</h3>
+        <p>${LG.escapar(LG.nombreArtista(c))}</p>
+      </a>
       ${LGT.rating(c.rating, c.votos)}
-    </a>`;
+    </article>`;
   },
 
   album(a) {
-    return `<a class="tarjeta-mini" href="${LG.pagina("album.html?id=" + a.id)}">
-      <img src="${LG.img(a.img)}" alt="Portada de ${LG.escapar(a.titulo)}" loading="lazy" />
-      <h3>${LG.escapar(a.titulo)}</h3>
-      <p>${LG.escapar(LG.nombreArtista(a))} · ${a.anio}</p>
+    const url = LG.pagina("album.html?id=" + a.id);
+    return `<article class="tarjeta-mini">
+      <div class="tarjeta-mini-img">
+        <a href="${url}"><img src="${LG.img(a.img)}" alt="Portada de ${LG.escapar(a.titulo)}" loading="lazy" /></a>
+        ${LGT.corazon("favoritos", "album:" + a.id, a.titulo)}
+      </div>
+      <a href="${url}" class="tarjeta-mini-texto">
+        <h3>${LG.escapar(a.titulo)}</h3>
+        <p>${LG.escapar(LG.nombreArtista(a))} · ${a.anio}</p>
+      </a>
       ${LGT.rating(a.rating)}
-    </a>`;
+    </article>`;
   },
 
   // variante "inicio": con estrellas | "explorar": con etiqueta, autor y botón
@@ -218,6 +239,7 @@ const LGT = {
           <img src="${LG.img(p.img)}" alt="" loading="lazy" />
           <span class="lg-badge">${p.etiqueta}</span>
         </button>
+        ${LGT.corazon("favoritos", "playlist:" + p.id, p.nombre)}
         <div class="tarjeta-cuerpo">
           <h3>${LG.escapar(p.nombre)}</h3>
           <p>por ${LG.escapar(autor)} · ${p.total} canciones</p>
@@ -225,14 +247,17 @@ const LGT = {
         </div>
       </article>`;
     }
-    return `<button type="button" class="tarjeta-playlist" data-playlist="${p.id}">
-      <img src="${LG.img(p.img)}" alt="" loading="lazy" />
-      <span class="tarjeta-cuerpo">
+    return `<article class="tarjeta-playlist">
+      <button type="button" class="tarjeta-playlist-img" data-playlist="${p.id}" aria-label="Ver playlist ${LG.escapar(p.nombre)}">
+        <img src="${LG.img(p.img)}" alt="" loading="lazy" />
+      </button>
+      ${LGT.corazon("favoritos", "playlist:" + p.id, p.nombre)}
+      <button type="button" class="tarjeta-cuerpo" data-playlist="${p.id}">
         <span class="titulo">${LG.escapar(p.nombre)}</span>
         <span class="sub">${p.total} canciones</span>
         ${LGT.rating(p.rating)}
-      </span>
-    </button>`;
+      </button>
+    </article>`;
   },
 
   recomendado(c, razon) {
@@ -240,10 +265,7 @@ const LGT = {
       <a href="${LG.pagina("cancion.html?id=" + c.id)}" class="tarjeta-recomendado-img">
         <img src="${LG.img(c.img)}" alt="Portada de ${LG.escapar(c.titulo)}" loading="lazy" />
       </a>
-      <button type="button" class="btn-corazon" data-lista="likes" data-id="${c.id}" data-nombre="${LG.escapar(c.titulo)}"
-        data-msg-on="Agregaste «${LG.escapar(c.titulo)}» a tus me gusta" aria-label="Me gusta">
-        <i class="bi bi-heart"></i>
-      </button>
+      ${LGT.corazon("likes", c.id, c.titulo)}
       <div class="tarjeta-cuerpo">
         <h3><a href="${LG.pagina("cancion.html?id=" + c.id)}">${LG.escapar(c.titulo)}</a></h3>
         <p>${LG.escapar(LG.nombreArtista(c))}</p>
@@ -262,6 +284,7 @@ const LGT = {
         <img src="${LG.img(c.img)}" alt="Concierto de ${LG.escapar(nombre)}" loading="lazy" />
         <span class="lg-badge">Próximo</span>
       </a>
+      ${LGT.corazon("favoritos", "concierto:" + c.id, LG.artista(c.artistaId) ? LG.artista(c.artistaId).nombre : "el concierto")}
       <div class="tarjeta-cuerpo">
         <h3><a href="${LG.pagina("concierto.html?id=" + c.id)}">${LG.escapar(nombre)}</a></h3>
         <p><i class="bi bi-geo-alt"></i>${LG.escapar(c.ciudad)}, ${c.pais}</p>
@@ -396,7 +419,7 @@ function mostrarUsuarioEnNavbar() {
       e.preventDefault();
       LG.cerrarSesion();
       LG.toast("Cerraste sesión. ¡Hasta pronto!", "bi-box-arrow-right");
-      setTimeout(() => (location.href = LG.BASE + "index.html"), 700);
+      setTimeout(() => (location.href = LG.PAGES + "login.html"), 700);
     });
   });
 }
@@ -482,6 +505,7 @@ function iniciarBuscador() {
   const abrir = (si) => {
     header.classList.toggle("buscando", si);
     btn.setAttribute("aria-expanded", si ? "true" : "false");
+    input.tabIndex = si ? 0 : -1;
     if (si) setTimeout(() => input.focus(), 50);
   };
   btn.addEventListener("click", () => {
@@ -726,59 +750,6 @@ function montarResenas(contenedor, tipo, id, palabra = "reseña") {
     });
   };
   pintar();
-}
-
-/* ---------------------------------------------------------
-   GRÁFICOS SIMPLES (HTML + CSS, sin librerías)
-   Los estilos están en styles/estadisticas.css
-   --------------------------------------------------------- */
-// datos: [{ etiqueta: "Lun", valor: 3.5 }, ...]
-function graficoBarras(contenedor, datos, unidad = "h", destacarMax = true) {
-  if (!contenedor) return;
-  const max = Math.max(...datos.map((d) => d.valor)) || 1;
-  const iMax = datos.findIndex((d) => d.valor === max);
-  contenedor.innerHTML = datos
-    .map((d, i) => {
-      const alto = Math.max(2, (d.valor / max) * 100);
-      const texto = `${d.etiqueta}: ${d.valor.toLocaleString("es-AR")} ${unidad}`;
-      return `<div class="columna">
-          <span class="tooltip-barra">${texto}</span>
-          <span class="valor ${destacarMax && i === iMax ? "siempre" : ""}">${d.valor.toLocaleString("es-AR")}</span>
-          <div class="barra ${destacarMax && i === iMax ? "destacada" : ""}" style="height:${alto}%" tabindex="0" aria-label="${texto}"></div>
-        </div>`;
-    })
-    .join("");
-  // Etiquetas del eje X debajo del gráfico
-  let eje = contenedor.nextElementSibling;
-  if (!eje || !eje.classList.contains("etiquetas-eje")) {
-    eje = document.createElement("div");
-    eje.className = "etiquetas-eje";
-    contenedor.after(eje);
-  }
-  eje.innerHTML = datos.map((d) => `<span>${d.etiqueta}</span>`).join("");
-}
-
-// datos: [{ etiqueta: "Pop", valor: 38 }, ...] en porcentaje
-function graficoHorizontal(contenedor, datos, sufijo = "%") {
-  if (!contenedor) return;
-  const max = Math.max(...datos.map((d) => d.valor)) || 1;
-  contenedor.innerHTML = datos
-    .map(
-      (d) => `<div class="fila-h" title="${d.etiqueta}: ${d.valor}${sufijo}">
-          <span>${d.etiqueta}</span>
-          <div class="pista"><div class="relleno" style="width:${(d.valor / max) * 100}%"></div></div>
-          <span class="porcentaje">${d.valor.toLocaleString("es-AR")}${sufijo}</span>
-        </div>`
-    )
-    .join("");
-}
-
-function tablaDatos(tabla, datos, encabezado = "Valor") {
-  if (!tabla) return;
-  tabla.innerHTML =
-    `<thead><tr><th scope="col">Período</th><th scope="col">${encabezado}</th></tr></thead><tbody>` +
-    datos.map((d) => `<tr><td>${d.etiqueta}</td><td>${d.valor.toLocaleString("es-AR")}</td></tr>`).join("") +
-    "</tbody>";
 }
 
 /* En celulares, el menú hamburguesa se cierra al tocar un enlace */

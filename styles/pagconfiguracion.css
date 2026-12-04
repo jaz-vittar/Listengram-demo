@@ -351,3 +351,17 @@ textarea.form-control {
 .contenedor-hover-field:hover .icono-derecha {
     opacity: 1;
 }
+/* ===== AGREGADOS (mockup) ===== */
+.config-barra {
+    background-color: rgba(10, 1, 16, 0.55);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.12);
+    padding: 22px 0;
+}
+
+.bg-lastfm {
+    background-image: linear-gradient(135deg, #d51007, #9b0c05);
+}
+
+.form-control.is-invalid {
+    border-color: #f87171;
+}

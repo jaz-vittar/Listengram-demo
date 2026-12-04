@@ -136,20 +136,16 @@
   position: relative;
   display: block;
   margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--lg-tarjeta);
 }
 
 .tarjeta-explorar-img img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 12px;
-  background-color: var(--lg-tarjeta);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.tarjeta-explorar:hover .tarjeta-explorar-img img {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(89, 14, 65, 0.45);
+  display: block;
 }
 
 .tarjeta-explorar-img .lg-badge {

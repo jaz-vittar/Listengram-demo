@@ -201,11 +201,14 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  transition: opacity 0.2s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.mosaico:hover img {
-  opacity: 0.85;
+.mosaico img:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.08);
+  filter: brightness(0.75);
 }
 
 .btn-genero {
