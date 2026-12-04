@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listengram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
+  <link rel="stylesheet" href="../styles/estilos.css" />
+  <link rel="stylesheet" href="../styles/conciertos.css" />
+  <link rel="stylesheet" href="../styles/login.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo-contenedor">
+      <a href="../index.html">
+        <img src="../assets/img/avatar/logo-listengram.png" alt="Listengram Logo" />
+        <span>Listengram</span>
+      </a>
+    </div>
+    <nav class="nav-menu">
+      <ul>
+        <li>
+          <a href="../pages/error404.html">
+            <i class="bi bi-music-note"></i> Explorar
+          </a>
+        </li>
+        <li>
+          <a href="../pages/error404.html">
+            <i class="bi bi-people-fill"></i> Comunidad
+          </a>
+        </li>
+        <li>
+          <a href="../pages/conciertos.html">
+            <i class="bi bi-mic-fill"></i> Conciertos
+          </a>
+        </li>
+        <li>
+          <a href="../pages/actividad.html">
+            <i class="bi bi-activity"></i> Actividad
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="usuario-contenedor">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Buscar..." />
+      </div>
+      <div class="header-mensajes">
+        <input type="checkbox" id="abrir-chat" />
+        <label for="abrir-chat" class="btn-chat">
+          <i class="bi bi-chat-left" style="color: rgb(192, 80, 144)"></i>
+        </label>
+        <aside class="chat">
+          <div class="izquierda-chat">
+            <div class="izq-bloque1">
+              <span>Mensajes</span>
+              <label for="abrir-chat" class="cerrar-chat">
+                <i class="bi bi-x" style="color: rgb(192, 80, 144)"></i>
+              </label>
+            </div>
+            <div class="izq-bloque2">
+              <button class="btn btn-outline-light rounded-pill">
+                Todos
+              </button>
+              <button class="btn btn-outline-light rounded-pill">
+                Amigos
+              </button>
+              <button class="btn btn-outline-light rounded-pill">
+                Grupos
+              </button>
+              <button class="btn btn-outline-light rounded-pill">
+                Conciertos
+              </button>
+            </div>
+            <div class="izq-bloque3 chat-seleccionado">
+              <button>
+                <img src="../assets/img/Bad-bunny-dtmf.jpg" alt="" class="rounded-pill" />
+                <div>
+                  <h3>Concierto Bad Bunny</h3>
+                  <p>¿Alguien sabe el acceso para el campo?</p>
+                </div>
+              </button>
+            </div>
+            <div class="izq-bloque3">
+              <button>
+                <img src="../assets/img/user.png" alt="" class="rounded-pill" />
+                <div>
+                  <h3>Franco</h3>
+                  <p>Che escuchaste el nuevo de AM?</p>
+                </div>
+              </button>
+            </div>
+            <div class="izq-bloque3">
+              <button>
+                <img src="../assets/img/user.png" alt="" class="rounded-pill" />
+                <div>
+                  <h3>Los mas capitos</h3>
+                  <p>505 forever</p>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div class="derecha-chat">
+            <div class="chat-header">
+              <img src="../assets/img/Bad-bunny-dtmf.jpg" alt="" class="rounded-pill" />
+              <div>
+                <h3>Concierto Bad Bunny Buenos Aires</h3>
+                <span>En línea</span>
+              </div>
+            </div>
+            <div class="chat-mensajes">
+              <div class="mensaje recibido">
+                <p>¡Ya tengo las entradas! 🎉</p>
+                <span>10:30</span>
+              </div>
+              <div class="mensaje enviado">
+                <p>Yo también! Vamos en el campo</p>
+                <span>10:32</span>
+              </div>
+              <div class="mensaje recibido">
+                <p>¿Alguien sabe el acceso para el campo?</p>
+                <span>10:45</span>
+              </div>
+            </div>
+            <div class="chat-input">
+              <input type="text" placeholder="Escribe un mensaje..." />
+              <button>
+                <i class="bi bi-send"></i>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="perfil-dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <img src="../assets/img/user.png" alt="Avatar" class="avatar-img" />
+        </button>
+        <ul class="dropdown-menu dropdown-menu-dark">
+          <li>
+            <a class="dropdown-item" href="../pages/perfilusuario.html"><i class="bi bi-person"
+                style="color: rgb(192, 80, 144)"></i>Perfil</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="../pages/pagconfiguracion.html"><i class="bi bi-gear"
+                style="color: rgb(192, 80, 144)"></i>Configuracion</a>
+          </li>
+          <li>
+            <hr class="dropdown-divider" />
+          </li>
+          <li>
+            <a class="dropdown-item" href="./error404.html" style="color: rgb(192, 80, 144)"><i
+                class="bi bi-box-arrow-in-right" style="color: red"></i>Cerrar Sesion</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container-login">
+      <img class="logo-1" src="../assets/img/avatar/logo-listengram.png" alt="logo">
+      <h1>Listengram</h1>
+
+      <!--formulario-->
+
+      <form>
+        <label for="usuario">Usuario o correo </label>
+        <input type="text" id="usuario" name="usuario" placeholder="Usuario o correo electronico">
+        <br>
+        <label for="password">Contraseña</label>
+        <input type="text" id="password" name="password" placeholder="Ingresa contraseña">
+        <br>
+        <button class="button-1 type=" submit">Iniciar sesion</button>
+        <br>
+        <button class="button-2" type="submit"><img src="../assets/img/avatar/icon google.png" alt="icon-google"
+            width="20px"> Continuar con google</button>
+        <br>
+        <button class="button-3" type="submit">olvide mi contraseña</button>
+        <br>
+
+        <a class="a-button-4" href="./registro.html">
+          <button  class="button-4" type="button">Registráte</button>
+        </a>
+        
+         
+      </form>
+
+      <!--enlaces-->
+
+      <div class="enlaces">
+        <li class="enlaces-a">
+          <a href="./acercadenosotros.html">Acerca de nosotros</a>
+          <a href="../pages/pagconfiguracion-privacidad.html">Privacidad</a>
+          <a href="../pages/contacto.html">Contacto</a>
+          <a href="../pages/error404.html">Terminos</a>
+        </li>
+      </div>
+    </div>
+
+
+
+
+  </main>
+  <footer>
+    <div id="footer">
+      <div class="containerfooter">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img class="logo" src="../assets/img/avatar/logo-listengram.png" alt="" />Listengram
+          </a>
+          <p class="parrafo">
+            Puntua musica, descubri artistas y conecta con personas que
+            comparten tus gustos musicales.
+          </p>
+          <div class="">
+            <a href="https://www.instagram.com/?hl=es-la" target="_blank"><i class="icon bi bi-instagram"></i></a>
+            <a href="https://x.com/" target="_blank"><i class="icon bi bi-twitter"></i></a>
+            <a href="https://www.youtube.com/" target="_blank"><i class="icon bi bi-youtube"></i></a>
+            <a href="https://www.facebook.com/" target="_blank"><i class="icon bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="containerlistas">
+          <ul>
+            <h4>empresa</h4>
+            <li class="li">
+              <a class="a" href="../pages/acercadenosotros.html">Acerca de nosotros</a>
+            </li>
+            <li class="li">
+              <a class="a" href="../pages/error404.html">Blog</a>
+            </li>
+            <li class="li">
+              <a class="a" href="../pages/error404.html">Prensa</a>
+            </li>
+            <li class="li">
+              <a class="a" href="../pages/error404.html">Empleos</a>
+            </li>
+          </ul>
+          <ul>
+            <h4>Soporte</h4>
+            <li class="li">
+              <a class="a" href="../pages/contacto.html">Contactanos</a>
+            </li>
+            <li class="li">
+              <a class="a" href="../pages/error404.html">Ayuda</a>
+            </li>
+            <li class="li">
+              <a class="a" href="../pages/error404.html">Privacidad</a>
+            </li>
+            <li class="li">
+              <a class="a" href="../pages/error404.html">Terminos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="text-center" id="derecho-reservado">
+      © 2025 Listengram. Todos los derechos reservados.
+    </p>
+  </footer>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</html>

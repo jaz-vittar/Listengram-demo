@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajustes de privacidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../styles/estilos.css" />
+  <link rel="stylesheet" href="../styles/pagprivacidad.css" />
+</head>
+
+<body>
+  <main class="container py-5 custom-container">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="icono-box bg-shield flex-shrink-0">
+          <i class="bi bi-shield"></i>
+        </div>
+        <div>
+          <h1 class="m-0 titulo">Ajustes de privacidad</h1>
+          <p class="descrip-header m-0 texto">
+            Controlá quién puede ver tu actividad y cómo se usa tu
+            información.
+          </p>
+        </div>
+      </div>
+      <a href="./pagconfiguracion.html" class="text-decoration-none volver">
+        <i class="bi bi-chevron-left"></i>
+        Volver a configuración
+      </a>
+    </div>
+    <div class="config-card mb-4">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <div class="icono-box icono">
+          <i class="bi bi-eye"></i>
+        </div>
+        <div>
+          <h2 class="m-0 subtitulo">Visibilidad de la cuenta</h2>
+          <p class="m-0 texto">
+            Elegí si tu perfil es visible para todos o solo para tus
+            seguidores.
+          </p>
+        </div>
+      </div>
+      <div class="d-flex gap-3 mt-3">
+        <label class="btn-pill-radio active">
+          <input type="radio" name="visibilidad" checked />
+          <span class="dot"></span>
+          Pública
+        </label>
+        <label class="btn-pill-radio">
+          <input type="radio" name="visibilidad" />
+          <span class="dot"></span>
+          Privada
+        </label>
+      </div>
+    </div>
+    <div class="config-card mb-4">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <div class="icono-box icono">
+          <i class="bi bi-activity"></i>
+        </div>
+        <div>
+          <h2 class="m-0 subtitulo">Qué pueden ver los demás</h2>
+          <p class="m-0 texto">
+            Elegí qué partes de tu perfil son visibles para otros usuarios.
+          </p>
+        </div>
+      </div>
+      <div class="item-switch-row d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h5 class="m-0 text-white subh5">Actividad de escucha</h5>
+          <p class="m-0 texto">Tu historial de canciones y valoraciones</p>
+        </div>
+        <div class="form-check form-switch m-0">
+          <input class="form-check-input custom-switch" type="checkbox" checked />
+        </div>
+      </div>
+      <div class="item-switch-row d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h5 class="m-0 text-white subh5">Lista de likes</h5>
+          <p class="m-0 texto">Las canciones que marcaste con me gusta</p>
+        </div>
+        <div class="form-check form-switch m-0">
+          <input class="form-check-input custom-switch" type="checkbox" checked />
+        </div>
+      </div>
+      <div class="item-switch-row d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="m-0 text-white subh5">Watchlist</h5>
+          <p class="m-0 texto">Las canciones que querés escuchar</p>
+        </div>
+        <div class="form-check form-switch m-0">
+          <input class="form-check-input custom-switch" type="checkbox" />
+        </div>
+      </div>
+    </div>
+    <div class="config-card mb-4">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <div class="icono-box icono">
+          <i class="bi bi-tag"></i>
+        </div>
+        <div>
+          <h2 class="m-0 subtitulo">Etiquetas y menciones</h2>
+          <p class="m-0 texto">
+            ¿Quién puede etiquetarte o mencionarte en publicaciones y reseñas?
+          </p>
+        </div>
+      </div>
+      <div class="mb-3">
+        <p class="subtitulo-seccion">Menciones</p>
+        <div class="d-flex gap-2">
+          <label class="btn-pill-radio active"><input type="radio" name="menciones" checked /><span class="dot"></span>
+            Todos</label>
+          <label class="btn-pill-radio"><input type="radio" name="menciones" /><span class="dot"></span>
+            Solo amigos</label>
+          <label class="btn-pill-radio"><input type="radio" name="menciones" /><span class="dot"></span>
+            Nadie</label>
+        </div>
+      </div>
+      <div>
+        <p class="subtitulo-seccion">Etiquetas en listas</p>
+        <div class="d-flex gap-2">
+          <label class="btn-pill-radio"><input type="radio" name="etiquetas" /><span class="dot"></span>
+            Todos</label>
+          <label class="btn-pill-radio active"><input type="radio" name="etiquetas" checked /><span class="dot"></span>
+            Solo amigos</label>
+          <label class="btn-pill-radio"><input type="radio" name="etiquetas" /><span class="dot"></span>
+            Nadie</label>
+        </div>
+      </div>
+    </div>
+    <div class="config-card mb-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icono-box icono">
+          <i class="bi bi-ban"></i>
+        </div>
+        <div>
+          <h2 class="m-0 subtitulo">Usuarios bloqueados</h2>
+          <p class="m-0 texto">
+            Los usuarios bloqueados no pueden ver tu perfil ni interactuar con
+            vos.
+          </p>
+        </div>
+      </div>
+      <div class="usuario-row d-flex justify-content-between align-items-center mb-2">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../assets/img/user.png" class="rounded-circle foto-user" alt="User" />
+          <h4 class="m-0 text-white subh4">@usuario_molesto</h4>
+        </div>
+        <button class="btn btn-desbloquear">Desbloquear</button>
+      </div>
+      <div class="usuario-row d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../assets/img/user.png" class="rounded-circle foto-user" alt="User" />
+          <h4 class="m-0 text-white subh4">@spam_account_99</h4>
+        </div>
+        <button class="btn btn-desbloquear">Desbloquear</button>
+      </div>
+    </div>
+    <div class="config-card mb-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icono-box icono">
+          <i class="bi bi-bar-chart"></i>
+        </div>
+        <div>
+          <h2 class="m-0 subtitulo">Datos y personalización</h2>
+          <p class="m-0 texto">
+            Controlá cómo usamos tu información para mejorar tu experiencia.
+          </p>
+        </div>
+      </div>
+      <div class="item-switch-row d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="m-0 text-white subh5">Recomendaciones personalizadas</h5>
+          <p class="m-0 texto">
+            Usamos tu historial para sugerirte música que te puede gustar.
+          </p>
+        </div>
+        <div class="form-check form-switch m-0 pe-0">
+          <input class="form-check-input custom-switch" type="checkbox" checked />
+        </div>
+      </div>
+    </div>
+    <div class="config-card premium-card p-0 mb-4 overflow-hidden">
+      <div class="premium-header p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <div class="d-flex align-items-center gap-3 mb-0">
+            <div class="icono-box icono-star">
+              <i class="bi bi-star"></i>
+            </div>
+            <div>
+              <h2 class="m-0 subtitulo">Listengram Premium</h2>
+              <p class="m-0 text-light-purple texto">
+                Apoyá el proyecto y desbloqueá beneficios exclusivos
+              </p>
+            </div>
+          </div>
+          <span class="badge badge-price">$19.99 / mes</span>
+        </div>
+      </div>
+      <div class="p-3">
+        <div class="mb-3">
+          <p class="m-0 text-beneficios">
+            Ayudá al desarrollo de la página y obtené los siguientes
+            beneficios.
+            <span class="text-muted-italic">(Julio nos tiene encerrados en el sótano programando.)</span>
+          </p>
+        </div>
+        <div class="row g-2 mb-4">
+          <div class="col-md-6">
+            <div class="benefit-box">🚫 Sin anuncios de ningún tipo</div>
+          </div>
+          <div class="col-md-6">
+            <div class="benefit-box">
+              🏆 Insignia exclusiva de usuario Premium
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="benefit-box">
+              🎨 Nuevas formas de personalizar tu perfil
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="benefit-box">
+              ⭐ Acceso anticipado a nuevas funciones
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="benefit-box">
+              📊 Estadísticas avanzadas de escucha
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="benefit-box">💌 Foto con Dua Lipa ✨</div>
+          </div>
+        </div>
+        <button class="btn btn-subscribe w-100 fw-bold mb-2">
+          ¡Suscribirse ahora!
+        </button>
+        <p class="text-center m-0 text-muted-sm">
+          Podés cancelar en cualquier momento. Sin compromisos.
+        </p>
+      </div>
+    </div>
+    <!-- BOTÓN GUARDAR CAMBIOS -->
+    <div class="d-flex justify-content-end mt-4">
+      <button class="btn btn-primary fw-bold">Guardar cambios</button>
+    </div>
+  </main>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</html>

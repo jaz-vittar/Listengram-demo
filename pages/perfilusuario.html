@@ -1,0 +1,2315 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listengram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../styles/estilos.css" />
+  <link rel="stylesheet" href="../styles/perfilusuario.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram"
+            class="d-inline-block align-text-top" />
+          Listengram
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./error404.html"><i class="bi bi-people-fill"></i>Comunidad</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./conciertos.html">
+                <i class="bi bi-mic-fill"></i> Conciertos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
+            </li>
+          </ul>
+          <div class="usuario-contenedor">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" placeholder="Buscar..." />
+            </div>
+            <div class="header-mensajes">
+              <input type="checkbox" id="abrir-chat" />
+              <label for="abrir-chat" class="btn-chat">
+                <i class="bi bi-chat-left" style="color: rgb(192, 80, 144)"></i>
+              </label>
+              <aside class="chat">
+                <div class="izquierda-chat">
+                  <div class="izq-bloque1">
+                    <span>Mensajes</span>
+                    <label for="abrir-chat" class="cerrar-chat">
+                      <i class="bi bi-x" style="color: rgb(192, 80, 144)"></i>
+                    </label>
+                  </div>
+                  <div class="izq-bloque2">
+                    <button class="btn btn-outline-light rounded-pill">
+                      Todos
+                    </button>
+                    <button class="btn btn-outline-light rounded-pill">
+                      Amigos
+                    </button>
+                    <button class="btn btn-outline-light rounded-pill">
+                      Grupos
+                    </button>
+                    <button class="btn btn-outline-light rounded-pill">
+                      Conciertos
+                    </button>
+                  </div>
+                  <div class="izq-bloque3 chat-seleccionado">
+                    <button>
+                      <img src="../assets/img/Bad-bunny-dtmf.jpg" alt="" class="rounded-pill" />
+                      <div>
+                        <h3>Concierto Bad Bunny</h3>
+                        <p>¿Alguien sabe el acceso para el campo?</p>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="izq-bloque3">
+                    <button>
+                      <img src="../assets/img/user.png" alt="" class="rounded-pill" />
+                      <div>
+                        <h3>Franco</h3>
+                        <p>Che escuchaste el nuevo de AM?</p>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="izq-bloque3">
+                    <button>
+                      <img src="../assets/img/user.png" alt="" class="rounded-pill" />
+                      <div>
+                        <h3>Los mas capitos</h3>
+                        <p>505 forever</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="derecha-chat">
+                  <div class="chat-header">
+                    <img src="../assets/img/Bad-bunny-dtmf.jpg" alt="" class="rounded-pill" />
+                    <div>
+                      <h3>Concierto Bad Bunny Buenos Aires</h3>
+                      <span>En línea</span>
+                    </div>
+                  </div>
+                  <div class="chat-mensajes">
+                    <div class="mensaje recibido">
+                      <p>¡Ya tengo las entradas! 🎉</p>
+                      <span>10:30</span>
+                    </div>
+                    <div class="mensaje enviado">
+                      <p>Yo también! Vamos en el campo</p>
+                      <span>10:32</span>
+                    </div>
+                    <div class="mensaje recibido">
+                      <p>¿Alguien sabe el acceso para el campo?</p>
+                      <span>10:45</span>
+                    </div>
+                  </div>
+                  <div class="chat-input">
+                    <input type="text" placeholder="Escribe un mensaje..." />
+                    <button>
+                      <i class="bi bi-send"></i>
+                    </button>
+                  </div>
+                </div>
+              </aside>
+            </div>
+            <div class="perfil-dropdown dropdown">
+              <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <img src="../assets/img/user.png" alt="Avatar" class="avatar-img" />
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" href="../pages/perfilusuario.html"><i class="bi bi-person"
+                      style="color: rgb(192, 80, 144)"></i>Perfil</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="../pages/pagconfiguracion.html"><i class="bi bi-gear"
+                      style="color: rgb(192, 80, 144)"></i>Configuracion</a>
+                </li>
+                <li>
+                  <hr class="dropdown-divider" />
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./error404.html" style="color: rgb(192, 80, 144)"><i
+                      class="bi bi-box-arrow-in-right" style="color: red"></i>Cerrar Sesion</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="container my-4">
+    <section class="perfil mb-4">
+      <div class="row align-items-center">
+        <div class="col-auto">
+          <img src="../assets/img/usuario.png" class="rounded-circle foto" width="100" height="100" alt="Foto perfil" />
+        </div>
+        <div class="col">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h1 class="nom-usuario mb-0 fw-bold">jazy_ts.28</h1>
+            <span class="badge bg-success-subtle rounded-pill">siguiendo</span>
+            <span class="badge bg-purple-subtle rounded-pill">seguidor</span>
+          </div>
+          <p class="mb-0 description">
+            Amante de la música. Explorando géneros desde el pop hasta el metal 🎵
+          </p>
+        </div>
+        <div class="col-auto">
+          <a href="./error404.html" class="text-decoration-none">
+            <button class="btn btn-primary">Seguir</button>
+          </a>
+          <a href="./error404.html">
+            <button class="btn btn-outline-secondary btn-violeta">
+              Mensaje
+            </button>
+          </a>
+        </div>
+      </div>
+      <!-- DATOS NUMÉRICOS -->
+      <div class="row mt-4 text-center text-md-start">
+        <div class="col-auto me-3">
+          <span class="fw-bold d-block h5 mb-0">498</span>
+          <small class="description">Música</small>
+        </div>
+        <div class="col-auto me-3">
+          <span class="fw-bold d-block h5 mb-0">65</span>
+          <small class="description">Este año</small>
+        </div>
+        <div class="col-auto me-3">
+          <span class="fw-bold d-block h5 mb-0">24</span>
+          <small class="description">Listas</small>
+        </div>
+        <div class="col-auto me-3">
+          <span class="fw-bold d-block h5 mb-0">22</span>
+          <small class="description">Seguidores</small>
+        </div>
+        <div class="col-auto me-3">
+          <span class="fw-bold d-block h5 mb-0">34</span>
+          <small class="description">Siguiendo</small>
+        </div>
+      </div>
+    </section>
+    <!-- NAV -->
+    <nav class="mb-4">
+      <ul class="nav nav-underline" id="profileTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="perfil-tab" data-bs-toggle="tab" data-bs-target="#tab-perfil"
+            type="button" role="tab">
+            Perfil
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="actividad-tab" data-bs-toggle="tab" data-bs-target="#tab-actividad" type="button"
+            role="tab">
+            Actividad
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="musica-tab" data-bs-toggle="tab" data-bs-target="#tab-musica" type="button"
+            role="tab">
+            Música
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#tab-reviews" type="button"
+            role="tab">
+            Reviews
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="watchlist-tab" data-bs-toggle="tab" data-bs-target="#tab-watchlist" type="button"
+            role="tab">
+            Watchlist
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="likes-tab" data-bs-toggle="tab" data-bs-target="#tab-likes" type="button"
+            role="tab">
+            Likes
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="tab-content" id="profileTabsContent">
+      <!-- PESTAÑA 1: PERFIL -->
+      <div class="tab-pane fade show active" id="tab-perfil" role="tabpanel" aria-labelledby="perfil-tab">
+        <div class="row">
+          <!-- COLUMNA IZQUIERDA -->
+          <div class="col-12 col-lg-8">
+            <article class="mb-5">
+              <h2 class="subtitulo">canciones favoritas</h2>
+              <div class="d-flex gap-2">
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+                  <div class="overlay">
+                    <a href="./error404.html"
+                      class="overlay-title fw-bold text-truncate text-decoration-none">Satellite</a>
+                    <a href="./error404.html" class="overlay-subtitle text-truncate text-decoration-none">Harry
+                      Styles</a>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
+                  <div class="overlay">
+                    <a href="./error404.html"
+                      class="overlay-title fw-bold text-truncate text-decoration-none">Sanity</a>
+                    <a href="./error404.html" class="overlay-subtitle text-truncate text-decoration-none">Louis
+                      Tomlinson</a>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/lp1.jpg" class="img-fluid" alt="Portada" />
+                  <div class="overlay">
+                    <a href="./error404.html"
+                      class="overlay-title fw-bold text-truncate text-decoration-none">Polaroid</a>
+                    <a href="./error404.html" class="overlay-subtitle text-truncate text-decoration-none">Liam Payne</a>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+                  <div class="overlay">
+                    <a href="./error404.html" class="overlay-title fw-bold text-truncate text-decoration-none">Diana</a>
+                    <a href="./error404.html" class="overlay-subtitle text-truncate text-decoration-none">One
+                      Direction</a>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
+                  <div class="overlay">
+                    <a href="./error404.html" class="overlay-title fw-bold text-truncate text-decoration-none">Always
+                      You</a>
+                    <a href="./error404.html" class="overlay-subtitle text-truncate text-decoration-none">Louis
+                      Tomlinson</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="mb-5">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="subtitulo">actividad reciente</h2>
+                <a href="./error404.html" class="mas small">más</a>
+              </div>
+              <div class="d-flex gap-2 overflow-auto">
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/konnakol.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/mitam.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/sns.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/mbf.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+                <div class="item-card position-relative overflow-hidden rounded">
+                  <img src="../assets/img/manchild.jpg" class="img-fluid" alt="Portada" />
+                  <div>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                    <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="mb-5">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="subtitulo">reseñas recientes</h2>
+                <a href="./error404.html" class="mas small">más</a>
+              </div>
+              <div class="d-flex gap-3 mb-4">
+                <img src="../assets/img/hdigh.jpg" class="rounded" height="70" alt="Portada" />
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <h5>Sanity</h5>
+                    <span class="año-review">2026</span>
+                    <span class="star-green small">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                    <span class="datos">28 ene 2026</span>
+                  </div>
+                  <p class="fst-italic descrip-review">
+                    Mi vida resumida en una canción
+                  </p>
+                  <p class="opinion">
+                    "If you're not listening then I keep talking to myself to
+                    myself to myself" te entiendo Louis, yo también hablo
+                    sola.
+                  </p>
+                  <small class="datos">♡ Me gusta · 5</small>
+                </div>
+              </div>
+              <div class="d-flex gap-3 mb-4">
+                <img src="../assets/img/eics fwd.jpg" class="rounded" height="70" alt="Portada" />
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <h5>because i liked a boy</h5>
+                    <span class="año-review">2022</span>
+                    <span class="star-green small">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                    <span class="datos">5 agost 2025</span>
+                  </div>
+                  <p class="fst-italic descrip-review">Duele en el alma</p>
+                  <p class="opinion">
+                    La obsesión que tengo por esa canción no es normal,
+                    siempre lloro al escucharla por el valor significativo que
+                    tiene para mi, y escuchar a Sabrina cantar la versión en
+                    vivo es otra especie de dolor. Mi vida resumida en una
+                    canción.
+                  </p>
+                  <small class="datos">♡ Me gusta · 1</small>
+                </div>
+              </div>
+            </article>
+            <article class="mb-5">
+              <h2 class="subtitulo">seguidores</h2>
+              <div class="d-flex row-cols-12 gap-2">
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="Seguidor" />
+              </div>
+            </article>
+          </div>
+          <!-- COLUMNA DERECHA -->
+          <aside class="col-lg-4">
+            <article class="mb-5">
+              <h2 class="subtitulo">Watchlist</h2>
+              <div class="d-flex gap-2">
+                <img src="../assets/img/hs1.jpg" class="rounded" width="70" alt="Portada" />
+                <img src="../assets/img/fruitcake.jpg" class="rounded" width="70" alt="Portada" />
+                <img src="../assets/img/ruts.jpg" class="rounded" width="70" alt="Portada" />
+                <img src="../assets/img/tmh.jpg" class="rounded" width="70" alt="Portada" />
+              </div>
+              <small class="datos">15 canciones</small>
+            </article>
+            <article class="mb-5">
+              <h2 class="subtitulo">valoraciones</h2>
+              <div class="d-flex flex-column gap-1">
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 100%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 90%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="50" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 100%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 50%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="100"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: 85%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 30%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 20%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="50" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 10%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0"
+                  aria-valuemax="100">
+                  <div class="progress-bar" style="width: 12%"></div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="100"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: 5%"></div>
+                </div>
+              </div>
+              <div class="d-flex">
+                <span class="datos">1/2</span>
+                <span class="datos ms-auto">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                </span>
+              </div>
+            </article>
+            <article class="mb-5">
+              <h2 class="subtitulo">actividad</h2>
+              <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between">
+                  Este año
+                  <span class="num">65</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                  Este mes
+                  <span class="num">12</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                  Esta semana
+                  <span class="num">3</span>
+                </li>
+              </ul>
+            </article>
+            <article class="mb-5">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="subtitulo">siguiendo</h2>
+                <small class="datos">34</small>
+              </div>
+              <div class="d-flex flex-wrap row-cols-6 gap-2">
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+                <img src="../assets/img/user.png" class="rounded-circle usuario" alt="User" />
+              </div>
+            </article>
+          </aside>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: ACTIVIDAD -->
+      <div class="tab-pane fade" id="tab-actividad" role="tabpanel" aria-labelledby="actividad-tab">
+        <div class="row">
+          <section class="col-lg-9 mb-4">
+            <div class="d-flex flex-column gap-2">
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó y valoró</span>
+                  <span class="song-title fw-semibold">because i liked a boy</span>
+                  <span class="datos">Sabrina Carpenter</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">lun. 27 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">valoró</span>
+                  <span class="song-title fw-semibold">Lonesome</span>
+                  <span class="datos">Sabrina Carpenter</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                    <span class="star-gray">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">dom. 3 agost. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó</span>
+                  <span class="song-title fw-semibold">End of an Era</span>
+                  <span class="datos">Niall Horan</span>
+                </div>
+                <span class="datos">sáb. 2 agost. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">agregó a su lista</span>
+                  <span class="song-title fw-semibold">Dinner Party</span>
+                  <span class="datos">Niall Horan</span>
+                </div>
+                <span class="datos">sáb. 2 agost. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó, valoró y reseñó</span>
+                  <span class="song-title fw-semibold">Die For Me</span>
+                  <span class="datos">ZAYN</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">sáb. 31 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó y valoró</span>
+                  <span class="song-title fw-semibold">Side Effects</span>
+                  <span class="datos">ZAYN</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">sáb. 31 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">valoró</span>
+                  <span class="song-title fw-semibold">Steal My Girl</span>
+                  <span class="datos">One Direction</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                    <span class="star-gray">
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">jue. 30 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó</span>
+                  <span class="song-title fw-semibold">Nobody Compares</span>
+                  <span class="datos">One Direction</span>
+                </div>
+                <span class="datos">jue. 30 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">agregó a su lista</span>
+                  <span class="song-title fw-semibold">Live While We're Young</span>
+                  <span class="datos">One Direction</span>
+                </div>
+                <span class="datos">mié. 29 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó, valoró y reseñó</span>
+                  <span class="song-title fw-semibold">Love You Goodbye</span>
+                  <span class="datos">One Direction</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">mié. 29 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó y valoró</span>
+                  <span class="song-title fw-semibold">18</span>
+                  <span class="datos">One Direction</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">lun. 27 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">valoró</span>
+                  <span class="song-title fw-semibold">Half a Heart</span>
+                  <span class="datos">One Direction</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                    <span class="star-gray">
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">lun. 27 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó</span>
+                  <span class="song-title fw-semibold">Over Again</span>
+                  <span class="datos">One Direction</span>
+                </div>
+                <span class="datos">lun. 27 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">agregó a su lista</span>
+                  <span class="song-title fw-semibold">Better Than Words</span>
+                  <span class="datos">One Direction</span>
+                </div>
+                <span class="datos">dom. 26 jul. 2026</span>
+              </div>
+              <div class="activity-card d-flex align-items-center justify-content-between p-3 rounded-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="user-name fw-semibold">jazy_ts.28</span>
+                  <span class="activity-text">escuchó, valoró y reseñó</span>
+                  <span class="song-title fw-semibold">Through the Dark</span>
+                  <span class="datos">One Direction</span>
+                  <div class="d-inline">
+                    <span class="star-green">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </span>
+                  </div>
+                </div>
+                <span class="datos">mié. 22 jul. 2026</span>
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <a href="./error404.html">
+                <button class="btn btn-outline-secondary btn-violeta">
+                  Cargar actividad anterior
+                </button>
+              </a>
+            </div>
+          </section>
+          <aside class="col-lg-3 ms-auto ps-lg-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="subtitulo">Siguiendo</h2>
+              <small class="datos">34</small>
+            </div>
+            <div class="row row-cols-5 g-1 user-actividad">
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+              <div class="col">
+                <img src="../assets/img/user.png" class="rounded-circle usuario img-fluid" alt="User" />
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: MÚSICA -->
+      <div class="tab-pane fade" id="tab-musica" role="tabpanel" aria-labelledby="musica-tab">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="text-review">498 canciones</span>
+          <div class="d-flex align-items-center gap-2">
+            <span class="datos small">Ordenar por:</span>
+            <button class="btn btn-sort active">Reciente</button>
+            <button class="btn btn-sort">Valoración</button>
+            <button class="btn btn-sort">Nombre</button>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 grid-canciones">
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Pretty</span>
+            <small class="datos d-block">Niall Horan</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/konnakol.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Die For Me</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mitam.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Long Way Down</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Opposite</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/sns.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Bad Reviews</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mbf.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">My Man on Willpower</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/manchild.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Manchild</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/fruitcake.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">white xmas</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Grapejuice</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Lazy</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Ever Since New York</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/lp1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Remember</span>
+            <small class="datos d-block">Liam Payne</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Something Great</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Stardust</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Loved You First</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Fearless</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/kisco.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Carla's Song</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/if.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Good Years</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hw.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Black And White</span>
+            <small class="datos d-block">Niall Horan</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/fitf.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Holding On To Heartache</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">End of an Era</span>
+            <small class="datos d-block">Niall Horan</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/konnakol.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Nusrat</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mitam.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Olivia</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">because i liked a boy</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/sns.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Please Please Please (feat. Dolly Parton)</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mbf.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Such A Funny Way</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/uan.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">One Thing</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/four.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-gray"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Spaces</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Satellite</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Imposter</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Two Ghosts</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/teardrops.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Teardrops</span>
+            <small class="datos d-block">Liam Payne</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Happily</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">False starts</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">I Would</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay">
+                <div>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                  <span class="star-green"><i class="bi bi-star-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Always You</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: REVIEWS -->
+      <div class="tab-pane fade" id="tab-reviews" role="tabpanel" aria-labelledby="reviews-tab">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="text-review">3 reseñas</span>
+          <div class="d-flex align-items-center gap-2">
+            <span class="datos small">Ordenar por:</span>
+            <button class="btn btn-sort active">Más reciente</button>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-4">
+          <img src="../assets/img/hdigh.jpg" class="rounded" height="70" alt="Portada" />
+          <div class="w-100">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h5>Sanity</h5>
+              <span class="año-review">2026</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="star-green small">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </span>
+              <span class="datos small">Escuchado el 28 ene 2026</span>
+            </div>
+            <p class="fst-italic descrip-review">
+              Mi vida resumida en una canción
+            </p>
+            <p class="opinion">
+              "If you're not listening then I keep talking to myself to myself
+              to myself" te entiendo Louis, yo también hablo sola.
+            </p>
+            <div class="d-flex gap-3 text-secondary small">
+              <span class="datos cursor-pointer">♡ Me gusta · 5</span>
+              <span class="datos cursor-pointer">Comentar</span>
+            </div>
+          </div>
+        </div>
+        <hr class="hr-custom" />
+        <div class="d-flex gap-3 mb-4">
+          <img src="../assets/img/eics fwd.jpg" class="rounded" height="70" alt="Portada" />
+          <div class="w-100">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h5>because i liked a boy</h5>
+              <span class="año-review">2022</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="star-green small">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </span>
+              <span class="datos small">Escuchado el 5 agost 2025</span>
+            </div>
+            <p class="fst-italic descrip-review">Duele en el alma</p>
+            <p class="opinion">
+              La obsesión que tengo por esa canción no es normal, siempre
+              lloro al escucharla por el valor significativo que tiene para
+              mi, y escuchar a Sabrina cantar la versión en vivo es otra
+              especie de dolor. Mi vida resumida en una canción.
+            </p>
+            <div class="d-flex gap-3 text-secondary small">
+              <span class="datos cursor-pointer">♡ Me gusta · 1</span>
+              <span class="datos cursor-pointer">Comentar</span>
+            </div>
+          </div>
+        </div>
+        <hr class="hr-custom" />
+        <div class="d-flex gap-3 mb-4">
+          <img src="../assets/img/manchild.jpg" class="rounded" height="70" alt="Portada" />
+          <div class="w-100">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h5>Manchild</h5>
+              <span class="año-review">2025</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="star-green small">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </span>
+              <span class="datos small">Escuchado el 5 agost 2025</span>
+            </div>
+            <p class="fst-italic descrip-review">Felicidad pura</p>
+            <p class="opinion">
+              Amo esta canción, me pone muy feliz apenas escuchando el primer
+              segundo, si o si tengo que hacer una pausa de lo que estoy
+              haciendo para hacer el bailecito.
+            </p>
+            <div class="d-flex gap-3 text-secondary small">
+              <span class="datos cursor-pointer">♡ Me gusta · 3</span>
+              <span class="datos cursor-pointer">Comentar</span>
+            </div>
+          </div>
+        </div>
+        <hr class="hr-custom" />
+      </div>
+
+      <!-- PESTAÑA 5: WATCHLIST -->
+      <div class="tab-pane fade" id="tab-watchlist" role="tabpanel" aria-labelledby="watchlist-tab">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="text-review">15 canciones en tu lista</span>
+          <div class="d-flex align-items-center gap-2">
+            <a href="./error404.html">
+              <button class="btn btn-outline-secondary btn-violeta">
+                + Agregar canción
+              </button>
+            </a>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 grid-canciones">
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/0kmH5EWFvXs8l2rqZ3EC1w?si=404e996828ac4538"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/NEpnLt-SN_A?si=0m4gV2B9uhxYOjki" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Pretty</span>
+            <small class="datos d-block">Niall Horan</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/konnakol.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/15tkKpcwBE3XJhaBdLPBKJ?si=a8679d95936f4fd5"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/LoElk8clGVg?si=9xcwzsnynfeHLCN5" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Die For Me</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mitam.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/2UFOh8iMQ2DON7sl3lqGJH?si=a41ec24c75d44bf6"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/fwfVwqIeObE?si=efFfLZ4ZkQySoq6N" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Long Way Down</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/27Jko74ZSVY1kwt0vMY6Pu?si=ff3c8ed6be0f4db5"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/60lgs2aaiRo?si=Z97R4PHs6j94N5E0" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">opposite</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/sns.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/1Y66A5zH3iPOWCDIuSDQR5?si=8f4d83b265b94eda"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/a3812_ZNUP0?si=xEEZXCjMFsPo4jS_" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Bad Reviews</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mbf.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/55mSczJe2xInDWNT2mPaOC?si=ae2ce63cbe1c4f1f"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/KbzNB2sRnVQ?si=mGsCcBeDvXJ_x8rv" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">My Man on Willpower</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/manchild.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/42UBPzRMh5yyz0EDPr6fr1?si=f9960df8ff9540aa"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/aSugSGCC12I?si=lFlJH3JV_tHwfxEP" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Manchild</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/fruitcake.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/7g5DlwyMdGDvcExDg5H2BA?si=f920c462fb224d37"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/1pbxeU9cuHM?si=hnnpxQm8rnZ_uSrZ" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">white xmas</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/4j6kId9QIqhoXvqHKgSKa0?si=49ac0bf431344ef5"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/95pX92cUwV8?si=Y191RHMGlDeiCwG6" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Grapejuice</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/0yh8sk0QH5c0syf2PfIwet?si=b4a464de93ad44fe"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/u_S9vNjobKo?si=CJ2QWumhIrcDLNDi" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Lazy</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/5LABCxgmP7DATATIJXOh6n?si=22a38704af9440a1"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/5bRDGQAUag8?si=Xt8Q5S8s-Wo6XWum" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Ever Since New York</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/lp1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/2uAX7DbFp5GWCkE1bpkUn4?si=eddcbb77f28e4486"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/2WgOmkXHXjY?si=uGwh0EPYcTBYjcrU" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Remember</span>
+            <small class="datos d-block">Liam Payne</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/2Jfsw01CDT5XetSFROs9v5?si=16693427870d4633"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/CuzYCpowLcc?si=PceWh8MbT1wNse2w" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Something Great</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/4266h07udCdZ83jswW10IG?si=c83d559203d548b0"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/ohB4TUhcc_0?si=AyyjtRRP8LlCyhMC" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Stardust</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/32HwMdkZuUmHg9uznhs9xM?si=0d81182ae8f44d84"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/e7RhImg2DN0?si=_8pwf39GQikHHCvi" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Loved You First</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/1yEqyvgLgjS4v5GriAevCh?si=5c3608eef4f041fb"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/56OlKB5OhcA?si=Qj95jqB50biywGW8" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Fearless</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/kisco.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/3QuRLv8zkIYH31O5VgEpmo?si=e3745e3af4ab4260"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/JmpxAej67qc?si=Xt9R7lTsdB5DHyD-" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Carla's Song</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/if.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-center">
+                <div class="music">
+                  <a href="https://open.spotify.com/intl-es/track/6CJLdpuz4utMTypcE8kUG3?si=083d5a715b0048a2"
+                    target="_blank" class="btn btn-outline-secondary">
+                    <i class="bi bi-spotify"></i>
+                  </a>
+                  <a href="https://youtu.be/EB32NhsQGJA?si=ZZIlLdKsG3Gtj07P" target="_blank"
+                    class="btn btn-outline-secondary">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Good Years</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 6: LIKES -->
+      <div class="tab-pane fade" id="tab-likes" role="tabpanel" aria-labelledby="likes-tab">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="text-review">128 canciones que te gustaron</span>
+        </div>
+        <div class="d-flex flex-wrap gap-3 grid-canciones">
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Lazy</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Ever Since New York</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/lp1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Remember</span>
+            <small class="datos d-block">Liam Payne</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Something Great</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Stardust</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Loved You First</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Fearless</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/kisco.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Carla's Song</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/if.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Good Years</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hw.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Black And White</span>
+            <small class="datos d-block">Niall Horan</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/fitf.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Holding On To Heartache</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/mbf.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Such A Funny Way</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/uan.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">One Thing</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/four.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Spaces</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Satellite</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hdigh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Imposter</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/hs1.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Two Ghosts</span>
+            <small class="datos d-block">Harry Styles</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/teardrops.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Teardrops</span>
+            <small class="datos d-block">Liam Payne</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Happily</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/ruts.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">False starts</span>
+            <small class="datos d-block">ZAYN</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/tmh.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">I Would</span>
+            <small class="datos d-block">One Direction</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/walls.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">Always You</span>
+            <small class="datos d-block">Louis Tomlinson</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/dd.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">drop dead</span>
+            <small class="datos d-block">Olivia Rodrigo</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/tc.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">the cure</span>
+            <small class="datos d-block">Olivia Rodrigo</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/yspsfagsil.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">stupid song</span>
+            <small class="datos d-block">Olivia Rodrigo</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/yspsfagsil.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">what's wrong with me</span>
+            <small class="datos d-block">Olivia Rodrigo, Robert Smith</small>
+          </div>
+          <div class="item-card">
+            <div class="img-wrapper position-relative overflow-hidden rounded">
+              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <div class="overlay overlay-right">
+                <div class="heart">
+                  <span><i class="bi bi-heart-fill"></i></span>
+                </div>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mt-2">because i liked a boy</span>
+            <small class="datos d-block">Sabrina Carpenter</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div id="footerinfo-container">
+      <div id="footer-info">
+        <div id="footer-logo">
+          <a href="../index.html">
+            <img src="../assets/img/avatar/logo-listengram.png" alt="" />
+            <span>Listengram</span>
+          </a>
+        </div>
+
+        <div id="footer-description">
+          <p>
+            Puntuá música, descubrí artistas y conectá con personas que
+            comparten tu gusto musical.
+          </p>
+        </div>
+
+        <div id="footer-socialmedia">
+          <a href="../pages/error404.html">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a href="../pages/error404.html">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="../pages/error404.html"> <i class="bi bi-youtube"></i></a>
+          <a href="../pages/error404.html">
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <div id="footer-nav">
+        <div class="footer-nav-column">
+          <h3>EMPRESA</h3>
+          <a href="../pages/acercadenosotros.html">Acerca de nosotros</a>
+          <a href="../pages/error404.html">Blog</a>
+          <a href="../pages/error404.html">Prensa</a>
+          <a href="../pages/error404.html">Empleos</a>
+        </div>
+
+        <div class="footer-nav-column">
+          <h3>SOPORTE</h3>
+          <a href="../pages/contacto.html">Contáctanos</a>
+          <a href="../pages/error404.html">Ayuda</a>
+          <a href="../pages/error404.html">Privacidad</a>
+          <a href="../pages/error404.html">Términos</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-coopyright">
+      <p>© 2025 Listengram. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</html>

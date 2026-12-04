@@ -1,0 +1,259 @@
+body {
+    font-family: "Outfit", sans-serif;
+}
+
+/* "HEADER" */
+.icono-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.bg-shield {
+    background-color: rgb(34, 197, 94, 0.15);
+    color: #22C55E;
+    border: 1px solid rgb(34, 197, 94, 0.30);
+}
+
+.titulo {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+.volver {
+    color: #8A6A94;
+    font-size: 14px;
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.descrip-header {
+    color: #8A6A94;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* CONTENEDOR TARJETAS */
+.config-card {
+    background-color: rgb(45, 10, 34, 0.7);
+    border: 1px solid rgb(168, 85, 247, 0.12);
+    border-radius: 16px;
+    padding: 24px 24px;
+}
+
+/* CONTENIDO */
+.subtitulo {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.texto {
+    color: #8A6A94;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.icono {
+    background-color: rgb(168, 85, 247, 0.12);
+    border: 1px solid rgb(168, 85, 247, 0.20);
+    color: #A855F7;
+}
+
+/* RADIO */
+.btn-pill-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-pill-radio input {
+    display: none;
+}
+
+.btn-pill-radio .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #590E41;
+    background-color: transparent;
+    display: inline-block;
+}
+
+.btn-pill-radio.active {
+    background-color: rgba(168, 85, 247, 0.2);
+    border-color: #a855f7;
+    color: #ffffff;
+}
+
+.btn-pill-radio.active .dot {
+    border: 2px solid #c084fc;
+    background-color: #c084fc;
+    box-shadow: inset 0 0 0 3px #3b1137;
+}
+
+.subtitulo-seccion {
+    font-size: 12px;
+    color: #8A6A94;
+    margin-bottom: 8px;
+}
+
+/* SWITCHES */
+.subh5 {
+    font-size: 14px;
+}
+
+.item-switch-row {
+    background-color: rgb(89, 14, 65, 0.15);
+    border: 1px solid rgba(89, 14, 65, 0.3);
+    padding: 12px 8px;
+    border-radius: 12px;
+}
+
+.custom-switch {
+    width: 2.5em !important;
+    height: 1.3em !important;
+    background-color: rgba(89, 14, 65, 0.15) !important;
+    border: 1px solid rgba(168, 85, 247, 0.5) !important;
+    cursor: pointer;
+    /* circulito */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%238A6A94'/%3e%3c/svg%3e") !important;
+    background-position: left center !important;
+    background-repeat: no-repeat !important;
+}
+
+.custom-switch:checked {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e"),
+                        linear-gradient(135deg, #590E41, #a855f7) !important;
+    background-position: right center, center !important;
+    box-shadow: 0 0 8px rgba(168,85,247,0.4);
+}
+
+/* PREMIUM */
+.premium-card {
+    background: linear-gradient(180deg, rgba(88, 28, 135, 0.25) 0%, rgba(15, 7, 26, 0.4) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.premium-header {
+    background: linear-gradient(135deg, rgba(89, 14, 65, 0.8) 0%, rgba(168, 85, 247, 0.3) 100%);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.icono-star {
+    background-color: rgb(168, 85, 247, 0.30);
+    border: 1px solid rgb(168, 85, 247, 0.50);
+    color: #F0E6F6;
+}
+
+.badge-price {
+    background-color: rgb(168, 85, 247, 0.30);
+    border: 1px solid rgb(168, 85, 247, 0.50);
+    color: #F0E6F6;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 12px;
+}
+
+.text-beneficios {
+    font-size: 14px;
+    font-weight: 400;
+    color: #c4a8d4;
+}
+
+.text-muted-italic {
+    color: #590E41;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.benefit-box {
+    background-color: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.1);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #c4a8d4;
+}
+
+.btn-subscribe {
+    background-image: linear-gradient(135deg, #590E41 0%, #a855f7 100%);
+    border-radius: 12px;
+    border: none;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn-subscribe:hover {
+    box-shadow: 0 4px 32px rgba(168, 85, 247, 0.65),
+        0 4px 20px rgba(168, 85, 247, 0.4);
+}
+
+.text-muted-sm {
+    font-size: 11px;
+    color: #590E41;
+}
+
+/* BLOQUEADOS */
+.subh4 {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.usuario-row {
+    background-color: rgb(89, 14, 65, 0.2);
+    border: 1px solid rgba(89, 14, 65, 0.3);
+    padding: 12px 10px;
+    border-radius: 12px;
+}
+
+.foto-user {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+}
+
+.btn-desbloquear {
+    color: #F87171;
+    background-color: rgb(248, 113, 113, 0.10);
+    border: 1px solid rgb(248, 113, 113, 0.30);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+
+.btn-desbloquear:hover {
+    background-color: rgb(248, 113, 113, 0.10);
+    border: 1px solid rgb(248, 113, 113, 0.30);
+}
+
+/* BOTÓN GUARDAR CAMBIOS */
+.btn-primary {
+    border: none;
+    background-image: linear-gradient(to bottom right, #590e41, #c084fc);
+    border-radius: 12px;
+    font-size: 14px;
+    padding: 6px 18px;
+    margin-right: 10px;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 28px rgba(168, 85, 247, 0.5),
+        0 4px 20px rgba(168, 85, 247, 0.3);
+}

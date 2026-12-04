@@ -1,0 +1,169 @@
+body {
+    font-family: "Outfit", sans-serif;
+}
+
+/* SECCION CONTACTO */
+.contacto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+.contacto-contenido {
+    width: 100%;
+    max-width: 560px;
+}
+
+.contacto-card {
+    background: rgba(33, 9, 37, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 20px;
+    padding: 40px 35px;
+}
+
+.contacto-card h1 {
+    color: #f0e6f6;
+    font-weight: 800;
+    font-size: 26px;
+}
+
+.contacto-card .subtitulo {
+    color: #8a6a94;
+    font-size: 14px;
+}
+
+/* FORMULARIO */
+.form-label {
+    color: #c084fc;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(10, 1, 16, 0.7);
+    color: #ffffff;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 10px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: #8a6a94;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(10, 1, 16, 0.9);
+    color: #ffffff;
+    border-color: #a855f7;
+    box-shadow: 0 0 0 0.25rem rgba(168, 85, 247, 0.2);
+}
+
+.form-control:focus::placeholder {
+    color: #c4a8da;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* ETIQUETAS */
+.etiqueta-opcional {
+    color: #9a6090;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+.requerido-rojo {
+    color: #ef4444;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+/* NOTA */
+.nota-mensaje {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* VERIFICACION */
+.verificacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(10, 1, 16, 0.7);
+    border: 1px dashed rgba(168, 85, 247, 0.4);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.verificacion-texto {
+    color: #c4a8da;
+    font-size: 13px;
+}
+
+.verificacion-numero {
+    color: #c084fc;
+    font-weight: 700;
+}
+
+.input-verificacion {
+    width: 80px;
+    flex-shrink: 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* OTRAS VIAS DE CONTACTO */
+.contacto-otras-vias {
+    margin-top: 20px;
+    background: rgba(33, 9, 37, 0.4);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 20px;
+    padding: 20px 30px;
+    text-align: center;
+}
+
+.contacto-otras-vias p {
+    color: #8a6a94;
+    font-size: 14px;
+}
+
+.contacto-otras-vias .correo-contacto {
+    color: #c4a8da;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* BOTON */
+.btn-enviar {
+    width: 100%;
+    border: none;
+    background-image: linear-gradient(to bottom right, #590e41, #c084fc);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 12px;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.btn-enviar:hover {
+    opacity: 90%;
+    transform: translateY(-1px);
+}
+
+.btn-volver {
+    color: #a855f7;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-volver:hover {
+    opacity: 80%;
+}

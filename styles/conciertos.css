@@ -1,0 +1,230 @@
+/*Configuración general*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #09000f;
+    color: #f0e6f6;
+}
+
+
+/*Contenido principal*/
+main {
+    width: 100%;
+    padding: 30px 28px;
+}
+
+
+/*Título principal*/
+h1 {
+    margin: 0 0 30px 0;
+    font-size: 32px;
+}
+
+
+/*Buscador*/
+.buscador {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 45px;
+}
+
+.buscador form {
+    width: 540px;
+    position: relative;
+}
+
+.buscador label {
+    display: none;
+}
+
+.buscador input {
+    width: 100%;
+    height: 54px;
+    padding: 0 20px;
+    background-color: rgb(34, 6, 24);
+    border: 1px solid rgb(90, 36, 92);
+    border-radius: 16px;
+    color: #f0e6f6;
+    font-size: 15px;
+    outline: none;
+}
+
+.buscador input::placeholder {
+    color: #a768a4;
+}
+
+.buscador input:focus {
+    border-color: #a32a8f;
+}
+
+.buscador button {
+    display: none;
+}
+
+
+/*Encabezados de las secciones*/
+.encabezado-conciertos,
+.artistas-encabezado,
+.ubicación-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.encabezado-conciertos:hover,
+.artistas-encabezado:hover,
+.ubicación-encabezado:hover {
+    border: none;             
+    text-decoration: none;    
+    opacity: 0.6;             
+    cursor: pointer;          
+    transition: opacity 0.2s; 
+}
+
+.encabezado-conciertos h2,
+.artistas-encabezado h2,
+.ubicación-encabezado h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+
+}
+
+.encabezado-conciertos a,
+.artistas-encabezado a,
+.ubicación-encabezado a {
+    color: rgb(139, 33, 101);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.encabezado-conciertos a:hover,
+.artistas-encabezado a:hover,
+.ubicación-encabezado a:hover {
+    text-decoration: underline;
+}
+
+
+/*Listas de tarjetas*/
+.lista-conciertos,
+.artistas-favoritos,
+.conciertos-ubicación {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+
+/*Tarjetas de conciertos*/
+.tarjeta-concierto,
+.tarjeta-favorito,
+.tarjeta-ubicación {
+    flex: 0 0 210px;
+    background-color: #19051d;
+    border: 1px solid #45204a;
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+
+/*Imágenes*/
+.imagen-concierto,
+.imagen-favorito,
+.imagen-ubicación {
+    width: 100%;
+    height: 116px;
+    position: relative;
+    background-color: #25102a;
+}
+
+.imagen-concierto img,
+.imagen-favorito img,
+.imagen-ubicación img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+
+/*Etiqueta "Próximo"*/
+.imagen-concierto span,
+.imagen-favorito span,
+.imagen-ubicación span {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    background-color: #590e41;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/*Información de las tarjetas*/
+.información-concierto,
+.ubicación-concierto {
+    padding: 15px 13px 12px 13px;
+}
+
+.información-concierto h3,
+.ubicación-concierto h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.información-concierto p,
+.ubicación-concierto p {
+    margin: 5px 0;
+    color: #8b2165;
+    font-size: 13px;
+}
+
+
+/*Botones "Me interesa"*/
+.información-concierto button,
+.ubicación-concierto button
+ {
+    width: 100%;
+    height: 30px;
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 15px;
+    background-color: #30082f;
+    color: #c05090;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.información-concierto button:hover,
+.ubicación-concierto button:hover {
+    background-color: #470b45;
+}
+
+
+/*Separación entre secciones*/
+.conciertos {
+    margin-bottom: 60px;
+}
+
+.artistas {
+    margin-bottom: 60px;
+}
+
+.ubicación {
+    margin-bottom: 40px;
+}

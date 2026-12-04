@@ -1,0 +1,157 @@
+body {
+    font-family: "Outfit", sans-serif;
+}
+
+/* SECCION ACERCA DE */
+.acerca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+.acerca-contenido {
+    width: 100%;
+    max-width: 680px;
+}
+
+/* TITULOS */
+.encabezado {
+    color: #a855f7;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.acerca-titulo {
+    color: #f0e6f6;
+    font-weight: 800;
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+.acerca-titulo:first-of-type {
+    margin-top: 0;
+}
+
+/* CUADROS */
+.cuadro {
+    background: rgba(33, 9, 37, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 20px;
+    padding: 30px 35px;
+}
+
+.cuadro p {
+    color: #c4a8da;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.cuadro p + p {
+    margin-top: 15px;
+}
+
+.cuadro p strong,
+.cuadro .destacado {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.cuadro .sello {
+    color: #a855f7;
+    font-weight: 700;
+}
+
+/* OBJETIVOS */
+.objetivo {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.objetivo + .objetivo {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.objetivo .bi {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.objetivo .bi-music-note {
+    color: #a855f7;
+}
+
+.objetivo .bi-star-fill {
+    color: #a855f7;
+}
+
+.objetivo .bi-paperclip {
+    color: #a855f7;
+    transform: rotate(45deg);
+}
+
+.objetivo .bi-mic {
+    color: #a855f7;
+}
+
+.objetivo .bi-bar-chart-fill {
+    color: #a855f7;
+}
+
+.objetivo p {
+    margin-bottom: 0;
+    color: #c4a8da;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* DESARROLLADOR */
+.desarrollador-box {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.desarrollador-texto p {
+    margin-bottom: 0;
+}
+
+.logo-grupodev {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(168, 85, 247, 0) 70%);
+    filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.35));
+}
+
+/* BOTON VOLVER */
+.btn-volver {
+    display: inline-block;
+    margin-bottom: 25px;
+    font-family: "Outfit", sans-serif;
+    color: #a855f7;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-volver:hover {
+    opacity: 80%;
+}
+
+@media (max-width: 576px) {
+    .desarrollador-box {
+        flex-direction: column;
+        text-align: center;
+    }
+}
