@@ -365,3 +365,23 @@ textarea.form-control {
 .form-control.is-invalid {
     border-color: #f87171;
 }
+
+/* La descripción se ve completa */
+#floatingTextarea {
+    height: 96px;
+    resize: vertical;
+}
+
+/* ===== RESPONSIVE: en tablets y celulares el menú lateral va en una fila ===== */
+@media (max-width: 991.98px) {
+    .menu-lateral {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 6px !important;
+    }
+
+    .menu-lateral .link-config {
+        padding: 6px 10px;
+    }
+}

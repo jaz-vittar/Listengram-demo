@@ -95,3 +95,40 @@ h3 {
     box-shadow: 0 4px 24px #C084FC,
                 0 4px 16px #590e41;
 }
+/* ===== RESPONSIVE (celulares y tablets chicas) ===== */
+@media (max-width: 767.98px) {
+    .container-404 {
+        padding: 0 16px;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .txt-error {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 28px;
+        padding: 32px 20px;
+        margin-top: 0;
+    }
+
+    .content-left {
+        align-items: center;
+    }
+
+    .img-container img {
+        width: min(220px, 70vw);
+    }
+
+    .btn-primary {
+        margin-right: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Tablets: margen a los costados para que el recuadro no toque los bordes */
+@media (max-width: 991.98px) {
+    .container-404 {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

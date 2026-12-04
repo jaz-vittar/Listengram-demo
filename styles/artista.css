@@ -386,3 +386,19 @@ button {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* Conciertos: una columna en celulares (como el diseño original) */
+@media (max-width: 575.98px) {
+    .grid-layout.concerts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .sort-btn {
+        white-space: nowrap;
+    }
+}

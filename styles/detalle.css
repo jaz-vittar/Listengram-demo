@@ -443,3 +443,29 @@ main {
     padding: 20px;
   }
 }
+
+/* Celulares: fotos de a dos y datos en una fila */
+@media (max-width: 575.98px) {
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .galeria img {
+    border-radius: 10px;
+  }
+}
+
+/* Celulares: los datos (duración, género, etc.) en una sola fila */
+@media (max-width: 575.98px) {
+  .detalle-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+    gap: 10px 8px;
+    font-size: 0.8rem;
+  }
+
+  .detalle-datos strong {
+    font-size: 1.1rem;
+  }
+}

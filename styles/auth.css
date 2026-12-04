@@ -385,3 +385,10 @@
     width: 100%;
   }
 }
+
+/* En celulares, País y Provincia van uno debajo del otro para que se lean completos */
+@media (max-width: 575.98px) {
+    .auth-registro .col-6:has(select) {
+        width: 100%;
+    }
+}

@@ -415,24 +415,158 @@ body {
     color: #8a6a94;
 }
 
-/* Responsive: seguidores en varias filas y pestañas deslizables en celulares */
+/* El nombre y las insignias bajan de línea si no entran */
+.perfil .d-flex.align-items-center.gap-2 {
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   RESPONSIVE DEL PERFIL
+   ========================================================= */
 #tab-perfil .row-cols-12 {
     flex-wrap: wrap;
 }
 
-@media (max-width: 575.98px) {
-    #profileTabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
+/* Grilla de canciones (Música, Watchlist, Likes): columnas según el ancho */
+.grid-canciones {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+}
 
-    #profileTabs .nav-link {
-        white-space: nowrap;
+.grid-canciones .item-card {
+    min-width: 0;
+}
+
+.grid-canciones .fw-semibold,
+.grid-canciones .datos {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
     }
 }
 
-/* El nombre y las insignias bajan de línea si no entran */
-.perfil .d-flex.align-items-center.gap-2 {
+@media (max-width: 991.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Barras de las pestañas (cantidad + Ordenar por / Agregar canción) */
+.tab-pane > .d-flex.justify-content-between.mb-4 {
     flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.tab-pane > .d-flex.justify-content-between.mb-4 .text-review,
+.tab-pane > .d-flex.justify-content-between.mb-4 .datos {
+    white-space: nowrap;
+}
+
+/* En pantallas táctiles no hay hover: los botones de las tarjetas se ven siempre */
+@media (hover: none) {
+    .overlay-center,
+    .overlay-right {
+        opacity: 1;
+    }
+}
+
+/* Celulares */
+@media (max-width: 575.98px) {
+    /* Encabezado centrado: foto, nombre, insignias, descripción y botones */
+    .perfil > .row:first-child {
+        text-align: center;
+        row-gap: 14px;
+    }
+
+    .perfil > .row:first-child > div {
+        flex: 0 0 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .perfil > .row:first-child > div:last-child {
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .perfil .d-flex.align-items-center.gap-2 {
+        justify-content: center;
+    }
+
+    /* Números en 5 columnas parejas */
+    .perfil > .row.mt-4 {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .perfil > .row.mt-4 > div {
+        width: auto;
+        margin: 0 !important;
+        padding: 0 2px;
+        text-align: center;
+    }
+
+    .perfil > .row.mt-4 small {
+        font-size: 0.72rem;
+    }
+
+    /* Pestañas en 2 filas de 3, todas visibles */
+    #profileTabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px 0;
+    }
+
+    #profileTabs .nav-link {
+        width: 100%;
+        text-align: center;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    /* Actividad: la fecha va debajo, en una sola línea */
+    .activity-card {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 6px;
+    }
+
+    .activity-card > .datos {
+        white-space: nowrap;
+        font-size: 0.8rem;
+    }
+}
+
+/* Los botones de Ordenar por bajan de línea si no entran */
+.tab-pane > .d-flex.justify-content-between.mb-4 > .d-flex {
+    flex-wrap: wrap;
+    row-gap: 6px;
 }

@@ -22,7 +22,7 @@
   $("concierto-lugar").textContent = c.lugar;
   $("concierto-direccion").textContent = c.direccion;
   $("concierto-mapa").src =
-    "https://maps.google.com/maps?q=" + encodeURIComponent(`${c.lugar}, ${c.ciudad}`) + "&z=14&output=embed";
+    "https://www.google.com/maps?q=" + encodeURIComponent(`${c.lugar}, ${c.ciudad}`) + "&z=14&output=embed";
 
   const btn = $("btn-asistencia");
   btn.dataset.id = c.id;

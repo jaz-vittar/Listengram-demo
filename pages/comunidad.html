@@ -206,67 +206,6 @@
         </div>
       </div>
     </main>
-
-    <!-- MODAL NUEVA PUBLICACIÓN -->
-    <div
-      class="modal fade lg-modal"
-      id="modal-publicacion"
-      tabindex="-1"
-      aria-labelledby="titulo-modal-publicacion"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <form class="modal-content" id="form-publicacion" novalidate>
-          <div class="modal-header">
-            <h2 class="modal-title fs-5" id="titulo-modal-publicacion">
-              Nueva publicación
-            </h2>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-              aria-label="Cerrar"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <label for="texto-publicacion" class="lg-label">¿Qué estás escuchando?</label>
-            <textarea
-              id="texto-publicacion"
-              class="form-control lg-input"
-              rows="4"
-              minlength="5"
-              maxlength="280"
-              required
-              placeholder="Compartí una canción, un recuerdo de un concierto, una recomendación..."
-            ></textarea>
-            <div class="d-flex justify-content-between">
-              <div class="invalid-feedback">
-                Escribí al menos 5 caracteres.
-              </div>
-              <small class="lg-subtitulo ms-auto" id="contador-caracteres">0/280</small>
-            </div>
-
-            <label for="imagen-publicacion" class="lg-label mt-3">Imagen (opcional)</label>
-            <input
-              type="file"
-              id="imagen-publicacion"
-              class="form-control lg-input"
-              accept="image/png, image/jpeg, image/webp, image/gif"
-            />
-            <div class="invalid-feedback">
-              La imagen debe pesar menos de 1 MB.
-            </div>
-            <img id="vista-previa" class="vista-previa d-none mt-3" alt="Vista previa de la imagen" />
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="lg-btn-outline" data-bs-dismiss="modal">
-              Cancelar
-            </button>
-            <button type="submit" class="lg-btn">Publicar</button>
-          </div>
-        </form>
-      </div>
-    </div>
     <footer>
       <div id="footerinfo-container">
         <div id="footer-info">

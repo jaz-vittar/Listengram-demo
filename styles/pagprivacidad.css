@@ -261,3 +261,11 @@ body {
 .config-card .d-flex:has(> .btn-pill-radio) {
     flex-wrap: wrap;
 }
+
+/* ===== RESPONSIVE: en celulares "Volver" va arriba del título ===== */
+@media (max-width: 575.98px) {
+    main > .d-flex.justify-content-between.align-items-start.mb-4 {
+        flex-direction: column-reverse;
+        gap: 14px;
+    }
+}

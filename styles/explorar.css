@@ -250,10 +250,29 @@
   }
 
   .grilla-playlists {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tarjeta-playlist.explorar .tarjeta-playlist-img img {
+    height: 104px;
+  }
+
+  .tarjeta-playlist.explorar .lg-badge {
+    max-width: calc(100% - 56px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .buscador-grande input {
     height: 48px;
+  }
+}
+
+/* Celulares muy chicos: playlists de a una */
+@media (max-width: 359.98px) {
+  .grilla-playlists {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

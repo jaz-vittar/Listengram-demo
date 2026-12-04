@@ -747,22 +747,22 @@ footer {
 .footer-nav-column {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .footer-nav-column h3 {
   color: var(--lg-violeta);
   font-family: "Outfit", sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   margin: 0 0 4px;
 }
 
 .footer-nav-column a {
   text-decoration: none;
   color: var(--lg-violeta);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   transition: 200ms ease;
 }
 
@@ -1639,4 +1639,23 @@ a.lg-tag:hover {
     width: calc(100vw - 130px);
   }
 
+}
+
+/* Campo para subir imagen con el estilo oscuro del sitio */
+.lg-input[type="file"] {
+  color: var(--lg-texto-2);
+  font-size: 0.85rem;
+}
+
+.lg-input[type="file"]::file-selector-button {
+  background-color: var(--lg-acento);
+  color: #ffffff;
+  border: none;
+  border-right: 1px solid var(--lg-borde);
+  margin-right: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.lg-input[type="file"]:hover::file-selector-button {
+  background-color: #74145a;
 }
