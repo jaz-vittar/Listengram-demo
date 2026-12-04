@@ -1,172 +1,153 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Listengram</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
-    rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="../styles/estilos.css" />
-  <link rel="stylesheet" href="../styles/perfilusuario.css" />
-</head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Listengram: puntuá música, descubrí artistas y conectá con personas que comparten tu gusto musical." />
+    <title>Listengram | Perfil</title>
+    <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../styles/estilos.css" />
+    <link rel="stylesheet" href="../styles/perfilusuario.css" />
+    <link rel="stylesheet" href="../styles/estadisticas.css" />
+    <script src="../scripts/sesion.js"></script>
+  </head>
 
 <body>
   <header>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="../index.html">
-          <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram"
-            class="d-inline-block align-text-top" />
-          Listengram
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./error404.html"><i class="bi bi-people-fill"></i>Comunidad</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./conciertos.html">
-                <i class="bi bi-mic-fill"></i> Conciertos</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
-            </li>
-          </ul>
-          <div class="usuario-contenedor">
-            <div class="search-box">
+      <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+        <div class="container-fluid nav-contenedor">
+          <a class="navbar-brand" href="../index.html">
+            <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
+            Listengram
+          </a>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./comunidad.html"><i class="bi bi-people"></i>Comunidad</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./conciertos.html"><i class="bi bi-mic"></i>Conciertos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-acciones">
+            <form class="buscador-nav" action="./explorar.html" role="search">
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+            </form>
+            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
               <i class="bi bi-search"></i>
-              <input type="text" placeholder="Buscar..." />
-            </div>
-            <div class="header-mensajes">
-              <input type="checkbox" id="abrir-chat" />
-              <label for="abrir-chat" class="btn-chat">
-                <i class="bi bi-chat-left" style="color: rgb(192, 80, 144)"></i>
-              </label>
-              <aside class="chat">
-                <div class="izquierda-chat">
-                  <div class="izq-bloque1">
-                    <span>Mensajes</span>
-                    <label for="abrir-chat" class="cerrar-chat">
-                      <i class="bi bi-x" style="color: rgb(192, 80, 144)"></i>
-                    </label>
-                  </div>
-                  <div class="izq-bloque2">
-                    <button class="btn btn-outline-light rounded-pill">
-                      Todos
-                    </button>
-                    <button class="btn btn-outline-light rounded-pill">
-                      Amigos
-                    </button>
-                    <button class="btn btn-outline-light rounded-pill">
-                      Grupos
-                    </button>
-                    <button class="btn btn-outline-light rounded-pill">
-                      Conciertos
-                    </button>
-                  </div>
-                  <div class="izq-bloque3 chat-seleccionado">
-                    <button>
-                      <img src="../assets/img/Bad-bunny-dtmf.jpg" alt="" class="rounded-pill" />
-                      <div>
-                        <h3>Concierto Bad Bunny</h3>
-                        <p>¿Alguien sabe el acceso para el campo?</p>
-                      </div>
-                    </button>
-                  </div>
-                  <div class="izq-bloque3">
-                    <button>
-                      <img src="../assets/img/user.png" alt="" class="rounded-pill" />
-                      <div>
-                        <h3>Franco</h3>
-                        <p>Che escuchaste el nuevo de AM?</p>
-                      </div>
-                    </button>
-                  </div>
-                  <div class="izq-bloque3">
-                    <button>
-                      <img src="../assets/img/user.png" alt="" class="rounded-pill" />
-                      <div>
-                        <h3>Los mas capitos</h3>
-                        <p>505 forever</p>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-                <div class="derecha-chat">
-                  <div class="chat-header">
-                    <img src="../assets/img/Bad-bunny-dtmf.jpg" alt="" class="rounded-pill" />
-                    <div>
-                      <h3>Concierto Bad Bunny Buenos Aires</h3>
-                      <span>En línea</span>
-                    </div>
-                  </div>
-                  <div class="chat-mensajes">
-                    <div class="mensaje recibido">
-                      <p>¡Ya tengo las entradas! 🎉</p>
-                      <span>10:30</span>
-                    </div>
-                    <div class="mensaje enviado">
-                      <p>Yo también! Vamos en el campo</p>
-                      <span>10:32</span>
-                    </div>
-                    <div class="mensaje recibido">
-                      <p>¿Alguien sabe el acceso para el campo?</p>
-                      <span>10:45</span>
-                    </div>
-                  </div>
-                  <div class="chat-input">
-                    <input type="text" placeholder="Escribe un mensaje..." />
-                    <button>
-                      <i class="bi bi-send"></i>
-                    </button>
-                  </div>
-                </div>
-              </aside>
-            </div>
-            <div class="perfil-dropdown dropdown">
-              <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                aria-expanded="false">
-                <img src="../assets/img/user.png" alt="Avatar" class="avatar-img" />
+            </button>
+            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
+            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
+            <button
+              type="button"
+              class="btn-icono btn-mensajes solo-usuario"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#panel-mensajes"
+              aria-controls="panel-mensajes"
+              aria-label="Mensajes"
+            >
+              <i class="bi bi-chat-square"></i>
+              <span class="badge-mensajes">3</span>
+            </button>
+            <div class="dropdown perfil-dropdown solo-usuario">
+              <button
+                class="btn-avatar"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Menú de usuario"
+              >
+                <img src="../assets/img/user.png" alt="" class="avatar-img" />
               </button>
               <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><span class="dropdown-item-text nombre-sesion" data-nombre-usuario></span></li>
                 <li>
-                  <a class="dropdown-item" href="../pages/perfilusuario.html"><i class="bi bi-person"
-                      style="color: rgb(192, 80, 144)"></i>Perfil</a>
+                  <a class="dropdown-item" href="./perfilusuario.html"><i class="bi bi-person"></i>Perfil</a>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="../pages/pagconfiguracion.html"><i class="bi bi-gear"
-                      style="color: rgb(192, 80, 144)"></i>Configuracion</a>
+                  <a class="dropdown-item" href="./pagconfiguracion.html"><i class="bi bi-gear"></i>Configuración</a>
                 </li>
+                <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <hr class="dropdown-divider" />
-                </li>
-                <li>
-                  <a class="dropdown-item" href="./error404.html" style="color: rgb(192, 80, 144)"><i
-                      class="bi bi-box-arrow-in-right" style="color: red"></i>Cerrar Sesion</a>
+                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
                 </li>
               </ul>
             </div>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Abrir menú"
+            >
+              <i class="bi bi-list"></i>
+            </button>
           </div>
         </div>
+      </nav>
+    </header>
+    <!-- PANEL MENSAJES -->
+    <aside class="offcanvas offcanvas-end panel-mensajes" tabindex="-1" id="panel-mensajes" aria-labelledby="titulo-mensajes">
+      <div class="mensajes-lista">
+        <div class="mensajes-cabecera">
+          <h2 id="titulo-mensajes">Mensajes</h2>
+          <button type="button" class="btn-cerrar-mensajes" data-bs-dismiss="offcanvas" aria-label="Cerrar mensajes">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="mensajes-filtros">
+          <button type="button" class="activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="amigo" aria-pressed="false">Amigos</button>
+          <button type="button" data-filtro="grupo" aria-pressed="false">Grupos</button>
+          <button type="button" data-filtro="concierto" aria-pressed="false">Conciertos</button>
+        </div>
+        <div class="mensajes-conversaciones"></div>
       </div>
-    </nav>
-  </header>
+      <div class="mensajes-chat">
+        <div class="chat-cabecera">
+          <button type="button" class="btn-volver-chat" aria-label="Volver a la lista de mensajes">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <img src="" alt="" />
+          <div>
+            <h3></h3>
+            <span></span>
+          </div>
+        </div>
+        <div class="chat-mensajes" aria-live="polite"></div>
+        <form class="chat-escribir">
+          <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="300" />
+          <button type="submit" aria-label="Enviar mensaje"><i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </aside>
+    <!-- FIN PANEL MENSAJES -->
   <main class="container my-4">
     <section class="perfil mb-4">
       <div class="row align-items-center">
@@ -179,18 +160,20 @@
             <span class="badge bg-success-subtle rounded-pill">siguiendo</span>
             <span class="badge bg-purple-subtle rounded-pill">seguidor</span>
           </div>
-          <p class="mb-0 description">
+          <p class="mb-0 description" id="perfil-descripcion">
             Amante de la música. Explorando géneros desde el pop hasta el metal 🎵
           </p>
+          <p class="mb-0 description ubicacion-perfil">
+            <i class="bi bi-geo-alt"></i>
+            <span id="perfil-ubicacion">Tucumán, Argentina</span>
+          </p>
         </div>
-        <div class="col-auto">
-          <a href="./error404.html" class="text-decoration-none">
-            <button class="btn btn-primary">Seguir</button>
-          </a>
-          <a href="./error404.html">
-            <button class="btn btn-outline-secondary btn-violeta">
-              Mensaje
-            </button>
+        <div class="col-12 col-md-auto botones-perfil">
+          <button type="button" class="btn btn-primary" data-lista="seguidos-usuarios" data-id="jazy_ts.28"
+            data-on="Siguiendo" data-off="Seguir" data-msg-on="Ahora seguís a @jazy_ts.28"
+            data-msg-off="Dejaste de seguir a @jazy_ts.28">Seguir</button>
+          <a href="./pagconfiguracion.html" class="btn btn-outline-secondary btn-violeta">
+            Editar perfil
           </a>
         </div>
       </div>
@@ -215,6 +198,10 @@
         <div class="col-auto me-3">
           <span class="fw-bold d-block h5 mb-0">34</span>
           <small class="description">Siguiendo</small>
+        </div>
+        <div class="col-auto me-3">
+          <span class="fw-bold d-block h5 mb-0">18</span>
+          <small class="description">Amigos</small>
         </div>
       </div>
     </section>
@@ -257,6 +244,12 @@
             Likes
           </button>
         </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="estadisticas-tab" data-bs-toggle="tab" data-bs-target="#tab-estadisticas"
+            type="button" role="tab">
+            Estadísticas
+          </button>
+        </li>
       </ul>
     </nav>
 
@@ -270,7 +263,7 @@
               <h2 class="subtitulo">canciones favoritas</h2>
               <div class="d-flex gap-2">
                 <div class="item-card position-relative overflow-hidden rounded">
-                  <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+                  <img src="../assets/img/harry-s-house.jpg" class="img-fluid" alt="Portada" />
                   <div class="overlay">
                     <a href="./error404.html"
                       class="overlay-title fw-bold text-truncate text-decoration-none">Satellite</a>
@@ -296,7 +289,7 @@
                   </div>
                 </div>
                 <div class="item-card position-relative overflow-hidden rounded">
-                  <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+                  <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
                   <div class="overlay">
                     <a href="./error404.html" class="overlay-title fw-bold text-truncate text-decoration-none">Diana</a>
                     <a href="./error404.html" class="overlay-subtitle text-truncate text-decoration-none">One
@@ -315,13 +308,106 @@
               </div>
             </article>
             <article class="mb-5">
+              <h2 class="subtitulo">artistas favoritos</h2>
+              <div class="d-flex gap-3 overflow-auto pb-2 artistas-favoritos">
+                <a href="./artista.html?id=harry-styles" class="artista-fav">
+                  <img src="../assets/img/proxconciertos/harrystyles-proxconcierto.jpeg" class="rounded-circle" alt="Harry Styles" />
+                  <span>Harry Styles</span>
+                </a>
+                <a href="./artista.html?id=sabrina-carpenter" class="artista-fav">
+                  <img src="../assets/img/proxconciertos/sabrinacarpenter-concierto.avif" class="rounded-circle" alt="Sabrina Carpenter" />
+                  <span>Sabrina Carpenter</span>
+                </a>
+                <a href="./artista.html?id=the-weeknd" class="artista-fav">
+                  <img src="../assets/img/theweeknd-hd.jpg" class="rounded-circle" alt="The Weeknd" />
+                  <span>The Weeknd</span>
+                </a>
+                <a href="./artista.html?id=arctic-monkeys" class="artista-fav">
+                  <img src="../assets/img/articmonkeys-banner.jpg" class="rounded-circle" alt="Arctic Monkeys" />
+                  <span>Arctic Monkeys</span>
+                </a>
+                <a href="./artista.html?id=taylor-swift" class="artista-fav">
+                  <img src="../assets/img/proxconciertos/taylorswift-proxconcierto.jpg" class="rounded-circle" alt="Taylor Swift" />
+                  <span>Taylor Swift</span>
+                </a>
+              </div>
+            </article>
+            <article class="mb-5">
+              <h2 class="subtitulo">géneros favoritos</h2>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="./explorar.html?genero=Pop" class="genero-fav">Pop</a>
+                <a href="./explorar.html?genero=Indie" class="genero-fav">Indie</a>
+                <a href="./explorar.html?genero=R%26B" class="genero-fav">R&amp;B</a>
+                <a href="./explorar.html?genero=Rock" class="genero-fav">Rock</a>
+                <a href="./explorar.html?genero=Metal" class="genero-fav">Metal</a>
+              </div>
+            </article>
+            <article class="mb-5">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="subtitulo">playlists creadas</h2>
+                <small class="datos">4</small>
+              </div>
+              <div class="d-flex gap-3 overflow-auto pb-2">
+                <a href="./error404.html" class="playlist-perfil">
+                  <img src="../assets/img/playlist/vibrasdelatarde-playlist.webp" class="rounded" alt="Portada playlist" />
+                  <span>Para llorar tranqui</span>
+                  <small class="datos">24 canciones</small>
+                </a>
+                <a href="./error404.html" class="playlist-perfil">
+                  <img src="../assets/img/playlist/summernights-playlist.jpg" class="rounded" alt="Portada playlist" />
+                  <span>1D forever</span>
+                  <small class="datos">41 canciones</small>
+                </a>
+                <a href="./error404.html" class="playlist-perfil">
+                  <img src="../assets/img/playlist/lofihiphop-playlist.jpg" class="rounded" alt="Portada playlist" />
+                  <span>Estudiar</span>
+                  <small class="datos">18 canciones</small>
+                </a>
+                <a href="./error404.html" class="playlist-perfil">
+                  <img src="../assets/img/playlist/partymode-playlist.avif" class="rounded" alt="Portada playlist" />
+                  <span>Previa</span>
+                  <small class="datos">30 canciones</small>
+                </a>
+              </div>
+            </article>
+            <article class="mb-5">
+              <h2 class="subtitulo">insignias obtenidas</h2>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="insignia" title="Escuchaste un álbum 100 veces">
+                  <i class="bi bi-trophy-fill"></i>
+                  <span>Fan absoluta</span>
+                  <small>Un álbum 100 veces</small>
+                </div>
+                <div class="insignia" title="Escribiste 50 reseñas">
+                  <i class="bi bi-pen-fill"></i>
+                  <span>Crítica</span>
+                  <small>50 reseñas</small>
+                </div>
+                <div class="insignia" title="Fuiste a 5 conciertos">
+                  <i class="bi bi-ticket-perforated-fill"></i>
+                  <span>Concertera</span>
+                  <small>5 conciertos</small>
+                </div>
+                <div class="insignia" title="Escuchaste 10 géneros distintos">
+                  <i class="bi bi-compass-fill"></i>
+                  <span>Exploradora</span>
+                  <small>10 géneros</small>
+                </div>
+                <div class="insignia bloqueada" title="Escuchá música 7 días seguidos">
+                  <i class="bi bi-lock-fill"></i>
+                  <span>Racha</span>
+                  <small>7 días seguidos</small>
+                </div>
+              </div>
+            </article>
+            <article class="mb-5">
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="subtitulo">actividad reciente</h2>
                 <a href="./error404.html" class="mas small">más</a>
               </div>
               <div class="d-flex gap-2 overflow-auto">
                 <div class="item-card position-relative overflow-hidden rounded">
-                  <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+                  <img src="../assets/img/dinner-party.jpg" class="img-fluid" alt="Portada" />
                   <div>
                     <span class="star-green"><i class="bi bi-star-fill"></i></span>
                     <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -351,7 +437,7 @@
                   </div>
                 </div>
                 <div class="item-card position-relative overflow-hidden rounded">
-                  <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+                  <img src="../assets/img/eics-fwd.jpg" class="img-fluid" alt="Portada" />
                   <div>
                     <span class="star-green"><i class="bi bi-star-fill"></i></span>
                     <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -424,7 +510,7 @@
                 </div>
               </div>
               <div class="d-flex gap-3 mb-4">
-                <img src="../assets/img/eics fwd.jpg" class="rounded" height="70" alt="Portada" />
+                <img src="../assets/img/eics-fwd.jpg" class="rounded" height="70" alt="Portada" />
                 <div>
                   <div class="d-flex align-items-center gap-2">
                     <h5>because i liked a boy</h5>
@@ -551,6 +637,26 @@
                   <span class="num">3</span>
                 </li>
               </ul>
+            </article>
+            <article class="mb-5">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="subtitulo">amigos</h2>
+                <small class="datos">18</small>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <a href="./comunidad.html" class="amigo-perfil">
+                  <img src="../assets/img/avatar/photo-1438761681033-6461ffad8d80.avif" class="rounded-circle" alt="" />
+                  <span>@valentinamusic</span><small>92% compatible</small>
+                </a>
+                <a href="./comunidad.html" class="amigo-perfil">
+                  <img src="../assets/img/avatar/photo-1494790108377-be9c29b29330.avif" class="rounded-circle" alt="" />
+                  <span>@sofi_popstar</span><small>95% compatible</small>
+                </a>
+                <a href="./comunidad.html" class="amigo-perfil">
+                  <img src="../assets/img/avatar/gato.avif" class="rounded-circle" alt="" />
+                  <span>@michi.music</span><small>88% compatible</small>
+                </a>
+              </div>
             </article>
             <article class="mb-5">
               <div class="d-flex justify-content-between align-items-center mb-3">
@@ -882,7 +988,7 @@
         <div class="d-flex flex-wrap gap-3 grid-canciones">
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/dinner-party.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -930,7 +1036,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/eics-fwd.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1010,7 +1116,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/harry-s-house.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1074,7 +1180,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1202,7 +1308,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/dinner-party.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1250,7 +1356,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/eics-fwd.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1330,7 +1436,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/harry-s-house.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1394,7 +1500,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay">
                 <div>
                   <span class="star-green"><i class="bi bi-star-fill"></i></span>
@@ -1500,7 +1606,7 @@
         </div>
         <hr class="hr-custom" />
         <div class="d-flex gap-3 mb-4">
-          <img src="../assets/img/eics fwd.jpg" class="rounded" height="70" alt="Portada" />
+          <img src="../assets/img/eics-fwd.jpg" class="rounded" height="70" alt="Portada" />
           <div class="w-100">
             <div class="d-flex align-items-center gap-2 mb-1">
               <h5>because i liked a boy</h5>
@@ -1577,7 +1683,7 @@
         <div class="d-flex flex-wrap gap-3 grid-canciones">
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/dinner party.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/dinner-party.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-center">
                 <div class="music">
                   <a href="https://open.spotify.com/intl-es/track/0kmH5EWFvXs8l2rqZ3EC1w?si=404e996828ac4538"
@@ -1634,7 +1740,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/eics-fwd.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-center">
                 <div class="music">
                   <a href="https://open.spotify.com/intl-es/track/27Jko74ZSVY1kwt0vMY6Pu?si=ff3c8ed6be0f4db5"
@@ -1729,7 +1835,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/harry-s-house.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-center">
                 <div class="music">
                   <a href="https://open.spotify.com/intl-es/track/4j6kId9QIqhoXvqHKgSKa0?si=49ac0bf431344ef5"
@@ -1805,7 +1911,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-center">
                 <div class="music">
                   <a href="https://open.spotify.com/intl-es/track/2Jfsw01CDT5XetSFROs9v5?si=16693427870d4633"
@@ -1964,7 +2070,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
                   <span><i class="bi bi-heart-fill"></i></span>
@@ -2096,7 +2202,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/harry's house.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/harry-s-house.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
                   <span><i class="bi bi-heart-fill"></i></span>
@@ -2144,7 +2250,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/midnight memories.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/midnight-memories.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
                   <span><i class="bi bi-heart-fill"></i></span>
@@ -2240,7 +2346,7 @@
           </div>
           <div class="item-card">
             <div class="img-wrapper position-relative overflow-hidden rounded">
-              <img src="../assets/img/eics fwd.jpg" class="img-fluid" alt="Portada" />
+              <img src="../assets/img/eics-fwd.jpg" class="img-fluid" alt="Portada" />
               <div class="overlay overlay-right">
                 <div class="heart">
                   <span><i class="bi bi-heart-fill"></i></span>
@@ -2252,64 +2358,118 @@
           </div>
         </div>
       </div>
+
+      <!-- PESTAÑA 7: ESTADÍSTICAS SEMANALES -->
+      <div class="tab-pane fade" id="tab-estadisticas" role="tabpanel" aria-labelledby="estadisticas-tab">
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <h2 class="subtitulo">tiempo de escucha esta semana</h2>
+            <p class="description small mb-3">23,7 horas en total · 12% más que la semana pasada</p>
+            <div class="grafico-barras" id="perfil-grafico-semana" role="img"
+              aria-label="Horas escuchadas por día de la semana"></div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <h2 class="subtitulo">géneros de la semana</h2>
+            <p class="description small mb-3">Porcentaje de lo escuchado</p>
+            <div class="grafico-horizontal" id="perfil-grafico-generos"></div>
+          </div>
+          <div class="col-12">
+            <h2 class="subtitulo">lo más escuchado de la semana</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-4">
+                <div class="stat-semana">
+                  <img src="../assets/img/proxconciertos/harrystyles-proxconcierto.jpeg" class="rounded-circle" alt="" />
+                  <div><small class="description">Artista</small><span>Harry Styles</span><small class="datos">32% · 96 reproducciones</small></div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="stat-semana">
+                  <img src="../assets/img/harry-s-house.jpg" class="rounded" alt="" />
+                  <div><small class="description">Álbum</small><span>Harry's House</span><small class="datos">21% · 63 reproducciones</small></div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="stat-semana">
+                  <img src="../assets/img/hdigh.jpg" class="rounded" alt="" />
+                  <div><small class="description">Canción</small><span>Sanity</span><small class="datos">9% · 27 reproducciones</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
   <footer>
-    <div id="footerinfo-container">
-      <div id="footer-info">
-        <div id="footer-logo">
-          <a href="../index.html">
-            <img src="../assets/img/avatar/logo-listengram.png" alt="" />
-            <span>Listengram</span>
-          </a>
-        </div>
+      <div id="footerinfo-container" class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div id="footer-logo">
+              <a href="../index.html">
+                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
+                <span>Listengram</span>
+              </a>
+            </div>
+            <div id="footer-description">
+              <p>
+                Puntuá música, descubrí artistas y conectá con personas que
+                comparten tu gusto musical.
+              </p>
+            </div>
+            <div class="footer-nav-column">
+              <a href="./acercadenosotros.html">Acerca de nosotros</a>
+              <a href="./explorar.html">Explorar música</a>
+              <a href="./error404.html">Términos y condiciones</a>
+            </div>
+          </div>
 
-        <div id="footer-description">
-          <p>
-            Puntuá música, descubrí artistas y conectá con personas que
-            comparten tu gusto musical.
-          </p>
-        </div>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>REDES SOCIALES</h3>
+              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
+              <div id="footer-socialmedia">
+                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                  <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+                  <i class="bi bi-tiktok"></i>
+                </a>
+              </div>
+            </div>
+          </div>
 
-        <div id="footer-socialmedia">
-          <a href="../pages/error404.html">
-            <i class="bi bi-twitter-x"></i>
-          </a>
-          <a href="../pages/error404.html">
-            <i class="bi bi-instagram"></i>
-          </a>
-          <a href="../pages/error404.html"> <i class="bi bi-youtube"></i></a>
-          <a href="../pages/error404.html">
-            <i class="bi bi-facebook"></i>
-          </a>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>CONTACTO</h3>
+              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
+              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
+              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
+              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div id="footer-nav">
-        <div class="footer-nav-column">
-          <h3>EMPRESA</h3>
-          <a href="../pages/acercadenosotros.html">Acerca de nosotros</a>
-          <a href="../pages/error404.html">Blog</a>
-          <a href="../pages/error404.html">Prensa</a>
-          <a href="../pages/error404.html">Empleos</a>
-        </div>
-
-        <div class="footer-nav-column">
-          <h3>SOPORTE</h3>
-          <a href="../pages/contacto.html">Contáctanos</a>
-          <a href="../pages/error404.html">Ayuda</a>
-          <a href="../pages/error404.html">Privacidad</a>
-          <a href="../pages/error404.html">Términos</a>
-        </div>
+      <div id="footer-coopyright">
+        <p>© 2026 Listengram. Todos los derechos reservados.</p>
       </div>
-    </div>
-
-    <div id="footer-coopyright">
-      <p>© 2025 Listengram. Todos los derechos reservados.</p>
-    </div>
-  </footer>
-</body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
+    </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/perfil.js"></script>
+  </body>
 </html>

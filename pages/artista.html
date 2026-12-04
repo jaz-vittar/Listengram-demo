@@ -1,15 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Listengram</title>
+    <meta name="description" content="Listengram: puntuá música, descubrí artistas y conectá con personas que comparten tu gusto musical." />
+    <title>Listengram | Artista</title>
+    <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
       rel="stylesheet"
@@ -24,487 +22,287 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     />
-    <link
-      rel="icon"
-      type="image/png"
-      href="../assets/img/avatar/logo-listengram.png"
-    />
     <link rel="stylesheet" href="../styles/estilos.css" />
     <link rel="stylesheet" href="../styles/artista.css" />
+    <script src="../scripts/sesion.js"></script>
   </head>
   <body>
     <header>
-      <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+        <div class="container-fluid nav-contenedor">
           <a class="navbar-brand" href="../index.html">
-            <img
-              src="../assets/img/avatar/logo-listengram.png"
-              alt="Logo Listengram"
-              class="d-inline-block align-text-top"
-            />
+            <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
             Listengram
           </a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav mx-auto">
               <li class="nav-item">
-                <a class="nav-link" href="./explorar.html"
-                  ><i class="bi bi-music-note"></i>Explorar</a
-                >
+                <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./error404.html"
-                  ><i class="bi bi-people-fill"></i>Comunidad</a
-                >
+                <a class="nav-link" href="./comunidad.html"><i class="bi bi-people"></i>Comunidad</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./conciertos.html">
-                  <i class="bi bi-mic-fill"></i> Conciertos</a
-                >
+                <a class="nav-link" href="./conciertos.html"><i class="bi bi-mic"></i>Conciertos</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./actividad.html"
-                  ><i class="bi bi-activity"></i>Actividad</a
-                >
+                <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
               </li>
             </ul>
-            <div class="usuario-contenedor">
-              <div class="search-box">
-                <i class="bi bi-search"></i>
-                <input type="text" placeholder="Buscar..." />
-              </div>
-              <div class="header-mensajes">
-                <input type="checkbox" id="abrir-chat" />
-                <label for="abrir-chat" class="btn-chat">
-                  <i
-                    class="bi bi-chat-left"
-                    style="color: rgb(192, 80, 144)"
-                  ></i>
-                </label>
-                <aside class="chat">
-                  <div class="izquierda-chat">
-                    <div class="izq-bloque1">
-                      <span>Mensajes</span>
-                      <label for="abrir-chat" class="cerrar-chat">
-                        <i class="bi bi-x" style="color: rgb(192, 80, 144)"></i>
-                      </label>
-                    </div>
-                    <div class="izq-bloque2">
-                      <button class="btn btn-outline-light rounded-pill">
-                        Todos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Amigos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Grupos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Conciertos
-                      </button>
-                    </div>
-                    <div class="izq-bloque3 chat-seleccionado">
-                      <button>
-                        <img
-                          src="../assets/img/Bad-bunny-dtmf.jpg"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Concierto Bad Bunny</h3>
-                          <p>¿Alguien sabe el acceso para el campo?</p>
-                        </div>
-                      </button>
-                    </div>
-                    <div class="izq-bloque3">
-                      <button>
-                        <img
-                          src="../assets/img/user.png"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Franco</h3>
-                          <p>Che escuchaste el nuevo de AM?</p>
-                        </div>
-                      </button>
-                    </div>
-                    <div class="izq-bloque3">
-                      <button>
-                        <img
-                          src="../assets/img/user.png"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Los mas capitos</h3>
-                          <p>505 forever</p>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="derecha-chat">
-                    <div class="chat-header">
-                      <img
-                        src="../assets/img/Bad-bunny-dtmf.jpg"
-                        alt=""
-                        class="rounded-pill"
-                      />
-                      <div>
-                        <h3>Concierto Bad Bunny Buenos Aires</h3>
-                        <span>En línea</span>
-                      </div>
-                    </div>
-                    <div class="chat-mensajes">
-                      <div class="mensaje recibido">
-                        <p>¡Ya tengo las entradas! 🎉</p>
-                        <span>10:30</span>
-                      </div>
-                      <div class="mensaje enviado">
-                        <p>Yo también! Vamos en el campo</p>
-                        <span>10:32</span>
-                      </div>
-                      <div class="mensaje recibido">
-                        <p>¿Alguien sabe el acceso para el campo?</p>
-                        <span>10:45</span>
-                      </div>
-                    </div>
-                    <div class="chat-input">
-                      <input type="text" placeholder="Escribe un mensaje..." />
-                      <button>
-                        <i class="bi bi-send"></i>
-                      </button>
-                    </div>
-                  </div>
-                </aside>
-              </div>
-              <div class="perfil-dropdown dropdown">
-                <button
-                  class="btn btn-secondary dropdown-toggle"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <img
-                    src="../assets/img/user.png"
-                    alt="Avatar"
-                    class="avatar-img"
-                  />
-                </button>
-                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-                  <li>
-                    <a class="dropdown-item" href="../pages/perfilusuario.html"
-                      ><i
-                        class="bi bi-person"
-                        style="color: rgb(192, 80, 144)"
-                      ></i
-                      >Perfil</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      class="dropdown-item"
-                      href="../pages/pagconfiguracion.html"
-                      ><i
-                        class="bi bi-gear"
-                        style="color: rgb(192, 80, 144)"
-                      ></i
-                      >Configuracion</a
-                    >
-                  </li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <a
-                      class="dropdown-item"
-                      href="./error404.html"
-                      style="color: rgb(192, 80, 144)"
-                      ><i
-                        class="bi bi-box-arrow-in-right"
-                        style="color: red"
-                      ></i
-                      >Cerrar Sesion</a
-                    >
-                  </li>
-                </ul>
-              </div>
+          </div>
+          <div class="nav-acciones">
+            <form class="buscador-nav" action="./explorar.html" role="search">
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+            </form>
+            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
+              <i class="bi bi-search"></i>
+            </button>
+            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
+            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
+            <button
+              type="button"
+              class="btn-icono btn-mensajes solo-usuario"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#panel-mensajes"
+              aria-controls="panel-mensajes"
+              aria-label="Mensajes"
+            >
+              <i class="bi bi-chat-square"></i>
+              <span class="badge-mensajes">3</span>
+            </button>
+            <div class="dropdown perfil-dropdown solo-usuario">
+              <button
+                class="btn-avatar"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Menú de usuario"
+              >
+                <img src="../assets/img/user.png" alt="" class="avatar-img" />
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><span class="dropdown-item-text nombre-sesion" data-nombre-usuario></span></li>
+                <li>
+                  <a class="dropdown-item" href="./perfilusuario.html"><i class="bi bi-person"></i>Perfil</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./pagconfiguracion.html"><i class="bi bi-gear"></i>Configuración</a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                </li>
+              </ul>
             </div>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Abrir menú"
+            >
+              <i class="bi bi-list"></i>
+            </button>
           </div>
         </div>
       </nav>
     </header>
+    <!-- PANEL MENSAJES -->
+    <aside class="offcanvas offcanvas-end panel-mensajes" tabindex="-1" id="panel-mensajes" aria-labelledby="titulo-mensajes">
+      <div class="mensajes-lista">
+        <div class="mensajes-cabecera">
+          <h2 id="titulo-mensajes">Mensajes</h2>
+          <button type="button" class="btn-cerrar-mensajes" data-bs-dismiss="offcanvas" aria-label="Cerrar mensajes">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="mensajes-filtros">
+          <button type="button" class="activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="amigo" aria-pressed="false">Amigos</button>
+          <button type="button" data-filtro="grupo" aria-pressed="false">Grupos</button>
+          <button type="button" data-filtro="concierto" aria-pressed="false">Conciertos</button>
+        </div>
+        <div class="mensajes-conversaciones"></div>
+      </div>
+      <div class="mensajes-chat">
+        <div class="chat-cabecera">
+          <button type="button" class="btn-volver-chat" aria-label="Volver a la lista de mensajes">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <img src="" alt="" />
+          <div>
+            <h3></h3>
+            <span></span>
+          </div>
+        </div>
+        <div class="chat-mensajes" aria-live="polite"></div>
+        <form class="chat-escribir">
+          <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="300" />
+          <button type="submit" aria-label="Enviar mensaje"><i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </aside>
+    <!-- FIN PANEL MENSAJES -->
     <main class="container">
+      <a href="./explorar.html?tipo=artista" class="back-link"
+        ><i class="bi bi-chevron-left"></i> Volver a explorar</a
+      >
       <section class="artist-card">
         <img
-          src="../assets/img/TheWeeknd-HD.jpg"
+          src="../assets/img/theweeknd-hd.jpg"
           alt="The Weeknd"
           class="artist-main-img"
+          id="artista-img"
         />
 
         <div class="artist-info">
-          <h1>The Weeknd</h1>
+          <h1 id="artista-nombre">The Weeknd</h1>
 
-          <div class="tags">
-            <span>R&B</span>
+          <div class="tags" id="artista-generos">
+            <span>R&amp;B</span>
             <span>Pop</span>
-            <span>Darkwave</span>
           </div>
 
-          <p class="biography">
+          <p class="biography" id="artista-bio">
             Abel Makkonen Tesfaye, conocido como The Weeknd, es un cantante y
-            compositor canadiense. Se hizo famoso por su estilo oscuro y
-            atmosférico que fusiona R&B, pop y synth-wave. Sus letras
-            introspectivas y su producción cinematográfica lo convirtieron en
-            uno de los artistas más influyentes de la década.
+            compositor canadiense.
           </p>
 
           <div class="stats-container">
             <div class="stat-item">
-              <span class="stat-value">4.8</span>
-              <span class="stat-label">★★★★★ 12.4K reseñas</span>
+              <span class="stat-value" id="artista-rating">4.8</span>
+              <span class="stat-label" id="artista-resenas">★★★★★ 12.4K reseñas</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">3.2M</span>
+              <span class="stat-value" id="artista-seguidores">3.2M</span>
               <span class="stat-label">seguidores</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">2010</span>
+              <span class="stat-value" id="artista-inicio">2010</span>
               <span class="stat-label">inicio de carrera</span>
             </div>
           </div>
         </div>
 
         <div class="profile-buttons">
-          <div class="rating-stars">★★★★☆</div>
-          <button class="follow-btn">+ Seguir</button>
+          <div class="rating-stars" id="artista-estrellas">★★★★★</div>
+          <button
+            type="button"
+            class="follow-btn"
+            id="btn-seguir"
+            data-lista="seguidos"
+            data-id="the-weeknd"
+            data-on="✓ Siguiendo"
+            data-off="+ Seguir artista"
+          >
+            + Seguir artista
+          </button>
         </div>
       </section>
 
       <section class="content-section">
         <div class="section-header">
-          <h2>Canciones</h2>
-          <button class="sort-btn">Ordenar por populares</button>
+          <h2>Canciones populares</h2>
+          <button type="button" class="sort-btn" id="ordenar-canciones">
+            Ordenar por rating
+          </button>
         </div>
-
-        <div class="grid-layout">
-          <article class="item-card">
-            <img
-              src="../assets/img/The_Weeknd_-_Blinding_Lights.png"
-              alt="Portada Blinding Lights"
-              class="card-thumb"
-            />
-            <h3>Blinding Lights</h3>
-            <p class="card-meta">★★★★★ 8.1K</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeekend-DieForYou.jpg"
-              alt="Portada Die For You"
-              class="card-thumb"
-            />
-            <h3>Die For You</h3>
-            <p class="card-meta">★★★★★ 7.5K</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeekend-SaveYourTears.jpg"
-              alt="Portada Save Your Tears"
-              class="card-thumb"
-            />
-            <h3>Save Your Tears</h3>
-            <p class="card-meta">★★★★★ 5.9K</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeeknd-Starboy.jpg"
-              alt="Portada Starboy"
-              class="card-thumb"
-            />
-            <h3>Starboy</h3>
-            <p class="card-meta">★★★★★ 8.3K</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeekend-CallOutMyName.jpg"
-              alt="Portada Call Out My Name"
-              class="card-thumb"
-            />
-            <h3>Call Out My Name</h3>
-            <p class="card-meta">★★★★★ 4.2K</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeekend-TheHills.jpg"
-              alt="Portada The Hills"
-              class="card-thumb"
-            />
-            <h3>The Hills</h3>
-            <p class="card-meta">★★★★★ 3.8K</p>
-          </article>
-        </div>
+        <div class="grid-layout" id="artista-canciones"></div>
       </section>
 
       <section class="content-section">
         <div class="section-header">
           <h2>Álbumes</h2>
-          <button class="sort-btn">Ordenar por populares</button>
         </div>
-
-        <div class="grid-layout">
-          <article class="item-card">
-            <img
-              src="../assets/img/after-hours-theweeknd.jpg"
-              alt="Álbum After Hours"
-              class="card-thumb"
-            />
-            <h3>After Hours</h3>
-            <p class="card-year">2020</p>
-            <p class="card-meta">★★★★★ 4.9</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeekend-BeautyBehindTheMadness.jpg"
-              alt="Álbum Beauty Behind the Madness"
-              class="card-thumb"
-            />
-            <h3>Beauty Behind the M...</h3>
-            <p class="card-year">2015</p>
-            <p class="card-meta">★★★★★ 4.8</p>
-          </article>
-
-          <article class="item-card">
-            <img
-              src="../assets/img/TheWeeknd-Starboy.jpg"
-              alt="Álbum Starboy"
-              class="card-thumb"
-            />
-            <h3>Starboy</h3>
-            <p class="card-year">2016</p>
-            <p class="card-meta">★★★★★ 4.7</p>
-          </article>
-        </div>
+        <div class="grid-layout" id="artista-albumes"></div>
       </section>
 
       <section class="content-section">
         <div class="section-header">
           <h2>Conciertos próximos</h2>
         </div>
+        <div class="grid-layout concerts-grid" id="artista-conciertos"></div>
+      </section>
 
-        <div class="grid-layout concerts-grid">
-          <article class="concert-card">
-            <img
-              src="../assets/img/TheWeeknd-ConciertoARG.jpg"
-              alt="Concierto en Buenos Aires"
-              class="concert-thumb"
-            />
-            <div class="concert-details">
-              <p class="concert-location">Buenos Aires, AR</p>
-              <p class="concert-date">15 Ago 2025</p>
-              <button class="interest-btn">Me interesa</button>
-            </div>
-          </article>
-
-          <article class="concert-card">
-            <img
-              src="../assets/img/TheWeeknd-ConciertoBR.jpg"
-              alt="Concierto en São Paulo"
-              class="concert-thumb"
-            />
-            <div class="concert-details">
-              <p class="concert-location">São Paulo, BR</p>
-              <p class="concert-date">18 Ago 2025</p>
-              <button class="interest-btn">Me interesa</button>
-            </div>
-          </article>
-
-          <article class="concert-card">
-            <img
-              src="../assets/img/TheWeeknd-ConciertoMX.jpg"
-              alt="Concierto en Ciudad de México"
-              class="concert-thumb"
-            />
-            <div class="concert-details">
-              <p class="concert-location">Ciudad de México, MX</p>
-              <p class="concert-date">22 Ago 2025</p>
-              <button class="interest-btn">Me interesa</button>
-            </div>
-          </article>
+      <section class="content-section" id="resenas">
+        <div class="section-header">
+          <h2>Reseñas</h2>
         </div>
+        <div id="zona-resenas"></div>
       </section>
     </main>
     <footer>
-      <div id="footerinfo-container">
-        <div id="footer-info">
-          <div id="footer-logo">
-            <a href="../index.html">
-              <img src="../assets/img/avatar/logo-listengram.png" alt="" />
-              <span>Listengram</span>
-            </a>
+      <div id="footerinfo-container" class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div id="footer-logo">
+              <a href="../index.html">
+                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
+                <span>Listengram</span>
+              </a>
+            </div>
+            <div id="footer-description">
+              <p>
+                Puntuá música, descubrí artistas y conectá con personas que
+                comparten tu gusto musical.
+              </p>
+            </div>
+            <div class="footer-nav-column">
+              <a href="./acercadenosotros.html">Acerca de nosotros</a>
+              <a href="./explorar.html">Explorar música</a>
+              <a href="./error404.html">Términos y condiciones</a>
+            </div>
           </div>
 
-          <div id="footer-description">
-            <p>
-              Puntuá música, descubrí artistas y conectá con personas que
-              comparten tu gusto musical.
-            </p>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>REDES SOCIALES</h3>
+              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
+              <div id="footer-socialmedia">
+                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                  <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+                  <i class="bi bi-tiktok"></i>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div id="footer-socialmedia">
-            <a href="../pages/error404.html">
-              <i class="bi bi-twitter-x"></i>
-            </a>
-            <a href="../pages/error404.html">
-              <i class="bi bi-instagram"></i>
-            </a>
-            <a href="../pages/error404.html"> <i class="bi bi-youtube"></i></a>
-            <a href="../pages/error404.html">
-              <i class="bi bi-facebook"></i>
-            </a>
-          </div>
-        </div>
-
-        <div id="footer-nav">
-          <div class="footer-nav-column">
-            <h3>EMPRESA</h3>
-            <a href="../pages/acercadenosotros.html">Acerca de nosotros</a>
-            <a href="../pages/error404.html">Blog</a>
-            <a href="../pages/error404.html">Prensa</a>
-            <a href="../pages/error404.html">Empleos</a>
-          </div>
-
-          <div class="footer-nav-column">
-            <h3>SOPORTE</h3>
-            <a href="../pages/contacto.html">Contáctanos</a>
-            <a href="../pages/error404.html">Ayuda</a>
-            <a href="../pages/error404.html">Privacidad</a>
-            <a href="../pages/error404.html">Términos</a>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>CONTACTO</h3>
+              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
+              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
+              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
+              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
 
       <div id="footer-coopyright">
-        <p>© 2025 Listengram. Todos los derechos reservados.</p>
+        <p>© 2026 Listengram. Todos los derechos reservados.</p>
       </div>
     </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/artista.js"></script>
   </body>
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"
-  ></script>
 </html>

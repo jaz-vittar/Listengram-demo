@@ -1,0 +1,374 @@
+/* =========================================================
+   COMUNIDAD
+   ========================================================= */
+.comunidad-contenedor {
+  max-width: 760px;
+}
+
+/* "¿Qué estás escuchando?" */
+.compositor {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background-color: var(--lg-tarjeta);
+  border: 1px solid var(--lg-borde);
+  border-radius: 14px;
+  color: var(--lg-apagado);
+  text-align: left;
+  transition: border-color 0.2s ease;
+}
+
+.compositor:hover {
+  border-color: rgba(192, 80, 144, 0.55);
+}
+
+.compositor-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.compositor-texto {
+  flex: 1;
+  font-size: 0.85rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compositor-iconos {
+  display: flex;
+  gap: 12px;
+  color: rgba(192, 80, 144, 0.6);
+}
+
+.comunidad-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.chip-tag {
+  border: 1px solid var(--lg-rosa);
+  background-color: var(--lg-acento-suave);
+  color: #ffffff;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  padding: 4px 12px;
+}
+
+/* Publicación */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post {
+  background-color: var(--lg-tarjeta);
+  border: 1px solid var(--lg-borde);
+  border-radius: 14px;
+  padding: 18px 20px 12px;
+  scroll-margin-top: 90px;
+}
+
+.post-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.post-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-cabecera strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--lg-texto);
+}
+
+.post-cabecera small {
+  color: var(--lg-apagado);
+  font-size: 0.75rem;
+}
+
+.btn-post-menu {
+  background: none;
+  border: none;
+  color: var(--lg-apagado);
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.btn-post-menu:hover {
+  color: #ffffff;
+  background-color: rgba(89, 14, 65, 0.3);
+}
+
+.menu-post {
+  background-color: var(--lg-tarjeta-2);
+  border: 1px solid var(--lg-borde);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.menu-post .dropdown-item {
+  display: flex;
+  gap: 8px;
+  color: var(--lg-texto-2);
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+.menu-post .dropdown-item:hover {
+  background-color: var(--lg-acento-suave);
+  color: #ffffff;
+}
+
+.post-texto {
+  color: var(--lg-texto);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+
+.post-imagen {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.post-tags button {
+  border: none;
+  background-color: rgba(89, 14, 65, 0.35);
+  color: var(--lg-rosa);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.post-tags button:hover {
+  background-color: var(--lg-acento-suave);
+  color: #ffffff;
+}
+
+/* Música adjunta */
+.post-adjuntos {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.post-adjuntos.dos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.adjunto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--lg-borde);
+  background-color: rgba(89, 14, 65, 0.12);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.adjunto:hover {
+  background-color: rgba(89, 14, 65, 0.3);
+}
+
+.adjunto img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.adjunto span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.adjunto strong,
+.adjunto small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adjunto strong {
+  font-size: 0.8rem;
+  color: var(--lg-texto);
+}
+
+.adjunto small {
+  font-size: 0.72rem;
+  color: var(--lg-apagado);
+}
+
+.adjunto > .bi {
+  color: rgba(192, 80, 144, 0.6);
+}
+
+/* Acciones */
+.post-acciones {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--lg-borde-suave);
+  flex-wrap: wrap;
+}
+
+.accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--lg-apagado);
+  font-size: 0.78rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.accion:hover {
+  color: var(--lg-texto);
+  background-color: rgba(89, 14, 65, 0.25);
+}
+
+.accion.activo,
+.accion.activo .bi {
+  color: var(--lg-rosa);
+}
+
+.ver-publicacion {
+  color: var(--lg-rosa);
+  font-weight: 600;
+}
+
+.ver-publicacion .bi {
+  font-size: 0.7rem;
+}
+
+/* Comentarios */
+.post-comentarios {
+  border-top: 1px solid var(--lg-borde-suave);
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+.comentario {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.comentario img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comentario div {
+  background-color: rgba(89, 14, 65, 0.2);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+
+.comentario strong {
+  font-size: 0.78rem;
+  color: var(--lg-violeta);
+}
+
+.comentario p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--lg-texto);
+  overflow-wrap: anywhere;
+}
+
+.sin-comentarios {
+  color: var(--lg-apagado);
+  font-size: 0.82rem;
+}
+
+.form-comentario {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.form-comentario .lg-input {
+  border-radius: 50px;
+  font-size: 0.85rem;
+}
+
+.btn-enviar-comentario {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--lg-acento);
+  color: #ffffff;
+}
+
+.vista-imagen {
+  max-height: 180px;
+  border-radius: 10px;
+}
+
+@media (max-width: 575.98px) {
+  .post {
+    padding: 16px 14px 10px;
+  }
+
+  .post-adjuntos.dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compositor-iconos {
+    display: none;
+  }
+
+  /* En celular "Ver publicación" baja a su propia línea */
+  .ver-publicacion {
+    width: 100%;
+    justify-content: center;
+  }
+}

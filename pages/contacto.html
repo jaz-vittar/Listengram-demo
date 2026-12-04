@@ -1,20 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Listengram</title>
+    <meta name="description" content="Listengram: puntuá música, descubrí artistas y conectá con personas que comparten tu gusto musical." />
+    <title>Listengram | Contacto</title>
+    <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      href="../assets/img/avatar/logo-listengram.png"
-    />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
       rel="stylesheet"
@@ -31,217 +24,127 @@
     />
     <link rel="stylesheet" href="../styles/estilos.css" />
     <link rel="stylesheet" href="../styles/contacto.css" />
+    <script src="../scripts/sesion.js"></script>
   </head>
   <body>
     <header>
-      <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+        <div class="container-fluid nav-contenedor">
           <a class="navbar-brand" href="../index.html">
-            <img
-              src="../assets/img/avatar/logo-listengram.png"
-              alt="Logo Listengram"
-              class="d-inline-block align-text-top"
-            />
+            <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
             Listengram
           </a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav mx-auto">
               <li class="nav-item">
-                <a class="nav-link" href="./explorar.html"
-                  ><i class="bi bi-music-note"></i>Explorar</a
-                >
+                <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./error404.html"
-                  ><i class="bi bi-people-fill"></i>Comunidad</a
-                >
+                <a class="nav-link" href="./comunidad.html"><i class="bi bi-people"></i>Comunidad</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./conciertos.html">
-                  <i class="bi bi-mic-fill"></i> Conciertos</a
-                >
+                <a class="nav-link" href="./conciertos.html"><i class="bi bi-mic"></i>Conciertos</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./actividad.html"
-                  ><i class="bi bi-activity"></i>Actividad</a
-                >
+                <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
               </li>
             </ul>
-            <div class="usuario-contenedor">
-              <div class="search-box">
-                <i class="bi bi-search"></i>
-                <input type="text" placeholder="Buscar..." />
-              </div>
-              <div class="header-mensajes">
-                <input type="checkbox" id="abrir-chat" />
-                <label for="abrir-chat" class="btn-chat">
-                  <i
-                    class="bi bi-chat-left"
-                    style="color: rgb(192, 80, 144)"
-                  ></i>
-                </label>
-                <aside class="chat">
-                  <div class="izquierda-chat">
-                    <div class="izq-bloque1">
-                      <span>Mensajes</span>
-                      <label for="abrir-chat" class="cerrar-chat">
-                        <i class="bi bi-x" style="color: rgb(192, 80, 144)"></i>
-                      </label>
-                    </div>
-                    <div class="izq-bloque2">
-                      <button class="btn btn-outline-light rounded-pill">
-                        Todos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Amigos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Grupos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Conciertos
-                      </button>
-                    </div>
-                    <div class="izq-bloque3 chat-seleccionado">
-                      <button>
-                        <img
-                          src="../assets/img/Bad-bunny-dtmf.jpg"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Concierto Bad Bunny</h3>
-                          <p>¿Alguien sabe el acceso para el campo?</p>
-                        </div>
-                      </button>
-                    </div>
-                    <div class="izq-bloque3">
-                      <button>
-                        <img
-                          src="../assets/img/user.png"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Franco</h3>
-                          <p>Che escuchaste el nuevo de AM?</p>
-                        </div>
-                      </button>
-                    </div>
-                    <div class="izq-bloque3">
-                      <button>
-                        <img
-                          src="../assets/img/user.png"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Los mas capitos</h3>
-                          <p>505 forever</p>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="derecha-chat">
-                    <div class="chat-header">
-                      <img
-                        src="../assets/img/Bad-bunny-dtmf.jpg"
-                        alt=""
-                        class="rounded-pill"
-                      />
-                      <div>
-                        <h3>Concierto Bad Bunny Buenos Aires</h3>
-                        <span>En línea</span>
-                      </div>
-                    </div>
-                    <div class="chat-mensajes">
-                      <div class="mensaje recibido">
-                        <p>¡Ya tengo las entradas! 🎉</p>
-                        <span>10:30</span>
-                      </div>
-                      <div class="mensaje enviado">
-                        <p>Yo también! Vamos en el campo</p>
-                        <span>10:32</span>
-                      </div>
-                      <div class="mensaje recibido">
-                        <p>¿Alguien sabe el acceso para el campo?</p>
-                        <span>10:45</span>
-                      </div>
-                    </div>
-                    <div class="chat-input">
-                      <input type="text" placeholder="Escribe un mensaje..." />
-                      <button>
-                        <i class="bi bi-send"></i>
-                      </button>
-                    </div>
-                  </div>
-                </aside>
-              </div>
-              <div class="perfil-dropdown dropdown">
-                <button
-                  class="btn btn-secondary dropdown-toggle"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <img
-                    src="../assets/img/user.png"
-                    alt="Avatar"
-                    class="avatar-img"
-                  />
-                </button>
-                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-                  <li>
-                    <a class="dropdown-item" href="../pages/perfilusuario.html"
-                      ><i
-                        class="bi bi-person"
-                        style="color: rgb(192, 80, 144)"
-                      ></i
-                      >Perfil</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      class="dropdown-item"
-                      href="../pages/pagconfiguracion.html"
-                      ><i
-                        class="bi bi-gear"
-                        style="color: rgb(192, 80, 144)"
-                      ></i
-                      >Configuracion</a
-                    >
-                  </li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <a
-                      class="dropdown-item"
-                      href="./error404.html"
-                      style="color: rgb(192, 80, 144)"
-                      ><i
-                        class="bi bi-box-arrow-in-right"
-                        style="color: red"
-                      ></i
-                      >Cerrar Sesion</a
-                    >
-                  </li>
-                </ul>
-              </div>
+          </div>
+          <div class="nav-acciones">
+            <form class="buscador-nav" action="./explorar.html" role="search">
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+            </form>
+            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
+              <i class="bi bi-search"></i>
+            </button>
+            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
+            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
+            <button
+              type="button"
+              class="btn-icono btn-mensajes solo-usuario"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#panel-mensajes"
+              aria-controls="panel-mensajes"
+              aria-label="Mensajes"
+            >
+              <i class="bi bi-chat-square"></i>
+              <span class="badge-mensajes">3</span>
+            </button>
+            <div class="dropdown perfil-dropdown solo-usuario">
+              <button
+                class="btn-avatar"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Menú de usuario"
+              >
+                <img src="../assets/img/user.png" alt="" class="avatar-img" />
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><span class="dropdown-item-text nombre-sesion" data-nombre-usuario></span></li>
+                <li>
+                  <a class="dropdown-item" href="./perfilusuario.html"><i class="bi bi-person"></i>Perfil</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./pagconfiguracion.html"><i class="bi bi-gear"></i>Configuración</a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                </li>
+              </ul>
             </div>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Abrir menú"
+            >
+              <i class="bi bi-list"></i>
+            </button>
           </div>
         </div>
       </nav>
     </header>
+    <!-- PANEL MENSAJES -->
+    <aside class="offcanvas offcanvas-end panel-mensajes" tabindex="-1" id="panel-mensajes" aria-labelledby="titulo-mensajes">
+      <div class="mensajes-lista">
+        <div class="mensajes-cabecera">
+          <h2 id="titulo-mensajes">Mensajes</h2>
+          <button type="button" class="btn-cerrar-mensajes" data-bs-dismiss="offcanvas" aria-label="Cerrar mensajes">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="mensajes-filtros">
+          <button type="button" class="activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="amigo" aria-pressed="false">Amigos</button>
+          <button type="button" data-filtro="grupo" aria-pressed="false">Grupos</button>
+          <button type="button" data-filtro="concierto" aria-pressed="false">Conciertos</button>
+        </div>
+        <div class="mensajes-conversaciones"></div>
+      </div>
+      <div class="mensajes-chat">
+        <div class="chat-cabecera">
+          <button type="button" class="btn-volver-chat" aria-label="Volver a la lista de mensajes">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <img src="" alt="" />
+          <div>
+            <h3></h3>
+            <span></span>
+          </div>
+        </div>
+        <div class="chat-mensajes" aria-live="polite"></div>
+        <form class="chat-escribir">
+          <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="300" />
+          <button type="submit" aria-label="Enviar mensaje"><i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </aside>
+    <!-- FIN PANEL MENSAJES -->
     <main>
       <section class="contacto container">
         <div class="contacto-contenido">
@@ -252,7 +155,7 @@
                 ¿Tienes dudas o sugerencias? Escríbenos
               </p>
             </div>
-            <form id="form-contacto" action="#" method="post">
+            <form id="form-contacto" action="#" method="post" novalidate>
               <div class="mb-3">
                 <label for="nombre" class="form-label">
                   Nombre <span class="etiqueta-opcional">(opcional)</span>
@@ -262,8 +165,10 @@
                   class="form-control"
                   id="nombre"
                   name="nombre"
+                  maxlength="40"
                   placeholder="Tu nombre"
                 />
+                <div class="invalid-feedback">El nombre solo puede tener letras.</div>
               </div>
               <div class="mb-3">
                 <label for="email" class="form-label">
@@ -278,8 +183,8 @@
                   id="email"
                   name="email"
                   placeholder="tucorreo@ejemplo.com"
-                  required
                 />
+                <div class="invalid-feedback">Ingresá un correo válido.</div>
               </div>
               <div class="mb-3">
                 <label for="asunto" class="form-label">Asunto</label>
@@ -289,7 +194,10 @@
                   id="asunto"
                   name="asunto"
                   placeholder="Resumen corto de tu consulta"
+                  maxlength="80"
+                  required
                 />
+                <div class="invalid-feedback">El asunto debe tener entre 3 y 80 caracteres.</div>
               </div>
               <div class="mb-3">
                 <label for="tipo-consulta" class="form-label"
@@ -311,6 +219,7 @@
                   <option value="colaboracion">Colaboracion</option>
                   <option value="otros">Otros</option>
                 </select>
+                <div class="invalid-feedback">Seleccioná el tipo de consulta.</div>
               </div>
               <div class="mb-3">
                 <label for="respuesta" class="form-label"
@@ -328,6 +237,7 @@
                   <option value="si">Si, por favor</option>
                   <option value="no">No es necesario</option>
                 </select>
+                <div class="invalid-feedback">Elegí una opción.</div>
               </div>
               <div class="mb-3">
                 <label for="mensaje" class="form-label">Mensaje</label>
@@ -335,10 +245,12 @@
                   class="form-control"
                   id="mensaje"
                   name="mensaje"
+                  maxlength="1000"
                   rows="5"
                   placeholder="Escribe tu mensaje..."
                   required
                 ></textarea>
+                <div class="invalid-feedback">El mensaje debe tener entre 20 y 1000 caracteres.</div>
                 <small class="nota-mensaje"
                   >Nota: Los mensajes generados con IA serán ignorados.</small
                 >
@@ -357,6 +269,7 @@
                   placeholder="-"
                   required
                 />
+                <div class="invalid-feedback">El número no coincide.</div>
               </div>
               <button type="submit" class="btn btn-enviar">
                 <i class="bi bi-send me-1"></i> Enviar mensaje
@@ -364,72 +277,94 @@
             </form>
           </div>
           <div class="contacto-otras-vias">
-            <p class="mb-1">
-              También podes contactarnos en nuestras redes o al correo
+            <p class="mb-2">
+              También podés contactarnos en nuestras redes o por estos medios
             </p>
-            <p class="correo-contacto mb-0">soporte@listengram.com</p>
+            <div class="contacto-redes mb-3">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+            <p class="correo-contacto mb-1"><i class="bi bi-envelope"></i> soporte@listengram.com</p>
+            <p class="mb-1"><i class="bi bi-telephone"></i> +54 381 555-0123</p>
+            <p class="mb-1"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</p>
+            <p class="mb-0"><i class="bi bi-clock"></i> Lunes a viernes de 9 a 18 h</p>
           </div>
         </div>
       </section>
     </main>
     <footer>
-      <div id="footerinfo-container">
-        <div id="footer-info">
-          <div id="footer-logo">
-            <a href="../index.html">
-              <img src="../assets/img/avatar/logo-listengram.png" alt="" />
-              <span>Listengram</span>
-            </a>
+      <div id="footerinfo-container" class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div id="footer-logo">
+              <a href="../index.html">
+                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
+                <span>Listengram</span>
+              </a>
+            </div>
+            <div id="footer-description">
+              <p>
+                Puntuá música, descubrí artistas y conectá con personas que
+                comparten tu gusto musical.
+              </p>
+            </div>
+            <div class="footer-nav-column">
+              <a href="./acercadenosotros.html">Acerca de nosotros</a>
+              <a href="./explorar.html">Explorar música</a>
+              <a href="./error404.html">Términos y condiciones</a>
+            </div>
           </div>
 
-          <div id="footer-description">
-            <p>
-              Puntuá música, descubrí artistas y conectá con personas que
-              comparten tu gusto musical.
-            </p>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>REDES SOCIALES</h3>
+              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
+              <div id="footer-socialmedia">
+                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                  <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+                  <i class="bi bi-tiktok"></i>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div id="footer-socialmedia">
-            <a href="../pages/error404.html">
-              <i class="bi bi-twitter-x"></i>
-            </a>
-            <a href="../pages/error404.html">
-              <i class="bi bi-instagram"></i>
-            </a>
-            <a href="../pages/error404.html"> <i class="bi bi-youtube"></i></a>
-            <a href="../pages/error404.html">
-              <i class="bi bi-facebook"></i>
-            </a>
-          </div>
-        </div>
-
-        <div id="footer-nav">
-          <div class="footer-nav-column">
-            <h3>EMPRESA</h3>
-            <a href="../pages/acercadenosotros.html">Acerca de nosotros</a>
-            <a href="../pages/error404.html">Blog</a>
-            <a href="../pages/error404.html">Prensa</a>
-            <a href="../pages/error404.html">Empleos</a>
-          </div>
-
-          <div class="footer-nav-column">
-            <h3>SOPORTE</h3>
-            <a href="../pages/contacto.html">Contáctanos</a>
-            <a href="../pages/error404.html">Ayuda</a>
-            <a href="../pages/error404.html">Privacidad</a>
-            <a href="../pages/error404.html">Términos</a>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>CONTACTO</h3>
+              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
+              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
+              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
+              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
 
       <div id="footer-coopyright">
-        <p>© 2025 Listengram. Todos los derechos reservados.</p>
+        <p>© 2026 Listengram. Todos los derechos reservados.</p>
       </div>
     </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/contacto.js"></script>
   </body>
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"
-  ></script>
 </html>

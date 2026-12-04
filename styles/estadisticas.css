@@ -1,0 +1,342 @@
+/* =========================================================
+   ESTADÍSTICAS (pestaña "Estadísticas" del perfil)
+   Gráficos de una sola serie, en el color de la marca.
+   ========================================================= */
+.estadisticas {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.estadisticas-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.estadisticas-encabezado h1 .bi {
+  color: rgb(192, 80, 144);
+}
+
+.selector-periodo {
+  display: inline-flex;
+  background: rgba(34, 6, 24, 0.6);
+  border: 1px solid rgba(144, 60, 120, 0.35);
+  border-radius: 20px;
+  padding: 3px;
+}
+
+.selector-periodo button {
+  background: none;
+  border: none;
+  color: #9a6090;
+  border-radius: 18px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.selector-periodo button.activo {
+  background: #590e41;
+  color: #f0e6f6;
+}
+
+/* Tarjetas destacadas */
+.tarjeta-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  background-color: rgb(21, 3, 24);
+  border: 1px solid rgba(144, 60, 120, 0.3);
+  border-radius: 18px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta-stat:hover {
+  border-color: rgba(192, 80, 144, 0.7);
+  transform: translateY(-2px);
+}
+
+.tarjeta-stat img,
+.tarjeta-stat .icono-genero {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.tarjeta-stat .icono-genero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(to bottom right, #590e41, #c084fc);
+  color: #f0e6f6;
+  font-size: 1.8rem;
+}
+
+.tarjeta-stat .etiqueta {
+  display: block;
+  color: #9a6090;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tarjeta-stat strong {
+  display: block;
+  color: #f0e6f6;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.tarjeta-stat small {
+  color: #d4aac8;
+}
+
+/* Cifras */
+.cifra {
+  background-color: rgb(21, 3, 24);
+  border: 1px solid rgba(144, 60, 120, 0.3);
+  border-radius: 18px;
+  padding: 18px;
+  height: 100%;
+}
+
+.cifra span {
+  display: block;
+  color: #f0e6f6;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cifra small {
+  color: #9a6090;
+}
+
+.cifra .sube {
+  color: #22c55e;
+}
+
+.cifra .baja {
+  color: #f87171;
+}
+
+.titulo-grafico {
+  color: #f0e6f6;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* ---------- Barras verticales ---------- */
+.grafico-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 220px;
+  padding-top: 24px;
+  border-bottom: 1px solid rgba(144, 60, 120, 0.3);
+  /* líneas de guía suaves */
+  background-image: linear-gradient(to top, rgba(144, 60, 120, 0.12) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.columna {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.barra {
+  width: min(100%, 44px);
+  background: #c05090;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease, background 0.2s ease;
+  outline: none;
+  cursor: default;
+}
+
+.barra.destacada {
+  background: #e07ab8;
+}
+
+.columna:hover .barra,
+.barra:focus-visible {
+  background: #e07ab8;
+}
+
+.columna .valor {
+  font-size: 11px;
+  color: #d4aac8;
+  margin-bottom: 4px;
+  visibility: hidden;
+}
+
+.columna .valor.siempre,
+.columna:hover .valor,
+.columna:focus-within .valor {
+  visibility: visible;
+}
+
+.etiquetas-eje {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.etiquetas-eje span {
+  flex: 1;
+  text-align: center;
+  color: #9a6090;
+  font-size: 12px;
+}
+
+/* Tooltip */
+.columna .tooltip-barra {
+  position: absolute;
+  bottom: calc(100% - 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgb(26, 5, 32);
+  border: 1px solid rgba(144, 60, 120, 0.5);
+  color: #f0e6f6;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 2;
+}
+
+.columna:hover .tooltip-barra,
+.columna:focus-within .tooltip-barra {
+  opacity: 1;
+}
+
+/* ---------- Barras horizontales ---------- */
+.fila-h {
+  display: grid;
+  grid-template-columns: 90px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fila-h span {
+  color: #d4aac8;
+  font-size: 14px;
+}
+
+.fila-h .pista {
+  height: 12px;
+  background: rgba(89, 14, 65, 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fila-h .relleno {
+  height: 100%;
+  background: #c05090;
+  border-radius: 0 4px 4px 0;
+  transition: width 0.5s ease;
+}
+
+.fila-h .porcentaje {
+  text-align: right;
+  color: #f0e6f6;
+  font-weight: 600;
+}
+
+/* Tabla de datos (accesibilidad) */
+.tabla-datos {
+  margin-top: 14px;
+}
+
+.tabla-datos summary {
+  color: #9a6090;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tabla-datos .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #d4aac8;
+  border-color: rgba(144, 60, 120, 0.25);
+  margin-top: 8px;
+}
+
+/* Top artistas */
+.top-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: top;
+}
+
+.top-lista li {
+  counter-increment: top;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(144, 60, 120, 0.15);
+}
+
+.top-lista li::before {
+  content: counter(top);
+  color: #c05090;
+  font-weight: 800;
+  width: 18px;
+}
+
+.top-lista img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.top-lista a {
+  color: #f0e6f6;
+  text-decoration: none;
+  flex-grow: 1;
+}
+
+.top-lista a:hover {
+  color: rgb(192, 80, 144);
+}
+
+.top-lista small {
+  color: #9a6090;
+}
+
+@media (max-width: 575.98px) {
+  .grafico-barras {
+    gap: 4px;
+    height: 180px;
+  }
+
+  .etiquetas-eje {
+    gap: 4px;
+  }
+
+  .etiquetas-eje span {
+    font-size: 10px;
+  }
+
+  .fila-h {
+    grid-template-columns: 76px 1fr 40px;
+  }
+}

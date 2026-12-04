@@ -274,3 +274,104 @@ button {
 .interest-btn:hover {
     background-color: #d04b91;
 }
+
+/* ===== AGREGADOS ===== */
+.artist-main-img,
+.card-thumb,
+.concert-thumb {
+    object-fit: cover;
+}
+
+.concert-thumb {
+    width: 100%;
+}
+
+.item-card:hover h3 {
+    color: #d04b91;
+}
+
+.genero-link:hover span {
+    background-color: rgba(89, 14, 65, 0.6);
+}
+
+.ver-concierto {
+    color: #d68ba9;
+    font-size: 0.9rem;
+}
+
+.ver-concierto:hover {
+    color: #f0e6f6;
+}
+
+.interest-btn.activo,
+.follow-btn.activo {
+    background-color: #d04b91;
+    color: #f0e6f6;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .artist-card {
+        grid-template-columns: 220px 1fr;
+        gap: 24px;
+    }
+
+    .artist-main-img {
+        width: 220px;
+        height: 280px;
+    }
+
+    .artist-info {
+        padding: 24px;
+        min-height: auto;
+    }
+
+    .profile-buttons {
+        margin-top: 0;
+        flex-wrap: wrap;
+    }
+}
+
+/* Celular */
+@media (max-width: 767.98px) {
+    .artist-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .artist-main-img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+    }
+
+    .artist-info {
+        width: 100%;
+    }
+
+    .artist-info h1 {
+        font-size: 2rem;
+    }
+
+    .stats-container {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .grid-layout {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .concerts-grid {
+        grid-template-columns: 1fr;
+    }
+}

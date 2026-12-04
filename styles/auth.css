@@ -1,0 +1,387 @@
+/* =========================================================
+   LOGIN Y REGISTRO (mockup "Login and Registration Page")
+   ========================================================= */
+.auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow: hidden;
+  background: radial-gradient(at 20% 50%, rgb(63, 11, 47) 0%, rgb(31, 5, 23) 45%, rgb(13, 2, 17) 100%);
+}
+
+/* Brillos de fondo */
+.auth::before,
+.auth::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth::before {
+  width: 576px;
+  height: 576px;
+  left: -72px;
+  top: -90px;
+  background: radial-gradient(circle, rgba(89, 14, 65, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.auth::after {
+  width: 504px;
+  height: 504px;
+  right: -72px;
+  bottom: -90px;
+  background: radial-gradient(circle, rgba(70, 11, 51, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.auth-tarjeta {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background-color: rgba(45, 10, 34, 0.75);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  color: #f0e6f6;
+}
+
+.auth-registro {
+  max-width: 520px;
+}
+
+/* Logo */
+.auth-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 26px;
+}
+
+.auth-logo-circulo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgb(89, 14, 65) 0%, rgb(168, 85, 247) 100%);
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.5);
+  color: #ffffff;
+  font-size: 1.9rem;
+}
+
+.auth-marca {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(90deg, rgb(240, 230, 246) 0%, rgb(168, 85, 247) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-subtitulo {
+  text-align: center;
+  color: rgb(196, 168, 212);
+  font-size: 0.88rem;
+  margin: -8px 0 24px;
+}
+
+/* Campos */
+.auth-grupo {
+  margin-bottom: 16px;
+}
+
+.auth-registro .auth-grupo {
+  margin-bottom: 0;
+}
+
+.auth-label {
+  display: block;
+  color: rgb(196, 168, 212);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.auth-campo {
+  position: relative;
+}
+
+.auth-campo > .bi {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgb(140, 40, 110);
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.auth-campo .form-control,
+.auth-input {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  background-color: rgba(89, 14, 65, 0.3);
+  color: #f0e6f6;
+  font-size: 14px;
+}
+
+.auth-campo .form-control {
+  padding-left: 44px;
+}
+
+.auth-campo .form-control:has(~ .auth-ver),
+.auth-campo:has(.auth-ver) .form-control {
+  padding-right: 46px;
+}
+
+.auth-campo .form-control::placeholder,
+.auth-input::placeholder {
+  color: rgba(196, 168, 212, 0.55);
+}
+
+.auth-campo .form-control:focus,
+.auth-input:focus {
+  background-color: rgba(89, 14, 65, 0.4);
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+  color: #f0e6f6;
+}
+
+/* Selects y fecha sin completar se ven como placeholder */
+.auth-input:invalid:not(.is-invalid) {
+  color: rgba(196, 168, 212, 0.55);
+}
+
+.auth-input:disabled {
+  background-color: rgba(89, 14, 65, 0.12);
+  color: rgba(196, 168, 212, 0.45);
+}
+
+.auth-input option {
+  background-color: #2d0a22;
+  color: #f0e6f6;
+}
+
+/* El ícono del calendario en blanco */
+.auth-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.auth-ver {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  color: rgb(140, 40, 110);
+  z-index: 2;
+}
+
+.auth-ver:hover {
+  color: #c084fc;
+}
+
+/* Validación: el mensaje está fuera del contenedor con ícono */
+.auth-campo:has(.is-invalid) + .invalid-feedback {
+  display: block;
+}
+
+.auth .form-control.is-invalid,
+.auth .form-select.is-invalid {
+  border-color: #f87171;
+  background-image: none;
+}
+
+.auth .form-control.is-valid,
+.auth .form-select.is-valid {
+  border-color: rgba(34, 197, 94, 0.6);
+  background-image: none;
+}
+
+.auth .invalid-feedback {
+  color: #f87171;
+  font-size: 0.78rem;
+}
+
+.auth-error {
+  color: #f87171;
+  font-size: 0.85rem;
+  text-align: center;
+  margin: -4px 0 12px;
+}
+
+/* Botones */
+.auth-btn-principal {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 12px;
+  background-image: linear-gradient(135deg, rgb(22, 163, 74) 0%, rgb(34, 197, 94) 100%);
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.auth-btn-principal:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.auth-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: rgb(138, 106, 148);
+  font-size: 12px;
+}
+
+.auth-separador::before,
+.auth-separador::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: rgba(168, 85, 247, 0.2);
+}
+
+.auth-btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f0e6f6;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.auth-btn-google:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.auth-btn-google img {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-olvide {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 0 0 10px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+  color: rgb(248, 113, 113);
+  font-size: 14px;
+}
+
+.auth-olvide:hover {
+  color: #fca5a5;
+}
+
+.auth-btn-registro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  background-color: rgba(251, 146, 60, 0.05);
+  color: rgb(251, 146, 60);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.auth-btn-registro:hover {
+  background-color: rgba(251, 146, 60, 0.12);
+  color: rgb(253, 186, 116);
+}
+
+.auth-cambiar {
+  text-align: center;
+  color: rgb(138, 106, 148);
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+
+.auth-cambiar a {
+  color: #a855f7;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-cambiar a:hover {
+  color: #c084fc;
+}
+
+/* Links de abajo */
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 46px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.auth-links a {
+  color: rgb(138, 106, 148);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.auth-links a:hover {
+  color: #c084fc;
+}
+
+@media (max-width: 575.98px) {
+  .auth {
+    padding: 24px 12px;
+    align-items: flex-start;
+  }
+
+  .auth-tarjeta {
+    padding: 28px 20px;
+  }
+
+  .auth-marca {
+    font-size: 1.8rem;
+  }
+}
+
+/* En celulares muy chicos Nombre/Apellido y País/Provincia van uno debajo del otro */
+@media (max-width: 379.98px) {
+  .auth-registro .col-6 {
+    width: 100%;
+  }
+}

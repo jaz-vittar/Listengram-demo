@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Listengram: puntuá música, descubrí artistas y conectá con personas que comparten tu gusto musical." />
+    <title>Listengram | Comunidad</title>
+    <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../styles/estilos.css" />
+    <link rel="stylesheet" href="../styles/comunidad.css" />
+    <script src="../scripts/sesion.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+        <div class="container-fluid nav-contenedor">
+          <a class="navbar-brand" href="../index.html">
+            <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
+            Listengram
+          </a>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./comunidad.html"><i class="bi bi-people"></i>Comunidad</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./conciertos.html"><i class="bi bi-mic"></i>Conciertos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-acciones">
+            <form class="buscador-nav" action="./explorar.html" role="search">
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+            </form>
+            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
+              <i class="bi bi-search"></i>
+            </button>
+            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
+            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
+            <button
+              type="button"
+              class="btn-icono btn-mensajes solo-usuario"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#panel-mensajes"
+              aria-controls="panel-mensajes"
+              aria-label="Mensajes"
+            >
+              <i class="bi bi-chat-square"></i>
+              <span class="badge-mensajes">3</span>
+            </button>
+            <div class="dropdown perfil-dropdown solo-usuario">
+              <button
+                class="btn-avatar"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Menú de usuario"
+              >
+                <img src="../assets/img/user.png" alt="" class="avatar-img" />
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><span class="dropdown-item-text nombre-sesion" data-nombre-usuario></span></li>
+                <li>
+                  <a class="dropdown-item" href="./perfilusuario.html"><i class="bi bi-person"></i>Perfil</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./pagconfiguracion.html"><i class="bi bi-gear"></i>Configuración</a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                </li>
+              </ul>
+            </div>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Abrir menú"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- PANEL MENSAJES -->
+    <aside class="offcanvas offcanvas-end panel-mensajes" tabindex="-1" id="panel-mensajes" aria-labelledby="titulo-mensajes">
+      <div class="mensajes-lista">
+        <div class="mensajes-cabecera">
+          <h2 id="titulo-mensajes">Mensajes</h2>
+          <button type="button" class="btn-cerrar-mensajes" data-bs-dismiss="offcanvas" aria-label="Cerrar mensajes">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="mensajes-filtros">
+          <button type="button" class="activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="amigo" aria-pressed="false">Amigos</button>
+          <button type="button" data-filtro="grupo" aria-pressed="false">Grupos</button>
+          <button type="button" data-filtro="concierto" aria-pressed="false">Conciertos</button>
+        </div>
+        <div class="mensajes-conversaciones"></div>
+      </div>
+      <div class="mensajes-chat">
+        <div class="chat-cabecera">
+          <button type="button" class="btn-volver-chat" aria-label="Volver a la lista de mensajes">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <img src="" alt="" />
+          <div>
+            <h3></h3>
+            <span></span>
+          </div>
+        </div>
+        <div class="chat-mensajes" aria-live="polite"></div>
+        <form class="chat-escribir">
+          <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="300" />
+          <button type="submit" aria-label="Enviar mensaje"><i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </aside>
+    <!-- FIN PANEL MENSAJES -->
+    <main class="comunidad">
+      <div class="lg-contenedor comunidad-contenedor">
+        <h1 class="lg-titulo-icono"><i class="bi bi-people"></i>Comunidad</h1>
+
+        <!-- Abrir el formulario de nueva publicación -->
+        <button type="button" class="compositor" data-bs-toggle="modal" data-bs-target="#modal-publicar">
+          <img src="../assets/img/user.png" alt="" class="compositor-avatar" />
+          <span class="compositor-texto">¿Qué estás escuchando? Compartí tu opinión musical...</span>
+          <span class="compositor-iconos" aria-hidden="true">
+            <i class="bi bi-music-note"></i><i class="bi bi-image"></i><i class="bi bi-plus-lg"></i>
+          </span>
+        </button>
+
+        <div class="comunidad-barra">
+          <div class="lg-pildoras" id="orden-publicaciones">
+            <button type="button" class="activo" data-orden="recientes" aria-pressed="true">Más Recientes</button>
+            <button type="button" data-orden="populares" aria-pressed="false">Más Populares</button>
+          </div>
+          <div id="filtro-tag"></div>
+        </div>
+
+        <div id="feed" class="feed" aria-live="polite"></div>
+      </div>
+
+      <!-- MODAL: NUEVA PUBLICACIÓN -->
+      <div class="modal fade lg-modal" id="modal-publicar" tabindex="-1" aria-labelledby="titulo-publicar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <form class="modal-content" id="form-publicar" novalidate>
+            <div class="modal-header">
+              <h2 class="modal-title h5" id="titulo-publicar">Nueva publicación</h2>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+              <label for="texto-publicacion" class="lg-label">¿Qué estás escuchando?</label>
+              <textarea id="texto-publicacion" class="form-control lg-input" rows="4" minlength="5" maxlength="500" required
+                placeholder="Compartí tu opinión musical..."></textarea>
+              <div class="d-flex justify-content-between">
+                <div class="invalid-feedback">Escribí al menos 5 caracteres.</div>
+                <small class="lg-subtitulo ms-auto mt-1" id="contador-publicacion">0/500</small>
+              </div>
+
+              <label for="adjunto-publicacion" class="lg-label mt-3">Adjuntar canción (opcional)</label>
+              <select id="adjunto-publicacion" class="form-select lg-input">
+                <option value="">Sin canción</option>
+              </select>
+
+              <label for="tags-publicacion" class="lg-label mt-3">Hashtags (opcional)</label>
+              <input id="tags-publicacion" type="text" class="form-control lg-input" placeholder="#Recomendación #Pop" />
+              <div class="invalid-feedback">Usá hasta 5 hashtags, solo letras y números (ej: #IndieRock).</div>
+
+              <label for="imagen-publicacion" class="lg-label mt-3">Imagen (opcional)</label>
+              <input id="imagen-publicacion" type="file" class="form-control lg-input" accept="image/*" />
+              <div class="invalid-feedback">La imagen debe pesar menos de 1 MB.</div>
+              <img id="vista-imagen" class="vista-imagen mt-2" alt="Vista previa" hidden />
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="lg-btn-outline" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="lg-btn">Publicar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODAL NUEVA PUBLICACIÓN -->
+    <div
+      class="modal fade lg-modal"
+      id="modal-publicacion"
+      tabindex="-1"
+      aria-labelledby="titulo-modal-publicacion"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="form-publicacion" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="titulo-modal-publicacion">
+              Nueva publicación
+            </h2>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <label for="texto-publicacion" class="lg-label">¿Qué estás escuchando?</label>
+            <textarea
+              id="texto-publicacion"
+              class="form-control lg-input"
+              rows="4"
+              minlength="5"
+              maxlength="280"
+              required
+              placeholder="Compartí una canción, un recuerdo de un concierto, una recomendación..."
+            ></textarea>
+            <div class="d-flex justify-content-between">
+              <div class="invalid-feedback">
+                Escribí al menos 5 caracteres.
+              </div>
+              <small class="lg-subtitulo ms-auto" id="contador-caracteres">0/280</small>
+            </div>
+
+            <label for="imagen-publicacion" class="lg-label mt-3">Imagen (opcional)</label>
+            <input
+              type="file"
+              id="imagen-publicacion"
+              class="form-control lg-input"
+              accept="image/png, image/jpeg, image/webp, image/gif"
+            />
+            <div class="invalid-feedback">
+              La imagen debe pesar menos de 1 MB.
+            </div>
+            <img id="vista-previa" class="vista-previa d-none mt-3" alt="Vista previa de la imagen" />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="lg-btn-outline" data-bs-dismiss="modal">
+              Cancelar
+            </button>
+            <button type="submit" class="lg-btn">Publicar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <footer>
+      <div id="footerinfo-container" class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div id="footer-logo">
+              <a href="../index.html">
+                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
+                <span>Listengram</span>
+              </a>
+            </div>
+            <div id="footer-description">
+              <p>
+                Puntuá música, descubrí artistas y conectá con personas que
+                comparten tu gusto musical.
+              </p>
+            </div>
+            <div class="footer-nav-column">
+              <a href="./acercadenosotros.html">Acerca de nosotros</a>
+              <a href="./explorar.html">Explorar música</a>
+              <a href="./error404.html">Términos y condiciones</a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>REDES SOCIALES</h3>
+              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
+              <div id="footer-socialmedia">
+                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                  <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+                  <i class="bi bi-tiktok"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>CONTACTO</h3>
+              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
+              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
+              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
+              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-coopyright">
+        <p>© 2026 Listengram. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/comunidad.js"></script>
+  </body>
+</html>

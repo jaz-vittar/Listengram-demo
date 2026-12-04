@@ -1,0 +1,445 @@
+/* =========================================================
+   DETALLE DE ÁLBUM, CANCIÓN Y CONCIERTO
+   Misma estética que la página de artista.
+   ========================================================= */
+main {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.volver {
+  display: inline-block;
+  margin: 30px 0 20px;
+  color: #d68ba9;
+  text-decoration: none;
+}
+
+.volver:hover {
+  color: #f0e6f6;
+}
+
+/* ---------- Cabecera ---------- */
+.detalle-hero {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 35px;
+  margin-bottom: 45px;
+  align-items: stretch;
+}
+
+.detalle-portada {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(89, 14, 65, 0.45);
+}
+
+.detalle-info {
+  background-color: rgb(21, 3, 24);
+  border: 1px solid rgba(208, 75, 145, 0.35);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.detalle-tipo {
+  color: #9a6090;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.detalle-info h1 {
+  color: #f0e6f6;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.detalle-artista {
+  color: #d04b91;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.detalle-artista:hover {
+  color: #f0e6f6;
+}
+
+.detalle-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  color: #9a6090;
+  font-family: "DM Sans", sans-serif;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 14px;
+  margin-top: 6px;
+}
+
+.detalle-datos strong {
+  display: block;
+  color: #f0e6f6;
+  font-family: "Outfit", sans-serif;
+  font-size: 1.3rem;
+}
+
+.detalle-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-detalle-accion {
+  background-color: transparent;
+  border: 1px solid #d04b91;
+  color: #d04b91;
+  padding: 8px 16px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.btn-detalle-accion:hover,
+.btn-detalle-accion.activo {
+  background-color: #d04b91;
+  color: #f0e6f6;
+}
+
+/* ---------- Secciones ---------- */
+.detalle-seccion {
+  margin-bottom: 45px;
+}
+
+.detalle-seccion h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f0e6f6;
+  margin-bottom: 18px;
+}
+
+.detalle-columnas {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 35px;
+}
+
+/* Lista de temas */
+.lista-temas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: rgb(21, 3, 24);
+  border: 1px solid rgba(144, 60, 120, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.lista-temas li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(144, 60, 120, 0.15);
+  color: #d4aac8;
+}
+
+.lista-temas li:last-child {
+  border-bottom: none;
+}
+
+.lista-temas li:hover {
+  background: rgba(89, 14, 65, 0.25);
+}
+
+.lista-temas .numero {
+  color: #9a6090;
+  width: 22px;
+  text-align: right;
+}
+
+.lista-temas .titulo {
+  flex-grow: 1;
+  color: #f0e6f6;
+  text-decoration: none;
+}
+
+.lista-temas a.titulo:hover {
+  color: #d04b91;
+}
+
+.lista-temas .duracion {
+  color: #9a6090;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Letra */
+.letra {
+  background: rgb(21, 3, 24);
+  border: 1px solid rgba(144, 60, 120, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  color: #d4aac8;
+  white-space: pre-line;
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+.aviso-simulado {
+  color: #9a6090;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* Tarjetas laterales */
+.tarjeta-lateral {
+  background: rgb(21, 3, 24);
+  border: 1px solid rgba(144, 60, 120, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.tarjeta-lateral h3 {
+  color: #c084fc;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.mini-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #f0e6f6;
+  padding: 6px 0;
+}
+
+.mini-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.mini-item small {
+  display: block;
+  color: #9a6090;
+}
+
+.mini-item:hover {
+  color: #d04b91;
+}
+
+/* ---------- Concierto ---------- */
+.concierto-banner {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 35px;
+}
+
+.concierto-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+}
+
+.concierto-banner-texto {
+  position: relative;
+  padding: 32px;
+}
+
+.concierto-banner-texto h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: #f0e6f6;
+}
+
+.concierto-banner-texto p {
+  color: #d4aac8;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.dato-concierto {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: #d4aac8;
+  margin-bottom: 14px;
+}
+
+.dato-concierto .bi {
+  color: #d04b91;
+  font-size: 1.2rem;
+}
+
+.dato-concierto strong {
+  display: block;
+  color: #f0e6f6;
+}
+
+.mapa {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: 14px;
+  filter: grayscale(0.3) contrast(1.1);
+}
+
+.setlist {
+  counter-reset: tema;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 30px;
+}
+
+.setlist li {
+  counter-increment: tema;
+  color: #d4aac8;
+  padding: 6px 0;
+  break-inside: avoid;
+}
+
+.setlist li::before {
+  content: counter(tema) ".";
+  color: #d04b91;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.guia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.guia ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guia li {
+  color: #d4aac8;
+  padding: 5px 0;
+}
+
+.guia .si .bi {
+  color: #22c55e;
+}
+
+.guia .no .bi {
+  color: #f87171;
+}
+
+.asistentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.asistente {
+  text-align: center;
+  width: 80px;
+  color: #d4aac8;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.asistente img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(208, 75, 145, 0.5);
+  margin-bottom: 4px;
+}
+
+.asistente small {
+  display: block;
+  color: #22c55e;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.galeria img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.3s ease;
+}
+
+.galeria img:hover {
+  transform: scale(1.03);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .detalle-hero {
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+  }
+
+  .detalle-columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .detalle-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-portada {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .detalle-info {
+    padding: 22px;
+  }
+
+  .setlist {
+    columns: 1;
+  }
+
+  .guia {
+    grid-template-columns: 1fr;
+  }
+
+  .concierto-banner {
+    min-height: 240px;
+  }
+
+  .concierto-banner-texto {
+    padding: 20px;
+  }
+}

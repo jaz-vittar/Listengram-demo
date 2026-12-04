@@ -1,15 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Listengram</title>
+    <meta name="description" content="Listengram: puntuá música, descubrí artistas y conectá con personas que comparten tu gusto musical." />
+    <title>Listengram | Conciertos</title>
+    <link rel="icon" type="image/png" href="../assets/img/avatar/logo-listengram.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap"
       rel="stylesheet"
@@ -24,599 +22,244 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     />
-    <link
-      rel="icon"
-      type="image/png"
-      href="../assets/img/avatar/logo-listengram.png"
-    />
     <link rel="stylesheet" href="../styles/estilos.css" />
     <link rel="stylesheet" href="../styles/conciertos.css" />
+    <script src="../scripts/sesion.js"></script>
   </head>
   <body>
     <header>
-      <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+        <div class="container-fluid nav-contenedor">
           <a class="navbar-brand" href="../index.html">
-            <img
-              src="../assets/img/avatar/logo-listengram.png"
-              alt="Logo Listengram"
-              class="d-inline-block align-text-top"
-            />
+            <span class="logo-circulo" aria-hidden="true"><i class="bi bi-music-note"></i></span>
             Listengram
           </a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav mx-auto">
               <li class="nav-item">
-                <a class="nav-link" href="./explorar.html"
-                  ><i class="bi bi-music-note"></i>Explorar</a
-                >
+                <a class="nav-link" href="./explorar.html"><i class="bi bi-music-note"></i>Explorar</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./error404.html"
-                  ><i class="bi bi-people-fill"></i>Comunidad</a
-                >
+                <a class="nav-link" href="./comunidad.html"><i class="bi bi-people"></i>Comunidad</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./conciertos.html">
-                  <i class="bi bi-mic-fill"></i> Conciertos</a
-                >
+                <a class="nav-link" href="./conciertos.html"><i class="bi bi-mic"></i>Conciertos</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="./actividad.html"
-                  ><i class="bi bi-activity"></i>Actividad</a
-                >
+                <a class="nav-link" href="./actividad.html"><i class="bi bi-activity"></i>Actividad</a>
               </li>
             </ul>
-            <div class="usuario-contenedor">
-              <div class="search-box">
-                <i class="bi bi-search"></i>
-                <input type="text" placeholder="Buscar..." />
-              </div>
-              <div class="header-mensajes">
-                <input type="checkbox" id="abrir-chat" />
-                <label for="abrir-chat" class="btn-chat">
-                  <i
-                    class="bi bi-chat-left"
-                    style="color: rgb(192, 80, 144)"
-                  ></i>
-                </label>
-                <aside class="chat">
-                  <div class="izquierda-chat">
-                    <div class="izq-bloque1">
-                      <span>Mensajes</span>
-                      <label for="abrir-chat" class="cerrar-chat">
-                        <i class="bi bi-x" style="color: rgb(192, 80, 144)"></i>
-                      </label>
-                    </div>
-                    <div class="izq-bloque2">
-                      <button class="btn btn-outline-light rounded-pill">
-                        Todos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Amigos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Grupos
-                      </button>
-                      <button class="btn btn-outline-light rounded-pill">
-                        Conciertos
-                      </button>
-                    </div>
-                    <div class="izq-bloque3 chat-seleccionado">
-                      <button>
-                        <img
-                          src="../assets/img/Bad-bunny-dtmf.jpg"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Concierto Bad Bunny</h3>
-                          <p>¿Alguien sabe el acceso para el campo?</p>
-                        </div>
-                      </button>
-                    </div>
-                    <div class="izq-bloque3">
-                      <button>
-                        <img
-                          src="../assets/img/user.png"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Franco</h3>
-                          <p>Che escuchaste el nuevo de AM?</p>
-                        </div>
-                      </button>
-                    </div>
-                    <div class="izq-bloque3">
-                      <button>
-                        <img
-                          src="../assets/img/user.png"
-                          alt=""
-                          class="rounded-pill"
-                        />
-                        <div>
-                          <h3>Los mas capitos</h3>
-                          <p>505 forever</p>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="derecha-chat">
-                    <div class="chat-header">
-                      <img
-                        src="../assets/img/Bad-bunny-dtmf.jpg"
-                        alt=""
-                        class="rounded-pill"
-                      />
-                      <div>
-                        <h3>Concierto Bad Bunny Buenos Aires</h3>
-                        <span>En línea</span>
-                      </div>
-                    </div>
-                    <div class="chat-mensajes">
-                      <div class="mensaje recibido">
-                        <p>¡Ya tengo las entradas! 🎉</p>
-                        <span>10:30</span>
-                      </div>
-                      <div class="mensaje enviado">
-                        <p>Yo también! Vamos en el campo</p>
-                        <span>10:32</span>
-                      </div>
-                      <div class="mensaje recibido">
-                        <p>¿Alguien sabe el acceso para el campo?</p>
-                        <span>10:45</span>
-                      </div>
-                    </div>
-                    <div class="chat-input">
-                      <input type="text" placeholder="Escribe un mensaje..." />
-                      <button>
-                        <i class="bi bi-send"></i>
-                      </button>
-                    </div>
-                  </div>
-                </aside>
-              </div>
-              <div class="perfil-dropdown dropdown">
-                <button
-                  class="btn btn-secondary dropdown-toggle"
-                  type="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <img
-                    src="../assets/img/user.png"
-                    alt="Avatar"
-                    class="avatar-img"
-                  />
-                </button>
-                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-                  <li>
-                    <a class="dropdown-item" href="../pages/perfilusuario.html"
-                      ><i
-                        class="bi bi-person"
-                        style="color: rgb(192, 80, 144)"
-                      ></i
-                      >Perfil</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      class="dropdown-item"
-                      href="../pages/pagconfiguracion.html"
-                      ><i
-                        class="bi bi-gear"
-                        style="color: rgb(192, 80, 144)"
-                      ></i
-                      >Configuracion</a
-                    >
-                  </li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <a
-                      class="dropdown-item"
-                      href="./error404.html"
-                      style="color: rgb(192, 80, 144)"
-                      ><i
-                        class="bi bi-box-arrow-in-right"
-                        style="color: red"
-                      ></i
-                      >Cerrar Sesion</a
-                    >
-                  </li>
-                </ul>
-              </div>
+          </div>
+          <div class="nav-acciones">
+            <form class="buscador-nav" action="./explorar.html" role="search">
+              <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar canciones, artistas o álbumes" />
+            </form>
+            <button type="button" class="btn-icono btn-buscar" aria-label="Buscar" aria-expanded="false">
+              <i class="bi bi-search"></i>
+            </button>
+            <a href="./login.html" class="btn-nav-login solo-invitado">Login</a>
+            <a href="./registro.html" class="btn-nav-registro solo-invitado">Registro</a>
+            <button
+              type="button"
+              class="btn-icono btn-mensajes solo-usuario"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#panel-mensajes"
+              aria-controls="panel-mensajes"
+              aria-label="Mensajes"
+            >
+              <i class="bi bi-chat-square"></i>
+              <span class="badge-mensajes">3</span>
+            </button>
+            <div class="dropdown perfil-dropdown solo-usuario">
+              <button
+                class="btn-avatar"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Menú de usuario"
+              >
+                <img src="../assets/img/user.png" alt="" class="avatar-img" />
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><span class="dropdown-item-text nombre-sesion" data-nombre-usuario></span></li>
+                <li>
+                  <a class="dropdown-item" href="./perfilusuario.html"><i class="bi bi-person"></i>Perfil</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./pagconfiguracion.html"><i class="bi bi-gear"></i>Configuración</a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item item-salir" href="../index.html" data-logout><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                </li>
+              </ul>
             </div>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Abrir menú"
+            >
+              <i class="bi bi-list"></i>
+            </button>
           </div>
         </div>
       </nav>
     </header>
-    <main>
-      <section class="buscador">
-        <form>
-          <label for="buscar">Buscar concierto</label>
-          <input
-            type="text"
-            id="buscar"
-            name="buscar"
-            placeholder="Buscar artista o ciudad..."
-          />
-          <button type="submit">Buscar</button>
+    <!-- PANEL MENSAJES -->
+    <aside class="offcanvas offcanvas-end panel-mensajes" tabindex="-1" id="panel-mensajes" aria-labelledby="titulo-mensajes">
+      <div class="mensajes-lista">
+        <div class="mensajes-cabecera">
+          <h2 id="titulo-mensajes">Mensajes</h2>
+          <button type="button" class="btn-cerrar-mensajes" data-bs-dismiss="offcanvas" aria-label="Cerrar mensajes">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="mensajes-filtros">
+          <button type="button" class="activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="amigo" aria-pressed="false">Amigos</button>
+          <button type="button" data-filtro="grupo" aria-pressed="false">Grupos</button>
+          <button type="button" data-filtro="concierto" aria-pressed="false">Conciertos</button>
+        </div>
+        <div class="mensajes-conversaciones"></div>
+      </div>
+      <div class="mensajes-chat">
+        <div class="chat-cabecera">
+          <button type="button" class="btn-volver-chat" aria-label="Volver a la lista de mensajes">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <img src="" alt="" />
+          <div>
+            <h3></h3>
+            <span></span>
+          </div>
+        </div>
+        <div class="chat-mensajes" aria-live="polite"></div>
+        <form class="chat-escribir">
+          <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="300" />
+          <button type="submit" aria-label="Enviar mensaje"><i class="bi bi-send"></i></button>
         </form>
-      </section>
+      </div>
+    </aside>
+    <!-- FIN PANEL MENSAJES -->
+    <main class="conciertos">
+      <div class="lg-contenedor">
+        <h1 class="lg-titulo-icono">Conciertos</h1>
 
-      <!--CONCIERTOS PRÓXIMOS-->
-      <section class="conciertos">
-        <div class="encabezado-conciertos">
-          <h2>Conciertos próximos</h2>
-          <a href="">Ver todos</a>
-        </div>
+        <form class="buscador-conciertos" role="search" id="form-conciertos">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input id="buscador-conciertos" type="search" placeholder="Buscar artista o ciudad..." aria-label="Buscar artista o ciudad" autocomplete="off" />
+        </form>
 
-        <!--Lista de conciertos-->
-        <div class="lista-conciertos">
-          <!--Concierto 1-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/theweeknd-proxconcierto.jpg"
-                alt="The Weeknd en concierto"
-              />
-              <span>Próximo</span>
+        <section class="lg-seccion" aria-labelledby="t-proximos">
+          <div class="lg-seccion-cabecera">
+            <h2 id="t-proximos">Conciertos próximos</h2>
+            <button type="button" class="lg-ver-todos" data-expandir="fila-proximos" aria-expanded="false">
+              <span>Ver todos</span> <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+          <div class="fila-scroll" id="fila-proximos"></div>
+        </section>
+
+        <section class="lg-seccion" aria-labelledby="t-favoritos">
+          <div class="lg-seccion-cabecera">
+            <div>
+              <h2 id="t-favoritos">Tus artistas favoritos</h2>
             </div>
+            <button type="button" class="lg-ver-todos" data-expandir="fila-favoritos" aria-expanded="false">
+              <span>Ver todos</span> <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+          <div class="fila-scroll" id="fila-favoritos"></div>
+        </section>
 
-            <div class="información-concierto">
-              <h3>The Weeknd</h3>
-              <p>Buenos Aires, AR</p>
-              <p>15 Ago 2025</p>
-              <button type="button">Me interesa</button>
+        <section class="lg-seccion mb-0" aria-labelledby="t-ubicacion">
+          <div class="lg-seccion-cabecera">
+            <div>
+              <h2 id="t-ubicacion">Según tu ubicación</h2>
+              <p id="texto-ubicacion"></p>
             </div>
-          </article>
-
-          <!--Concierto 2-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/billieeilish-proxconcierto.jpg"
-                alt="Billie Eilish en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Billie Eilish</h3>
-              <p>Bogotá, CO</p>
-              <p>22 de Ago 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Concierto 3-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/badbunny-proxconcierto.jpg"
-                alt="Bad Bunny en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Bad Bunny</h3>
-              <p>Ciudad de México, MX</p>
-              <p>3 Sep 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Concierto 4-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/taylorswift-proxconcierto.jpg"
-                alt="Taylor Swift en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Taylor Swift</h3>
-              <p>Santiago, CL</p>
-              <p>10 Sep 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Concierto 5-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/arcticmonkeys-proxconcierto.jpg"
-                alt="Arctic Monkeys en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Arctic Monkeys</h3>
-              <p>Lima, PE</p>
-              <p>18 Sep 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Concierto 6-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/rosalia-proxconcierto.webp"
-                alt="Rosalía en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Rosalía</h3>
-              <p>Madrid, ES</p>
-              <p>25 Sep 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Concierto 7-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/dualipa-proxconcierto.jpg"
-                alt="Dua Lipa en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Dua Lipa</h3>
-              <p>São Paulo, BR</p>
-              <p>2 Oct 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Concierto 8-->
-          <article class="tarjeta-concierto">
-            <div class="imagen-concierto">
-              <img
-                src="../assets/img/proxconciertos/harrystyles-proxconcierto.jpeg"
-                alt="Harry Styles en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Harry Styles</h3>
-              <p>Montevideo, UY</p>
-              <p>9 de Oct 2025</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!--Tus Artistas Favoritos-->
-      <section class="artistas">
-        <div class="artistas-encabezado">
-          <h2>Tus artistas favoritos</h2>
-          <a href="">Ver todos</a>
-        </div>
-
-        <!--Lista de Artistas Favoritos-->
-        <div class="artistas-favoritos">
-          <!--Favorito 1-->
-          <article class="tarjeta-favorito">
-            <div class="imagen-favorito">
-              <img
-                src="../assets/img/proxconciertos/theweeknd-proxconcierto.jpg"
-                alt="The Weeknd en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>The Weeknd</h3>
-              <p>Buenos Aires, AR</p>
-              <p>15 Ago</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Favorito 2-->
-          <article class="tarjeta-favorito">
-            <div class="imagen-favorito">
-              <img
-                src="../assets/img/proxconciertos/arcticmonkeys-proxconcierto.jpg"
-                alt="Arctic Monkeys en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Arctic Monkeys</h3>
-              <p>Lima, PE</p>
-              <p>18 Sep</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Favorito 3-->
-          <article class="tarjeta-favorito">
-            <div class="imagen-favorito">
-              <img
-                src="../assets/img/proxconciertos/billieeilish-proxconcierto.jpg"
-                alt="Billie Eilish en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="información-concierto">
-              <h3>Billie Eilish</h3>
-              <p>Bogotá, CO</p>
-              <p>22 Ago</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!--Según tu ubicación-->
-      <section class="ubicación">
-        <div class="ubicación-encabezado">
-          <h2>Según tu ubicación</h2>
-          <a href="">Ver todos</a>
-        </div>
-
-        <!--Lista de dónde se harán los conciertos-->
-        <div class="conciertos-ubicación">
-          <!--Ubicación 1-->
-          <article class="tarjeta-ubicación">
-            <div class="imagen-ubicación">
-              <img
-                src="../assets/img/proxconciertos/theweeknd-proxconcierto.jpg"
-                alt="The Weeknd en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="ubicación-concierto">
-              <h3>The Weeknd</h3>
-              <p>Buenos Aires, AR</p>
-              <p>15 Ago</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Ubicación 2-->
-          <article class="tarjeta-ubicación">
-            <div class="imagen-ubicación">
-              <img
-                src="../assets/img/proxconciertos/arcticmonkeys-proxconcierto.jpg"
-                alt="Arctic Monkeys en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="ubicación-concierto">
-              <h3>Arctic Monkeys</h3>
-              <p>Lima, PE</p>
-              <p>18 Sep</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Ubicación 3-->
-          <article class="tarjeta-ubicación">
-            <div class="imagen-ubicación">
-              <img
-                src="../assets/img/proxconciertos/laliesposito-proxconcierto.jpg"
-                alt="Lali Espósito en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="ubicación-concierto">
-              <h3>Lali Espósito</h3>
-              <p>Buenos Aires, AR</p>
-              <p>20 Sep</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-
-          <!--Ubicación 4-->
-          <article class="tarjeta-ubicación">
-            <div class="imagen-ubicación">
-              <img
-                src="../assets/img/proxconciertos/divididos-proxconciertos.jpg"
-                alt="Divididos en concierto"
-              />
-              <span>Próximo</span>
-            </div>
-
-            <div class="ubicación-concierto">
-              <h3>Divididos</h3>
-              <p>Rosario, AR</p>
-              <p>12 Oct</p>
-              <button type="button">Me interesa</button>
-            </div>
-          </article>
-        </div>
-      </section>
+            <button type="button" class="lg-ver-todos" data-expandir="fila-ubicacion" aria-expanded="false">
+              <span>Ver todos</span> <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+          <div class="fila-scroll" id="fila-ubicacion"></div>
+        </section>
+      </div>
     </main>
     <footer>
-      <div id="footerinfo-container">
-        <div id="footer-info">
-          <div id="footer-logo">
-            <a href="../index.html">
-              <img src="../assets/img/avatar/logo-listengram.png" alt="" />
-              <span>Listengram</span>
-            </a>
+      <div id="footerinfo-container" class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div id="footer-logo">
+              <a href="../index.html">
+                <img src="../assets/img/avatar/logo-listengram.png" alt="Logo Listengram" />
+                <span>Listengram</span>
+              </a>
+            </div>
+            <div id="footer-description">
+              <p>
+                Puntuá música, descubrí artistas y conectá con personas que
+                comparten tu gusto musical.
+              </p>
+            </div>
+            <div class="footer-nav-column">
+              <a href="./acercadenosotros.html">Acerca de nosotros</a>
+              <a href="./explorar.html">Explorar música</a>
+              <a href="./error404.html">Términos y condiciones</a>
+            </div>
           </div>
 
-          <div id="footer-description">
-            <p>
-              Puntuá música, descubrí artistas y conectá con personas que
-              comparten tu gusto musical.
-            </p>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>REDES SOCIALES</h3>
+              <p class="footer-texto">Seguinos para enterarte de lanzamientos, conciertos y novedades.</p>
+              <div id="footer-socialmedia">
+                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                  <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+                  <i class="bi bi-tiktok"></i>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div id="footer-socialmedia">
-            <a href="../pages/error404.html">
-              <i class="bi bi-twitter-x"></i>
-            </a>
-            <a href="../pages/error404.html">
-              <i class="bi bi-instagram"></i>
-            </a>
-            <a href="../pages/error404.html"> <i class="bi bi-youtube"></i></a>
-            <a href="../pages/error404.html">
-              <i class="bi bi-facebook"></i>
-            </a>
-          </div>
-        </div>
-
-        <div id="footer-nav">
-          <div class="footer-nav-column">
-            <h3>EMPRESA</h3>
-            <a href="../pages/acercadenosotros.html">Acerca de nosotros</a>
-            <a href="../pages/error404.html">Blog</a>
-            <a href="../pages/error404.html">Prensa</a>
-            <a href="../pages/error404.html">Empleos</a>
-          </div>
-
-          <div class="footer-nav-column">
-            <h3>SOPORTE</h3>
-            <a href="../pages/contacto.html">Contáctanos</a>
-            <a href="../pages/error404.html">Ayuda</a>
-            <a href="../pages/error404.html">Privacidad</a>
-            <a href="../pages/error404.html">Términos</a>
+          <div class="col-12 col-md-6 col-lg-4 footer-col">
+            <div class="footer-nav-column">
+              <h3>CONTACTO</h3>
+              <span class="footer-dato"><i class="bi bi-envelope"></i> soporte@listengram.com</span>
+              <span class="footer-dato"><i class="bi bi-telephone"></i> +54 381 555-0123</span>
+              <span class="footer-dato"><i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina</span>
+              <a href="./contacto.html">Escribinos <i class="bi bi-chevron-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
 
       <div id="footer-coopyright">
-        <p>© 2025 Listengram. Todos los derechos reservados.</p>
+        <p>© 2026 Listengram. Todos los derechos reservados.</p>
       </div>
     </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/conciertos.js"></script>
   </body>
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"
-  ></script>
 </html>

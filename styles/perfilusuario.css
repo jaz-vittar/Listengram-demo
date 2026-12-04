@@ -333,3 +333,232 @@ body {
     align-items: flex-end;
     padding: 8px;
 }
+
+/* ===== AGREGADOS ===== */
+.ubicacion-perfil {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.botones-perfil {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.botones-perfil .btn-primary {
+    margin-right: 0;
+}
+
+.btn-primary.activo {
+    background-image: none;
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #22C55E;
+    border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+/* Artistas favoritos */
+.artista-fav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 96px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #c4a8da;
+    font-size: 12px;
+    text-align: center;
+}
+
+.artista-fav img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 3px solid transparent;
+}
+
+.artista-fav:hover img {
+    border-color: #A855F7;
+}
+
+/* Géneros favoritos */
+.genero-fav {
+    color: #C084FC;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    background-color: rgba(168, 85, 247, 0.1);
+    border-radius: 50rem;
+    padding: 4px 14px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.genero-fav:hover {
+    background-color: rgba(168, 85, 247, 0.25);
+    color: #f0e6f6;
+}
+
+/* Playlists creadas */
+.playlist-perfil {
+    display: flex;
+    flex-direction: column;
+    width: 130px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #f0e6f6;
+    font-size: 14px;
+}
+
+.playlist-perfil img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    margin-bottom: 6px;
+}
+
+.playlist-perfil:hover span {
+    color: #C084FC;
+}
+
+/* Insignias */
+.insignia {
+    width: 110px;
+    text-align: center;
+    padding: 14px 8px;
+    border-radius: 14px;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.insignia .bi {
+    display: block;
+    font-size: 1.8rem;
+    color: #C084FC;
+    margin-bottom: 4px;
+}
+
+.insignia span {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.insignia small {
+    color: #8A6A94;
+    font-size: 11px;
+}
+
+.insignia.bloqueada {
+    opacity: 0.45;
+}
+
+/* Amigos */
+.amigo-perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #c4a8da;
+    font-size: 14px;
+}
+
+.amigo-perfil img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.amigo-perfil small {
+    margin-left: auto;
+    color: #22C55E;
+}
+
+.amigo-perfil:hover span {
+    color: #C084FC;
+}
+
+/* Estadísticas semanales */
+.stat-semana {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.stat-semana img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+}
+
+.stat-semana span {
+    display: block;
+    font-weight: 600;
+}
+
+.stat-semana small {
+    display: block;
+}
+
+/* La clase .fw-bold centra el texto; en las estadísticas no */
+#tab-estadisticas .fw-bold {
+    text-align: left;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1199.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Las pestañas se pueden desplazar de costado */
+    #profileTabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    #profileTabs .nav-link {
+        white-space: nowrap;
+    }
+
+    /* Canciones favoritas: desplazamiento horizontal */
+    #tab-perfil article > .d-flex.gap-2 {
+        overflow-x: auto;
+    }
+
+    #tab-perfil article > .d-flex.gap-2 .item-card {
+        min-width: 120px;
+    }
+
+    .activity-card {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .grid-canciones {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .perfil .row.align-items-center {
+        row-gap: 14px;
+    }
+
+    .nom-usuario {
+        margin-right: 0;
+    }
+
+    .perfil .d-flex.align-items-center.gap-2 {
+        flex-wrap: wrap;
+    }
+}

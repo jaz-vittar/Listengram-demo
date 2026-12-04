@@ -1,768 +1,258 @@
-body {
-  font-family: "Outfit", sans-serif;
+/* =========================================================
+   PÁGINA PRINCIPAL (las tarjetas están en estilos.css)
+   ========================================================= */
+
+/* ---------- Artistas destacados ---------- */
+.hero-artistas {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--lg-borde-suave);
 }
 
-main {
-  width: 70%;
-  margin: auto;
-
+.hero-artistas .carousel-item {
+  position: relative;
+  height: 340px;
 }
 
-section {
-  margin-top: 75px;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.section-header h2 {
-  color: #f0e6f6;
-  font-weight: 800;
-  font-size: 20px;
-}
-
-.section-header a {
-  color: rgb(139, 33, 101);
-  font-weight: 500;
-  font-size: 14px;
-  text-decoration: none;
-  transition: 0.3s ease;
-}
-
-.section-header .bi {
-  color: rgb(139, 33, 101) !important;
-  font-size: 12px;
-}
-
-.section-header a:hover {
-  opacity: 80%;
-}
-/* CAROUSEL */
-
-.carousel {
-  border-radius: 20px;
-}
-
-.carousel-item {
-  height: 380px;
-}
-
-.carousel-item img {
+.hero-artistas .carousel-item > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
 }
 
-.carousel-item img {
-  filter: brightness(0.45);
-  border-radius: 20px;
-}
-
-.img-banner-billie {
-  object-position: center 13%;
-}
-
-.img-banner-theweeknd {
-  object-position: center 68%;
-}
-
-.img-banner-articmonkeys {
-  object-position: center 33%;
-}
-
-/* Banner texto y botones */
-
-.carousel-caption {
-  left: 2%;
-}
-
-.carousel-caption h2 {
-  font-weight: 900;
-  font-size: 3.2rem;
-}
-
-.badge {
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 10px;
-  margin-bottom: 8px;
-  border-radius: 20px;
-  background: rgb(89, 14, 65);
-}
-
-main .bi {
-  color: rgb(192, 80, 144);
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.puntuacion {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.reseñas {
-  color: #bdbdbd;
-  font-size: 0.8rem;
-  opacity: 0.6;
-}
-
-.banner-botones {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.banner-botones .bi {
-  color: white;
-}
-
-.banner-botones button {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 10px 20px;
-}
-
-.btn-verperfil {
-  background: rgb(89, 14, 65);
-  color: rgb(240, 230, 246);
-  border: none;
-  transition: opacity 0.7s ease;
-}
-
-.btn-verperfil:hover {
-  background: rgb(89, 14, 65);
-  color: rgb(240, 230, 246);
-  opacity: 90%;
-}
-
-.btn-verperfil:active,
-.btn-verperfil:focus {
-  background: rgb(89, 14, 65) !important;
-}
-
-.btn-puntuar {
-  background-color: transparent;
-  transition: 0.7s ease;
-  border-color: rgba(255, 255, 255, 0.24);
-}
-
-.btn-puntuar:hover {
-  background: rgba(255, 255, 255, 0.082);
-  color: white;
-  border-color: white;
-}
-
-/* efecto del carousel */
-
-.carousel-fade .carousel-item {
-  transition: opacity 1.2s ease-in-out;
-}
-
-/* controles del carousel */
-
-.carousel-indicators {
-  justify-content: flex-end;
-  margin: 0;
-  margin-right: 25px;
-  bottom: 20px;
-  gap: 2px;
-}
-
-.carousel-indicators button {
-  width: 8px !important;
-  height: 8px !important;
-  border-radius: 50% !important;
-  background-color: rgba(255, 255, 255, 0.4) !important;
-  border: none !important;
-  transition: all 0.3s ease;
-}
-
-.carousel-indicators .active {
-  width: 24px !important;
-  border-radius: 8px !important;
-  background-color: rgb(89, 14, 65) !important;
-}
-
-/* FIN CAROUSEL */
-
-/* Canciones populares section */
-.card-container {
-  display: flex;
-  justify-content: flex-start;
-  gap: 20px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  max-width: 100vw;
-}
-
-.card-container::-webkit-scrollbar {
-  display: none;
-}
-
-.card-cancion {
-  flex: 0 0 148px;
-}
-
-.card-cancion img {
-  border-radius: 12px;
-}
-
-.card-cancion a {
-  text-decoration: none;
-}
-
-.card-cancion h3 {
-  color: #f0e6f6;
-  font-size: 14px;
-  margin-top: 10px;
-}
-
-.card-cancion .band-name {
-  font-family: "DM Sans", sans-serif;
-  font-size: 12px;
-  color: #9a6090;
-}
-
-.card-cancion .band-name:hover {
-  text-decoration: underline;
-}
-
-.rating-a {
-  text-align: center;
-  color: rgb(154, 96, 144);
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-}
-
-.rating-a .bi-person {
-  color: #9a6090;
-}
-
-/* efecto card-img */
-
-.img-container {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-.img-container img {
-  width: 100%;
-  display: block;
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
-}
-
-.card-cancion:hover .img-container img {
-  transform: scale(1.08);
-  filter: brightness(0.75);
-}
-
-.bi-heart {
-  color: white;
-}
-
-.btn-favorito {
+/* Degradé para que se lea el texto */
+.hero-artistas .carousel-item::after {
+  content: "";
   position: absolute;
-  top: 0px;
-  right: 0px;
-  width: 35px;
-  height: 35px;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 1, 16, 0.85) 0%, rgba(10, 1, 16, 0.35) 45%, rgba(10, 1, 16, 0) 75%),
+    linear-gradient(0deg, rgba(10, 1, 16, 0.6) 0%, rgba(10, 1, 16, 0) 45%);
+}
+
+.hero-contenido {
+  position: absolute;
+  left: 40px;
+  bottom: 36px;
+  z-index: 2;
+  max-width: 80%;
+}
+
+.hero-contenido h3 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 10px 0 6px;
+}
+
+.hero-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lg-texto-2);
+  font-size: 0.8rem;
+  margin-bottom: 18px;
+}
+
+.hero-rating .lg-estrellas .bi {
+  font-size: 0.85rem;
+}
+
+.hero-rating strong {
+  color: #ffffff;
+}
+
+.hero-botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 50px;
+  background-color: var(--lg-acento);
+  border: 1px solid var(--lg-acento);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-hero:hover {
+  background-color: #74145a;
+  color: #ffffff;
+}
+
+.btn-hero.borde {
+  background-color: rgba(10, 1, 16, 0.35);
+  border-color: rgba(240, 230, 246, 0.5);
+}
+
+.btn-hero.borde:hover {
+  background-color: rgba(240, 230, 246, 0.12);
+}
+
+/* Puntitos abajo a la derecha (el activo es más largo) */
+.hero-indicadores {
+  left: auto;
+  right: 22px;
+  bottom: 14px;
+  margin: 0;
+  justify-content: flex-end;
+}
+
+.hero-indicadores [data-bs-target],
+.generos-indicadores button {
+  width: 7px;
+  height: 7px;
+  border-radius: 50px;
   border: none;
-  border-radius: 50%;
-  background: none;
-  opacity: 0;
-  transition: 0.25s;
-}
-
-.card-cancion:hover .btn-favorito {
+  background-color: rgba(240, 230, 246, 0.45);
   opacity: 1;
+  margin: 0 3px;
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-/* CAROUSEL GENEROS DESTACADOS */
-
-.contenedor-generos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
+.hero-indicadores .active,
+.generos-indicadores button.active {
+  width: 24px;
+  background-color: var(--lg-rosa);
 }
 
-@media (max-width: 768px) {
-  .contenedor-generos-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+/* ---------- Canciones y álbumes: 8 por fila en escritorio ---------- */
+@media (min-width: 1200px) {
+  .fila-mini .tarjeta-mini {
+    width: calc((100% - 7 * 16px) / 8);
   }
 }
 
-.genero-contenedor {
-  background: #21092596;
-  border-radius: 12px;
-  padding: 15px;
+/* ---------- Géneros destacados ---------- */
+.generos-indicadores {
+  display: flex;
+  margin-top: 10px;
+}
+
+.generos-indicadores button {
+  width: 16px;
+  height: 4px;
+  margin: 0 6px 0 0;
+  background-color: rgba(144, 60, 120, 0.35);
+}
+
+.generos-indicadores button.active {
+  width: 30px;
+}
+
+.auto-desliza {
+  color: var(--lg-apagado);
+  font-size: 0.75rem;
+}
+
+.generos-grilla {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas, 3), minmax(0, 1fr));
+  background-color: var(--lg-tarjeta);
+  border: 1px solid var(--lg-borde);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tarjeta-genero {
   display: flex;
   flex-direction: column;
-  height: auto;
+  padding-bottom: 12px;
+  border-right: 1px solid var(--lg-borde-suave);
 }
 
-.genero-contenedor h3 {
-  font-size: 16px;
-  color: white;
-  font-weight: 600;
+.tarjeta-genero:last-child {
+  border-right: none;
+}
+
+.tarjeta-genero h3 {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-  margin-left: 10px;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lg-texto);
+  margin: 0;
+  padding: 16px 18px;
 }
 
-.bi-circle-fill {
-  font-size: 8px;
-  color: #590e41c4;
+.tarjeta-genero .punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--lg-rosa);
 }
 
-/* IMAGENES DEL CAROUSEL */
-
-.imagenes-carousel-gd {
+.mosaico {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
+}
+
+.mosaico img {
   width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
 }
 
-.imagenes-carousel-gd img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  filter: none;
-  border-radius: 0;
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
+.mosaico:hover img {
+  opacity: 0.85;
 }
 
-.imagenes-carousel-gd a {
-  display: block;
-  overflow: hidden;
-}
-
-.imagenes-carousel-gd img:hover {
-  transform: scale(1.08);
-  filter: brightness(0.75);
-}
-
-/* Boton */
-.genero-contenedor button {
-  width: 90%;
-  margin-top: 10px;
-  color: rgb(212, 170, 200);
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-  background: #590e4173;
-  border: none;
-  transition: 0.7s ease;
-}
-
-.genero-contenedor button:hover {
-  background: #590e4159;
-  color: rgb(212, 170, 200);
-}
-
-/* Controles del carousel */
-
-#carouselExampleFade {
-  position: relative;
-  padding-top: 25px;
-  width: 100%;
-}
-
-#carouselExampleFade .carousel-indicators {
-  top: 8px;
-  bottom: auto;
-  margin: 0;
-  right: auto;
-}
-
-#carouselExampleFade .carousel-indicators button {
-  width: 16px !important;
-  height: 6px !important;
-  border-radius: 50px !important;
-  transition: all 0.3s ease;
-}
-
-#carouselExampleFade .carousel-indicators .active {
-  width: 32px !important;
-}
-
-#carouselExampleFade .carousel-inner {
-  position: relative;
-  width: 100%;
-  height: auto;
-  overflow: auto;
-}
-
-/* Animacion del carousel */
-
-#carouselExampleFade .carousel-item {
-  transition: transform 0.5s ease-out !important;
-}
-/* Fin Carousel generos destacado */
-
-/* CARDS PLAYLIST */
-
-.container-playlist {
-  display: flex;
-  justify-content: flex-start;
-  gap: 20px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  max-width: 100vw;
-}
-
-.container-playlist::-webkit-scrollbar {
-  display: none;
-}
-
-.card-playlist {
-  height: 200px;
-  background: #210925;
-  flex: 0 0 198px; /* obliga a mantener un ancho de 198 px sin importar la pantalla */
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #4b1b4b;
-  box-shadow: 0 0 6px rgba(180, 70, 160, 0.12);
-}
-
-.container-img-playlist {
-  width: 198px;
-  height: 110px;
-  overflow: hidden;
-}
-
-.container-img-playlist img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* rellena todo el contenedor sin estirarse ni deformarse */
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
-}
-
-/* Efecto Img */
-
-.card-playlist:hover .container-img-playlist img {
-  transform: scale(1.08);
-  filter: brightness(0.75);
-}
-
-/* corazon playlist */
-
-.container-img-playlist {
-  position: relative;
-}
-
-.container-img-playlist .btn-favorito {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 32px;
-  height: 32px;
-  color: white !important;
-  border: none;
-  opacity: 0;
-}
-
-.card-playlist:hover .btn-favorito {
-  opacity: 1;
-}
-/* Descripcion-playlist */
-
-.card-playlist a {
-  text-decoration: none;
-}
-
-.descrip-playlist {
-  padding: 16px; /* equivale a p-3 boostrap */
-}
-
-.descrip-playlist h3 {
-  color: #f0e6f6;
-  font-size: 14px;
-  font-family: "Outfit", sans-serif;
-}
-
-.descrip-playlist p {
-  color: #9a6090;
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-  margin: 2px 0 0;
-}
-
-.descrip-playlist .playlist-rating {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 6px 0 0;
-}
-
-.playlist-rating .stars-playlist {
-  display: flex;
-  gap: 4px;
-  font-size: 10px;
-}
-
-.playlist-rating span {
-  color: rgb(154, 96, 144);
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-}
-
-/* FIN CARDS PLAYLIST */
-
-/* RECOMENDADO PARA VOS  */
-
-#ptext-recomendadoparavos {
-  color: #9a6090;
-  font-size: 14px;
-  font-family: "DM Sans", sans-serif;
-  margin: -8px 0px 20px;
-}
-
-.container-recomendado {
-  display: flex;
-  justify-content: flex-start;
-  gap: 20px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  max-width: 100vw;
-}
-
-.container-recomendado::-webkit-scrollbar {
-  display: none;
-}
-
-.card-recomendado {
-  height: 200px;
-  background: #210925;
-  flex: 0 0 218px; /* obliga a mantener un ancho de 224 px sin importar la pantalla */
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #4b1b4b;
-  box-shadow: 0 0 6px rgba(180, 70, 160, 0.12);
-}
-
-.container-img-recomendado {
-  width: 218px;
-  height: 110px;
-  overflow: hidden;
-}
-
-.container-img-recomendado img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* rellena todo el contenedor sin estirarse ni deformarse */
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
-}
-
-/* Efecto Img */
-
-.card-recomendado:hover .container-img-recomendado img {
-  transform: scale(1.08);
-  filter: brightness(0.75);
-}
-
-/* corazon recomendados */
-
-.container-img-recomendado {
-  position: relative;
-}
-
-.container-img-recomendado .btn-favorito {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 32px;
-  height: 32px;
-  color: white !important;
-  border: none;
-  opacity: 0;
-}
-
-.card-recomendado:hover .btn-favorito {
-  opacity: 1;
-}
-/* Descripcion-recomendados */
-
-.card-recomendado a {
-  text-decoration: none;
-}
-
-.descrip-recomendado {
-  padding: 16px; /* equivale a p-3 boostrap */
-}
-
-.descrip-recomendado h3 {
-  color: #f0e6f6;
-  font-size: 14px;
-  font-family: "Outfit", sans-serif;
-  margin: 0px 0px 2px !important;
-}
-
-.descrip-recomendado .artista-recomendado {
-  text-decoration: none;
-  color: #9a6090;
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-  margin: 2px 0px 0px;
-}
-
-.descrip-recomendado .motivo-recomendado {
-  color: rgb(139, 33, 101);
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-  margin: 6px 0 0;
-}
-
-/* RECOMENDADOS EXCEPCIONES CARD */
-
-.recomendado-dualipa {
-  object-position: center 20%;
-}
-
-.recomendado-sabrinaespreso {
-  object-position: center 25%;
-}
-
-/* PROXIMOS CONCIERTOS CARD */
-
-.container-proxconciertos {
-  display: flex;
-  justify-content: flex-start;
-  gap: 20px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  max-width: 100vw;
-}
-
-.container-proxconciertos::-webkit-scrollbar {
-  display: none;
-}
-
-.card-proxconciertos {
-  height: 213px;
-  background: #210925;
-  flex: 0 0 198px;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #4b1b4b;
-  box-shadow: 0 0 6px rgba(180, 70, 160, 0.12);
-}
-
-.card-proxconciertos a {
-  text-decoration: none;
-}
-
-.container-img-proxconciertos {
-  position: relative;
-  width: 198px;
-  height: 110px;
-  overflow: hidden;
-}
-
-.container-img-proxconciertos img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* rellena todo el contenedor sin estirarse ni deformarse */
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
-}
-
-.container-img-proxconciertos span {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: #590e41;
-  color: white;
-  padding: 2px 6px;
-  border-radius: 10px;
-  font-size: 10px;
+.btn-genero {
+  margin: 12px 12px 0;
+  padding: 8px;
+  border-radius: 50px;
+  background-color: rgba(89, 14, 65, 0.4);
+  color: var(--lg-texto-2);
+  font-size: 0.78rem;
   font-weight: 600;
-  opacity: 0.6;
-  filter: brightness(1.3);
-}
-
-/* Efecto Img */
-
-.card-proxconciertos:hover .container-img-proxconciertos img {
-  transform: scale(1.08);
-  filter: brightness(0.75);
-}
-
-/* Descripcion prox conciertos card */
-.card-playlist a {
+  text-align: center;
   text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.descrip-proxconcierto {
-  padding: 16px; /* equivale a p-3 boostrap */
+.btn-genero:hover {
+  background-color: var(--lg-acento);
+  color: #ffffff;
 }
 
-.descrip-proxconcierto h3 {
-  color: #f0e6f6;
-  font-size: 14px;
-  font-family: "Outfit", sans-serif;
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .hero-artistas .carousel-item {
+    height: 300px;
+  }
+
+  .hero-contenido {
+    left: 20px;
+    right: 20px;
+    bottom: 34px;
+    max-width: none;
+  }
+
+  .hero-indicadores {
+    right: 50%;
+    transform: translateX(50%);
+    justify-content: center;
+    bottom: 10px;
+  }
 }
 
-.descrip-proxconcierto span {
-  color: #9a6090;
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-  margin: 2px 0 0;
-}
+@media (max-width: 575.98px) {
+  .hero-artistas .carousel-item {
+    height: 270px;
+  }
 
-.descrip-proxconcierto .location-concierto {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0 0 4px;
-}
-
-.descrip-proxconcierto .location-concierto .bi-geo-alt {
-  color: #9a6090;
-}
-
-.descrip-proxconcierto .location-concierto span {
-  color: #9a6090;
-}
-
-.descrip-proxconcierto .fecha-concierto {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0 0 4px;
-}
-
-.descrip-proxconcierto .fecha-concierto .bi-calendar4 {
-  color: rgb(139, 33, 101);
-}
-
-.descrip-proxconcierto .fecha-concierto span {
-  color: rgb(139, 33, 101);
+  .btn-hero {
+    padding: 8px 16px;
+  }
 }
